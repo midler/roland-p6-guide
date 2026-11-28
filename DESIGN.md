@@ -2,9 +2,9 @@
 name: Тренажёр Roland P-6
 description: Тетрадь битмейкера с приборными деталями — интерактивный курс по сэмплеру Roland P-6.
 colors:
-  step-light: "#1f6f86"
+  step-light: "#b93c0b"
   step-light-ink: "#ffffff"
-  step-light-soft: "#d6e8ee"
+  step-light-soft: "#fbe3d8"
   paper: "#e7e9ec"
   page: "#f6f7f8"
   page-tint: "#eef0f2"
@@ -18,9 +18,9 @@ colors:
   key-edge: "#111316"
   lcd-glass: "#1a0d0a"
   lcd-red: "#ff5a36"
-  step-light-dark: "#5fb7cf"
-  step-light-ink-dark: "#0d1316"
-  step-light-soft-dark: "#1d3540"
+  step-light-dark: "#ff6a33"
+  step-light-ink-dark: "#16181c"
+  step-light-soft-dark: "#3a1f15"
   paper-dark: "#121417"
   page-dark: "#1b1e23"
   page-tint-dark: "#22262c"
@@ -31,6 +31,10 @@ colors:
   warning-amber-dark: "#e0a446"
   key-graphite-dark: "#3a3f47"
   lcd-red-dark: "#ff6a45"
+  led-lit: "#ff5a1f"
+  led-lit-ink: "#16181c"
+  knob-ring: "#e2d61a"
+  panel: "#1c1e22"
 typography:
   display:
     fontFamily: "Unbounded, Manrope, system-ui, sans-serif"
@@ -166,7 +170,8 @@ Don't:
 - Don't bring card chrome back on phones.
 - Don't set prose in mono or headings in mono.
 Do:
-- Do reserve Step Light (#1f6f86 / #5fb7cf) for on, current and link states.
+- Do reserve Step Light (#b93c0b / #ff6a33, the P-6 button-LED orange tuned for text contrast) for on, current and link states. Lit step cells and the current path dot use LED Lit #ff5a1f with dark ink and a soft glow, like a lit P-6 key.
+- Do use the CTRL knob-ring yellow (#e2d61a) and the SAMPLING-ring red only as decoration on the panel header, never for text or states.
 - Do write every P-6 control as a key chip and every display readout as an LCD chip.
 - Do keep headings on their own line in fact lists, with 18px rhythm and hairline dividers on phones.
 - Do keep text on the six-step scale and body copy at 16px with 1.55 line height, 68ch max.
