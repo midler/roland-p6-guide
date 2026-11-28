@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T21:32:21+00:00",
+  "generatedAt": "2026-11-28T19:58:48+00:00",
   "title": "Design System: Тренажёр Roland P-6",
   "extensions": {
     "colorMeta": {
       "step-light": {
         "role": "primary",
         "displayName": "Step Light",
-        "canonical": "oklch(50.5% 0.082 221.5)",
+        "canonical": "oklch(53.2% 0.169 37.8)",
         "tonalRamp": [
-          "#000e14",
-          "#032630",
-          "#10414f",
-          "#24677b",
-          "#478ba0",
-          "#7aaebf",
-          "#acd2df",
-          "#daf4fd"
+          "#270000",
+          "#550000",
+          "#820000",
+          "#a72a00",
+          "#cd4f25",
+          "#ee7752",
+          "#ffab90",
+          "#ffe7de"
         ]
       },
       "step-light-ink": {
@@ -37,16 +37,16 @@
       "step-light-soft": {
         "role": "primary",
         "displayName": "Step Light Soft",
-        "canonical": "oklch(91.9% 0.021 219.7)",
+        "canonical": "oklch(93.2% 0.030 46.3)",
         "tonalRamp": [
-          "#080c0d",
-          "#1c2325",
-          "#333c40",
-          "#536065",
-          "#748388",
-          "#9ba7ab",
-          "#c3cccf",
-          "#e9f0f2"
+          "#110906",
+          "#2f2019",
+          "#4e3b32",
+          "#6d594f",
+          "#8d786e",
+          "#ae9990",
+          "#d0c1ba",
+          "#f2edeb"
         ]
       },
       "paper": {
@@ -246,47 +246,47 @@
       },
       "step-light-dark": {
         "role": "primary",
-        "displayName": "Step Light (dark theme)",
-        "canonical": "oklch(73.4% 0.091 217.9)",
+        "displayName": "Step Light (dark)",
+        "canonical": "oklch(70.3% 0.194 39.3)",
         "tonalRamp": [
-          "#000e14",
-          "#002731",
-          "#024250",
-          "#12687c",
-          "#3c8ca1",
-          "#74afc0",
-          "#a8d3e0",
-          "#d7f4fd"
+          "#2a0000",
+          "#5b0000",
+          "#890000",
+          "#b01600",
+          "#d64400",
+          "#f86f3f",
+          "#ffa786",
+          "#ffe6db"
         ]
       },
       "step-light-ink-dark": {
         "role": "primary",
-        "displayName": "Step Light Ink (dark theme)",
-        "canonical": "oklch(18.2% 0.011 229.7)",
+        "displayName": "Step Light Ink (dark)",
+        "canonical": "oklch(20.9% 0.009 264.4)",
         "tonalRamp": [
-          "#090b0d",
-          "#1f2224",
-          "#373b3e",
-          "#585f62",
-          "#7a8185",
-          "#a0a6a9",
-          "#c7cbce",
-          "#eceff1"
+          "#0a0b0d",
+          "#222428",
+          "#3d4044",
+          "#5b5e63",
+          "#7b7d82",
+          "#9c9ea3",
+          "#c2c4c8",
+          "#eeeef0"
         ]
       },
       "step-light-soft-dark": {
         "role": "primary",
-        "displayName": "Step Light Soft (dark theme)",
-        "canonical": "oklch(31.4% 0.036 229.0)",
+        "displayName": "Step Light Soft (dark)",
+        "canonical": "oklch(27.3% 0.046 40.9)",
         "tonalRamp": [
-          "#060c10",
-          "#182329",
-          "#2d3d45",
-          "#4b616c",
-          "#6c8490",
-          "#95a8b2",
-          "#becdd5",
-          "#e6f0f5"
+          "#140704",
+          "#341d15",
+          "#55382d",
+          "#75554a",
+          "#967568",
+          "#b6968b",
+          "#d6beb6",
+          "#f5ecea"
         ]
       },
       "paper-dark": {
@@ -438,6 +438,81 @@
           "#ffb39d",
           "#ffdfd0"
         ]
+      },
+      "led-lit": {
+        "role": "primary",
+        "displayName": "LED Lit",
+        "canonical": "oklch(72.4% 0.183 46.7)",
+        "tonalRamp": [
+          "#280000",
+          "#570000",
+          "#840000",
+          "#a92800",
+          "#cf4e00",
+          "#f07732",
+          "#ffac80",
+          "#ffe7d9"
+        ]
+      },
+      "led-lit-ink": {
+        "role": "primary",
+        "displayName": "LED Lit Ink",
+        "canonical": "oklch(20.9% 0.009 264.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222428",
+          "#3d4044",
+          "#5b5e63",
+          "#7b7d82",
+          "#9c9ea3",
+          "#c2c4c8",
+          "#eeeef0"
+        ]
+      },
+      "knob-ring": {
+        "role": "tertiary",
+        "displayName": "Knob Ring",
+        "canonical": "oklch(89.1% 0.183 103.0)",
+        "tonalRamp": [
+          "#140900",
+          "#342100",
+          "#543d00",
+          "#735d00",
+          "#937e00",
+          "#b3a100",
+          "#d2c767",
+          "#f3f0d3"
+        ]
+      },
+      "body-yellow": {
+        "role": "tertiary",
+        "displayName": "Body Yellow",
+        "canonical": "oklch(89.1% 0.183 103.0)",
+        "tonalRamp": [
+          "#140900",
+          "#342100",
+          "#543d00",
+          "#735d00",
+          "#937e00",
+          "#b3a100",
+          "#d2c767",
+          "#f3f0d3"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "oklch(23.5% 0.008 264.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4044",
+          "#5b5e62",
+          "#7b7d82",
+          "#9c9ea3",
+          "#c2c4c8",
+          "#eeeef0"
+        ]
       }
     },
     "typographyMeta": {
@@ -512,23 +587,23 @@
       "refersTo": "button",
       "description": "Default action in a block.",
       "html": "<button class=\"ds-btn\">Скопировать код</button>",
-      "css": ".ds-btn{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:.875rem;background:#eef0f2;color:#16181c;border:1px solid #cbd0d7;border-radius:8px;padding:7px 12px;cursor:pointer;transition:filter .12s ease}.ds-btn:active{filter:brightness(.88)}.ds-btn:focus-visible{outline:2px solid #1f6f86;outline-offset:2px}"
+      "css": ".ds-btn{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:.875rem;background:#eef0f2;color:#16181c;border:1px solid #cbd0d7;border-radius:8px;padding:7px 12px;cursor:pointer;transition:filter .12s ease}.ds-btn:active{filter:brightness(.88)}.ds-btn:focus-visible{outline:2px solid #b93c0b;outline-offset:2px}"
     },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "One primary action per block: play, roll, load.",
+      "description": "A lit P-6 key: one primary action per screen («Готово», the start CTA).",
       "html": "<button class=\"ds-btn-primary\">▶ Слушать</button>",
-      "css": ".ds-btn-primary{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:.875rem;background:#1f6f86;color:#fff;border:1px solid #1f6f86;border-radius:8px;padding:7px 12px;cursor:pointer;transition:filter .12s ease}.ds-btn-primary:active{filter:brightness(.88)}.ds-btn-primary:focus-visible{outline:2px solid #1f6f86;outline-offset:2px}"
+      "css": ".ds-btn-primary{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:.875rem;background:#ff7a2b;color:#16181c;border:1px solid #c45e21;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);border-radius:8px;padding:7px 12px;cursor:pointer;transition:filter .12s ease}.ds-btn-primary:active{filter:brightness(.88)}.ds-btn-primary:focus-visible{outline:2px solid #b93c0b;outline-offset:2px}"
     },
     {
       "name": "Tab bar",
       "kind": "nav",
       "refersTo": "tab",
-      "description": "Sticky section tabs; the current one is a Step Light pill.",
+      "description": "Sticky tabs; the active tab is Step Light text on the Step Light Soft tint. No yellow line under the tabs.",
       "html": "<nav class=\"ds-tabs\"><a href=\"#\">Панель</a><a href=\"#\" aria-current=\"page\">Уроки</a><a href=\"#\">Жанры</a></nav>",
-      "css": ".ds-tabs{display:flex;gap:4px;padding:8px;background:#f6f7f8;border-bottom:1px solid #cbd0d7}.ds-tabs a{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:.875rem;color:#596170;text-decoration:none;padding:8px 12px;border-radius:8px}.ds-tabs a[aria-current=page]{background:#1f6f86;color:#fff}.ds-tabs a:focus-visible{outline:2px solid #1f6f86;outline-offset:2px}"
+      "css": ".ds-tabs{display:flex;gap:4px;padding:8px;background:#f6f7f8;border-bottom:1px solid #cbd0d7}.ds-tabs a{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:.875rem;color:#596170;text-decoration:none;padding:8px 12px;border-radius:8px}.ds-tabs a[aria-current=page]{background:#b93c0b;color:#fff}.ds-tabs a:focus-visible{outline:2px solid #b93c0b;outline-offset:2px}"
     },
     {
       "name": "Key chip",
@@ -560,7 +635,7 @@
       "refersTo": "step-cell-on",
       "description": "One instrument row of the 16-step grid; lit cells are on.",
       "html": "<div class=\"ds-grid\"><span class=\"ds-cell on\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell on\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell on\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell on\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span><span class=\"ds-cell\"></span></div>",
-      "css": ".ds-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:10px;background:#eef0f2;border-radius:10px}.ds-cell{height:26px;border-radius:4px;border:1px solid #cbd0d7;background:#f6f7f8}.ds-cell.on{background:#1f6f86;border-color:#1f6f86}.ds-cell:nth-child(4n+1){margin-left:2px}"
+      "css": ".ds-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:10px;background:#eef0f2;border-radius:10px}.ds-cell{height:26px;border-radius:4px;border:1px solid #cbd0d7;background:#f6f7f8}.ds-cell.on{background:#ff7a2b;border-color:#b93c0b}.ds-cell:nth-child(4n+1){margin-left:2px}"
     },
     {
       "name": "Branch tile",
@@ -568,7 +643,7 @@
       "refersTo": "branch-tile",
       "description": "A branch hanging off the Step Light trunk.",
       "html": "<a class=\"ds-branch\" href=\"#\"><b>Биты <i>Открыть →</i></b><span>Свои звуки и нарезка: из чего собирать бит.</span></a>",
-      "css": ".ds-branch{display:grid;gap:6px;text-decoration:none;color:#16181c;background:#f6f7f8;border:1px solid #cbd0d7;border-radius:12px;padding:14px 16px;border-left:4px solid #1f6f86;font-family:Manrope,system-ui,sans-serif}.ds-branch b{font-family:Unbounded,Manrope,sans-serif;font-size:1.125rem;display:flex;justify-content:space-between}.ds-branch i{font-style:normal;font-family:Manrope,sans-serif;font-size:.875rem;color:#1f6f86}.ds-branch span{font-size:.875rem;color:#596170}.ds-branch:hover{border-color:#1f6f86}.ds-branch:focus-visible{outline:2px solid #1f6f86;outline-offset:2px}"
+      "css": ".ds-branch{display:grid;gap:6px;text-decoration:none;color:#16181c;background:#f6f7f8;border:1px solid #cbd0d7;border-radius:12px;padding:14px 16px;border-left:4px solid #b93c0b;font-family:Manrope,system-ui,sans-serif}.ds-branch b{font-family:Unbounded,Manrope,sans-serif;font-size:1.125rem;display:flex;justify-content:space-between}.ds-branch i{font-style:normal;font-family:Manrope,sans-serif;font-size:.875rem;color:#b93c0b}.ds-branch span{font-size:.875rem;color:#596170}.ds-branch:hover{border-color:#b93c0b}.ds-branch:focus-visible{outline:2px solid #b93c0b;outline-offset:2px}"
     }
   ],
   "narrative": {
@@ -609,24 +684,25 @@
       },
       {
         "name": "The Hardware-Only Relief Rule",
-        "body": "Only elements that depict the P-6 (key chips, LCD chips, the panel drawing) may have bottom edges, glows or inset rings. Interface components stay flat; pressed feedback is a brightness change, never a lift or shadow.",
+        "body": "Only elements that depict the P-6 (key chips, LCD chips, the panel drawing, and the LED-Lit «lit keys»: on step cells, the current path dot, the one primary action) may have bottom edges, glows or inset rings. Interface components stay flat; pressed feedback is a brightness change, never a lift or shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** reserve Step Light (#1f6f86 / #5fb7cf) for on, current and link states.",
-      "**Do** write every P-6 control as a key chip and every display readout as an LCD chip.",
-      "**Do** keep headings on their own line in fact lists, with 18px rhythm and hairline dividers on phones.",
-      "**Do** keep text on the six-step scale and body copy at 16px with 1.55 line height, 68ch max.",
-      "**Do** keep primary controls at 44px and checkboxes at 24px on phones.",
-      "**Do** check both themes: secondary text and warning colors stay at 4.5:1 or better."
+      "Do reserve Step Light (#b93c0b / #ff6a33) for on, current, selected and link states, and LED Lit (#ff7a2b) for lit step cells, the current path dot and one primary action per screen.",
+      "Do use the body yellow (#f2df1d) only on the header’s bottom edge and the knob rings; no second yellow line, no red SAMPLING ring.",
+      "Do write every P-6 control as a key chip and every display readout as an LCD chip.",
+      "Do keep headings on their own line in fact lists, with 18px rhythm and hairline dividers on phones.",
+      "Do keep text on the six-step scale and body copy at 16px with 1.55 line height, 68ch max.",
+      "Do keep primary controls at 44px and checkboxes at 24px on phones.",
+      "Do check both themes: secondary text and warning colors stay at 4.5:1 or better."
     ],
     "donts": [
-      "**Don't** add box shadows, lifts or glows to interface components; relief belongs to the device only.",
-      "**Don't** use LCD Red outside display reproductions.",
-      "**Don't** use emoji as icons; use inline SVG in currentColor.",
-      "**Don't** bring card chrome back on phones.",
-      "**Don't** set prose in mono or headings in mono."
+      "Don't add box shadows, lifts or glows to interface components; relief belongs to the device only.",
+      "Don't use LCD Red outside display reproductions.",
+      "Don't use emoji as icons; use inline SVG in currentColor.",
+      "Don't bring card chrome back on phones.",
+      "Don't set prose in mono or headings in mono."
     ]
   }
 }

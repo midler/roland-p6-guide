@@ -152,18 +152,11 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Тренажёр Roland P-6
-Colors: primary: step-light #1f6f86; tertiary: lcd-glass #1a0d0a; neutral: paper #e7e9ec; primary: step-light-ink #ffffff; primary: step-light-soft #d6e8ee; primary: step-light-dark #5fb7cf (+23 more in the sidecar)
+Colors: primary: step-light #b93c0b; tertiary: lcd-glass #1a0d0a; neutral: paper #e7e9ec; primary: step-light-ink #ffffff; primary: step-light-soft #fbe3d8; primary: step-light-dark #ff6a33 (+23 more in the sidecar)
 Fonts: Unbounded (display, headline); Manrope (title, body, body-small); JetBrains Mono (label, key-legend)
 Spacing: hairline 4px, tight 8px, base 12px, gutter 16px, sheet 18px, section 40px
 Radius: lcd 3px, cell 4px, key 5px, control 8px, note 10px, sheet 12px, pill 999px
 North Star: "Тетрадь битмейкера"
-Rules:
-- The One Lit Step Rule. Step Light means "on, current or follow this".
-- The Display Is The Device Rule. LCD Red appears only where the P-6 display is being reproduced.
-- The Six Sizes Rule. Text uses the six scale steps (12/14/16/18/22 px and the fluid title).
-- The Device Voice Rule. Mono type means "this is on the P-6 or about the P-6 grid".
-- The Notebook Rhythm Rule. One idea per line group: a short heading on its own line, the explanation under it, space or a hairline before the next.
-- The Hardware-Only Relief Rule. Only elements that depict the P-6 (key chips, LCD chips, the panel drawing, and the LED-Lit «lit keys»: on step cells, the current path dot, the one primary action) may have bottom edges, glows or inset rings.
 Don't:
 - Don't add box shadows, lifts or glows to interface components; relief belongs to the device only.
 - Don't use LCD Red outside display reproductions.
@@ -171,8 +164,8 @@ Don't:
 - Don't bring card chrome back on phones.
 - Don't set prose in mono or headings in mono.
 Do:
-- Do reserve Step Light (#b93c0b / #ff6a33, the P-6 button-LED orange tuned for text contrast) for on, current and link states. LED Lit #ff7a2b (dark ink, soft glow, like a lit P-6 key) is only for lit step cells, the current path dot and the one primary action on a screen («Готово», the start CTA). Selected states (active tab, subnav, panel mode, chosen track variant) use Step Light text on the soft tint, not LED Lit; grid «Слушать» buttons are plain buttons.
-- Do use the P-6 body yellow (#f2df1d: case sides, CTRL knob rings) only as decoration: the header’s bottom edge and the knob rings. Never for text or states. No second yellow line under the tabs, no red SAMPLING ring in the header.
+- Do reserve Step Light (#b93c0b / #ff6a33, the P-6 button-LED orange tuned for text contrast) for on, current and link states.
+- Do use the P-6 body yellow (#f2df1d: case sides, CTRL knob rings) only as decoration: the header’s bottom edge and the knob rings.
 - Do write every P-6 control as a key chip and every display readout as an LCD chip.
 - Do keep headings on their own line in fact lists, with 18px rhythm and hairline dividers on phones.
 - Do keep text on the six-step scale and body copy at 16px with 1.55 line height, 68ch max.

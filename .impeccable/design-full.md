@@ -2,9 +2,9 @@
 name: Тренажёр Roland P-6
 description: Тетрадь битмейкера с приборными деталями — интерактивный курс по сэмплеру Roland P-6.
 colors:
-  step-light: "#1f6f86"
+  step-light: "#b93c0b"
   step-light-ink: "#ffffff"
-  step-light-soft: "#d6e8ee"
+  step-light-soft: "#fbe3d8"
   paper: "#e7e9ec"
   page: "#f6f7f8"
   page-tint: "#eef0f2"
@@ -18,9 +18,9 @@ colors:
   key-edge: "#111316"
   lcd-glass: "#1a0d0a"
   lcd-red: "#ff5a36"
-  step-light-dark: "#5fb7cf"
-  step-light-ink-dark: "#0d1316"
-  step-light-soft-dark: "#1d3540"
+  step-light-dark: "#ff6a33"
+  step-light-ink-dark: "#16181c"
+  step-light-soft-dark: "#3a1f15"
   paper-dark: "#121417"
   page-dark: "#1b1e23"
   page-tint-dark: "#22262c"
@@ -31,6 +31,11 @@ colors:
   warning-amber-dark: "#e0a446"
   key-graphite-dark: "#3a3f47"
   lcd-red-dark: "#ff6a45"
+  led-lit: "#ff7a2b"
+  led-lit-ink: "#16181c"
+  knob-ring: "#f2df1d"
+  body-yellow: "#f2df1d"
+  panel: "#1c1e22"
 typography:
   display:
     fontFamily: "Unbounded, Manrope, system-ui, sans-serif"
@@ -164,10 +169,13 @@ One accent carries meaning. Teal "step light" marks what is on: the current tab,
 
 ## Colors
 
-A cool graphite-and-paper neutral palette with one teal signal color and the P-6's own red display.
+A cool graphite-and-paper neutral palette with the P-6 button-LED orange as the one signal color, the P-6 body yellow as decoration and the P-6's own red display.
 
 ### Primary
-- **Step Light** (#1f6f86 light / #5fb7cf dark): the color of things that are on. Active tab, lit step in a grid, primary button, progress fill, links, the branch-tree trunk. Text on it is Step Light Ink (#ffffff light / #0d1316 dark). Step Light Soft (#d6e8ee / #1d3540) is its quiet tint for selected backgrounds.
+- **Step Light** (#b93c0b light / #ff6a33 dark): the P-6 button-LED orange tuned for text contrast. Links, the current state as text, selected states on the Step Light Soft tint (#fbe3d8 / #3a1f15): active tab, subnav, panel mode, chosen track variant. Text on solid Step Light is Step Light Ink (#ffffff light, #16181c dark).
+- **LED Lit** (#ff7a2b, ink #16181c): a lit P-6 key. Only lit step cells, the current path dot and the one primary action on a screen («Готово», the start CTA), with a soft glow.
+- **Body Yellow** (#f2df1d): the P-6 case sides and CTRL knob rings. Decoration only: the header’s bottom edge and the knob rings in the header. Never text or state.
+- **Panel** (#1c1e22): the dark header that reads as the device body.
 
 ### Tertiary
 - **LCD Red** (#ff5a36 light / #ff6a45 dark) on **LCD Glass** (#1a0d0a): reserved for reproductions of the P-6 seven-segment display (display readouts in text, the hero display, the panel drawing). Never used as a UI accent.
@@ -224,7 +232,7 @@ Below 560px the page goes flat: sheets, lessons, notes, grids and chord cards lo
 Flat by default. Depth is tonal: Paper behind Page, Page Tint for notes inside a page, a 1px Rule Line where two surfaces meet. There are no box shadows in the interface. The only relief in the system belongs to the device: the 2px Key Edge under key chips and the soft red glow of LCD text (text-shadow 0 0 6px at 50% of LCD Red).
 
 ### Named Rules
-**The Hardware-Only Relief Rule.** Only elements that depict the P-6 (key chips, LCD chips, the panel drawing) may have bottom edges, glows or inset rings. Interface components stay flat; pressed feedback is a brightness change, never a lift or shadow.
+**The Hardware-Only Relief Rule.** Only elements that depict the P-6 (key chips, LCD chips, the panel drawing, and the LED-Lit «lit keys»: on step cells, the current path dot, the one primary action) may have bottom edges, glows or inset rings. Interface components stay flat; pressed feedback is a brightness change, never a lift or shadow.
 
 ## Shapes
 
@@ -235,7 +243,7 @@ Soft, small radii that step up with the size of the surface: LCD chips 3px, step
 ### Buttons
 - **Shape:** gently rounded (8px).
 - **Default:** Page Tint background, Ink text, 1px Rule Line, Body Small bold, padding 7px 12px; 44px minimum height on phones.
-- **Primary:** Step Light background and border, Step Light Ink text. Used for one action per block (play, roll the dice, load code).
+- **Primary:** LED Lit background, LED Lit Ink text, a darker LED Lit border and a 2px inner bottom edge, like a lit key. One per screen («Готово», the start CTA, roll the dice, load code). Grid «▶ Слушать» buttons are plain buttons.
 - **Pressed / Focus:** brightness 0.88 while pressed, 0.12s; a 2px Step Light focus ring offset 2px. Toggle buttons expose aria-pressed.
 
 ### Chips
@@ -248,10 +256,10 @@ Soft, small radii that step up with the size of the surface: LCD chips 3px, step
 - **Lesson:** a collapsible sheet; the summary row holds a mono number badge (6px radius, Page Tint; Done Green when complete), the title, the session estimate and a step counter.
 
 ### Navigation
-- **Tab bar:** sticky, Page background, Pencil bold Body Small tabs with 8px radius; the active tab is a Step Light pill. On phones it scrolls sideways with a fade at the right edge and keeps the active tab in view.
+- **Tab bar:** sticky, Page background, Pencil bold Body Small tabs with 8px radius; the active tab is Step Light text on the Step Light Soft tint (the same on the phone bottom bar). One yellow line only: the header’s bottom edge; no line under the tabs. On phones it scrolls sideways with a fade at the right edge and keeps the active tab in view.
 
 ### Step Grid (signature)
-16 cells per row in a Page Tint well, 26px tall, 4px radius, 1px Rule Line. A lit cell is Step Light; probability shows as a 45% lit cell with its percentage, ratchets as ×N, velocity and level as a Step Light bar from the bottom. Step numbers sit on top in mono, the beat numbers (1, 5, 9, 13) in Step Light, the P-6 key names under them. The playhead is a 2px LCD Red outline.
+16 cells per row in a Page Tint well, 26px tall, 4px radius, 1px Rule Line. A lit cell is LED Lit with a soft glow; probability shows as a 45% lit cell with its percentage, ratchets as ×N, velocity and level as a Step Light bar from the bottom. Step numbers sit on top in mono, the beat numbers (1, 5, 9, 13) in Step Light, the P-6 key names under them. The playhead is a 2px LCD Red outline.
 
 ### Branch Tree (signature)
 A 4px Step Light trunk with 2px connectors to branch tiles: Page sheets with a Unbounded name, «Открыть →» in Step Light, a lesson list and a progress line.
@@ -259,7 +267,8 @@ A 4px Step Light trunk with 2px connectors to branch tiles: Page sheets with a U
 ## Do's and Don'ts
 
 ### Do:
-- **Do** reserve Step Light (#1f6f86 / #5fb7cf) for on, current and link states.
+- **Do** reserve Step Light (#b93c0b / #ff6a33) for on, current, selected and link states, and LED Lit (#ff7a2b) for lit step cells, the current path dot and one primary action per screen.
+- **Do** use the body yellow (#f2df1d) only on the header’s bottom edge and the knob rings; no second yellow line, no red SAMPLING ring.
 - **Do** write every P-6 control as a key chip and every display readout as an LCD chip.
 - **Do** keep headings on their own line in fact lists, with 18px rhythm and hairline dividers on phones.
 - **Do** keep text on the six-step scale and body copy at 16px with 1.55 line height, 68ch max.
