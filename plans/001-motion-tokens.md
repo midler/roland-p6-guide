@@ -1,6 +1,6 @@
 # 001 — Ввести токены движения и перевести на них существующие кривые
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 3fb6912
 - **Severity**: MEDIUM
 - **Category**: Cohesion & tokens
