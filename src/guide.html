@@ -562,6 +562,7 @@ details.refbox>.box{margin-top:8px}
 details.recipebox>.recipe{display:grid;gap:12px;padding-top:8px}details.recipebox>.recipe p{margin:0}
 @media (max-width:560px){.focusmode:not(.showref):not(.verifying) .lbody{min-height:calc(100svh - 160px - env(safe-area-inset-bottom,0px))}.focusmode .lbody>.focusbar{margin-top:auto}.focusmode .lbody>.fpos{margin-bottom:-4px}}
 .focusbar .btn,.ftools .btn,.verify .btn{gap:6px}
+.verify.sesend{border-color:var(--line)}.verify.sesend .lcd{justify-self:start}
 .focusmode.verifying .lbody>.ftools{display:none}
 .verify h4:focus:not(:focus-visible){outline:none}
 .nextles{margin:0}
@@ -2470,7 +2471,7 @@ const LESSON_LINKS={"23":["freesound","pixabay","n99","akwf","audacity","digicha
 function linksBox(keys){return `<div class="box"><h4>Сайты и программы</h4><ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">${keys.map(k=>{const L=LINKS[k];return `<li><a href="${L[1]}" target="_blank" rel="noopener">${esc(L[0])} <span aria-hidden="true">↗</span></a><br>${esc(relabel(L[2]))}</li>`}).join("")}</ul></div>`}
 let focus=store.get("p6focus",{});function saveFocus(){store.set("p6focus",focus)}
 let fullPref=store.get("p6full",{});
-function autoStep(l){if(focus[l.n]!=null||fullPref[l.n]||!matchMedia("(max-width:560px)").matches)return;const i=act(l).find(k=>!done[l.n+"-"+k]);if(i!=null)focus[l.n]=i}
+function autoStep(l){if(focus[l.n]!=null||fullPref[l.n])return;const i=act(l).find(k=>!done[l.n+"-"+k]);if(i!=null)focus[l.n]=i}
 function stepGrid(n,txt){const G=GRIDS[n];if(!G)return -1;const t=txt.replace(/\([^)]*\)/g,"");const set=new Set();for(const m of t.matchAll(/шаг(?:и|ах|ам)\s+([\d\s,и]+)/gi))for(const d of m[1].match(/\d+/g)||[])set.add(+d);if(set.size<2)return -1;const S=[...set];
  const fit=r=>{const rs=new Set(r.s||[]);return S.every(x=>rs.has(x))&&(S.length===rs.size||S.length>=3)};for(let gi=0;gi<G.length;gi++){const ri=G[gi].rows.findIndex(fit);if(ri>=0)return [gi,ri]}return -1}
 const TIPS=new Set(["01-8","02-4","02-6","02-10","02-11","02-12","09-7","13-8","19-2","21-3","T2-6"]);
@@ -2538,7 +2539,7 @@ function earlierNote(r){const base=SECTIONS[0],idx=base.order.indexOf(r.l.n),upt
 function renderResume(){document.body.classList.toggle("returning",Object.keys(done).length>0);const r=resumePoint();const all=lessons.length,dl=lessons.filter(l=>doneCnt(l)===act(l).length).length;
  const html=!r?`<a class="btn primary" href="#tracks">Все уроки пройдены. Дальше: собери трек <span aria-hidden="true">→</span></a>`
  :r.fresh?`<a class="btn primary" href="#${lessonHash(r.l.n)}" data-open="${r.l.n}" data-step="${r.i}">Начать с урока ${lbl(r.l.n)} · ${esc(r.l.t)} <span aria-hidden="true">→</span></a><p>Первый урок без компьютера: наушники, звук пэдов и заводские паттерны. Следом — бэкап заводских звуков, чтобы дальше смело экспериментировать.</p>`
- :`<a class="btn primary" href="#${lessonHash(r.l.n)}" data-open="${r.l.n}" data-step="${r.i}">Продолжить: ${lbl(r.l.n)} · ${esc(r.l.t)} <small>шаг ${r.k+1} из ${r.tot}</small> <span aria-hidden="true">→</span></a>${earlierNote(r)}<p>${progressLine()}</p>`;
+ :`<a class="btn primary" href="#${lessonHash(r.l.n)}" data-open="${r.l.n}" data-step="${r.i}">Продолжить: ${lbl(r.l.n)} · ${esc(r.l.t)} <small>${(PARTS[r.l.n]||[]).length?`занятие ${(PARTS[r.l.n]||[]).filter(x=>x<=r.i).length+1} · `:""}шаг ${r.k+1} из ${r.tot}</small> <span aria-hidden="true">→</span></a>${earlierNote(r)}<p>${progressLine()}</p>`;
  const s=document.getElementById("resumeStart");if(s)s.innerHTML=html;const l=document.getElementById("resumeLessons");if(l)l.innerHTML=html.replace(/<p>[^<]*<\/p>$/,"")}
 function progressLine(){const b=secStats(SECTIONS[0]);
  if(b.dn<b.ls.length){const r=resumePoint();return `База: пройдено ${b.dn} из ${b.ls.length} ${plural(b.ls.length,"урока","уроков","уроков")} · ${b.sd} из ${b.steps} ${plural(b.steps,"шага","шагов","шагов")}`+(r&&SECTIONS[0].order.includes(r.l.n)?` · дальше урок ${lbl(r.l.n)}`:"")}
@@ -2599,7 +2600,7 @@ function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}
 function refreshTiles(){const bs=document.getElementById("baseStat");if(bs){const b=SECTIONS[0],t=secStats(b);bs.textContent=`${b.span} · пройдено уроков ${t.dn} из ${t.ls.length}`}
  const bo=document.querySelector("#branchOther .othergrid");if(bo&&curBranch){const cs=SECTIONS.find(x=>x.id===curBranch);bo.innerHTML=SECTIONS.slice(1).filter(x=>x.id!==curBranch&&!!x.genre===!!(cs&&cs.genre)).map(x=>branchTile(x,false)).join("")}const fb=document.getElementById("forkMain");if(fb)fb.innerHTML=SECTIONS.slice(1).filter(x=>!x.genre).map(skillTile).join("");const fg=document.getElementById("forkGenre");if(fg&&!(seqPlaying||"").startsWith("prev_"))fg.innerHTML=SECTIONS.filter(x=>x.genre).map(trackTile).join("");const pc=document.querySelector("#lessonList .pathcard");if(pc)pc.outerHTML=pathHTML();
  if(curBranch&&!document.getElementById("v-branch").hidden){const sec=SECTIONS.find(x=>x.id===curBranch),st=secStats(sec);const m=document.querySelector("#branchHead .bmeta");if(m)m.innerHTML=`<span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${st.steps?100*st.sd/st.steps:0}%"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span>`}}
-function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;const l=lessonByN(n);const a=act(l);let i=focus[n];
+function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;if(det.classList.contains("verifying")){det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove()}const l=lessonByN(n);const a=act(l);let i=focus[n];
  if(!a.includes(i)){i=a.find(k=>k>=i);if(i==null)i=a[0];focus[n]=i;saveFocus()}
  det.querySelectorAll("li.cur,li.curtip").forEach(x=>x.classList.remove("cur","curtip"));const li=det.querySelector(`li[data-si="${i}"]`);if(li)li.classList.add("cur");
  for(let k=i+1;isTip(n,k);k++){const t=det.querySelector(`li[data-si="${k}"]`);if(t)t.classList.add("curtip")}
@@ -2628,9 +2629,14 @@ host.addEventListener("click",e=>{
   setStep(k,true);
   const li=document.querySelector(`details[data-n="${n}"] li[data-si="${i}"]`);if(li){li.classList.add("on");li.querySelector("input").checked=true}
   refreshLesson(n);const a=act(l),nxt=a.find(k=>k>i&&!done[n+"-"+k])??a.find(k=>!done[n+"-"+k]);
-  if(nxt!=null){focus[n]=nxt;saveFocus();placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
+  if(nxt!=null){focus[n]=nxt;saveFocus();const sp=PARTS[n]||[],det=document.querySelector(`details[data-n="${n}"]`);
+   if(sp.includes(nxt)&&nxt>i&&det&&det.classList.contains("focusmode")){const pn=sp.filter(x=>x<=nxt).length;placeFocus(n);det.classList.add("verifying");const old=det.querySelector(".verify");if(old)old.remove();
+    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify sesend" role="group" aria-labelledby="vh_${n}"><span class="lcd" aria-hidden="true">PAUS</span><h4 id="vh_${n}" tabindex="-1">Занятие ${pn} из ${sp.length+1} готово</h4><p>Можно остановиться: отметки сохранены, в следующий раз урок откроется на занятии ${pn+1}. Паттерн на приборе сохраняй сам: ${fmt("[SHIFT] + [TIE · WRITE]")}.</p><p class="earrow"><button type="button" class="btn primary" data-sesnext="${n}">Начать занятие ${pn+1} <span aria-hidden="true">→</span></button></p></div>`);
+    const h=det.querySelector(".verify h4");if(h)h.focus();announce(`Занятие ${pn} готово`);return}
+   placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
    const nd=document.querySelector(`details[data-n="${n}"]`);nd.addEventListener("toggle",saveOpen);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
+ const sn=e.target.closest("[data-sesnext]");if(sn){const n=sn.dataset.sesnext,det=document.querySelector(`details[data-n="${n}"]`);det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();placeFocus(n,true);const g=det.querySelector("[data-fnext]");if(g)g.focus({preventScroll:true});return}
  const ts=e.target.closest("[data-tosteps]");if(ts){const det=ts.closest("details.lesson"),ol=det&&det.querySelector("ol.steps"),i=ol&&ol.querySelector("li input");if(ol){ol.firstElementChild.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});if(i)i.focus({preventScroll:true})}return}
  const pt=e.target.closest(".parts .pt");if(pt){pt.setAttribute("aria-pressed",pt.getAttribute("aria-pressed")==="true"?"false":"true");return}
  const fr=e.target.closest("[data-fref]");if(fr){const det=fr.closest("details.lesson"),on=det.classList.toggle("showref");fr.setAttribute("aria-expanded",on);fr.innerHTML=(on?"Скрыть ":"Показать ")+refLabel(lessonByN(fr.dataset.fref))+` <span aria-hidden="true">${on?"▴":"▾"}</span>`;if(on){const r=det.querySelector(".lbody>.lref");if(r)r.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"})}return}
