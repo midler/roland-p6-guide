@@ -52,10 +52,9 @@ h3{font-family:var(--f-body);font-size:var(--fs-md);font-weight:700;letter-spaci
 p{margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-html{-webkit-tap-highlight-color:transparent}
+button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,.branch,nav.tabs a{-webkit-tap-highlight-color:transparent}
 button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,.branch,nav.tabs a,summary{touch-action:manipulation}
 button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,nav.tabs a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.helpsheet,#detail,#detail.sheet{overscroll-behavior:contain}
 svg :is(path,circle,line,rect,polyline){vector-effect:non-scaling-stroke}
 .hero{padding-block:28px 18px;display:grid;gap:14px}
 header.hero{border:1px solid #2c3037;border-top:0;background:var(--panel);color:var(--panel-ink);border-radius:0 0 18px 18px;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #0e0f11,0 6px 0 var(--body-yellow)}
@@ -506,7 +505,7 @@ main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
 @media (min-width:1200px){
  #v-panel{--pw:min(1248px,calc(100vw - 32px));width:var(--pw);margin-left:calc(50% - var(--pw)/2)}
  .panelgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
- .panelgrid #detail{position:sticky;top:76px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto}
+ .panelgrid #detail{position:sticky;top:76px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain}
 }
 
 @media (max-width:1199px){
@@ -620,6 +619,20 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  #v-cheats td:first-child{min-width:0}
  #v-cheats td:last-child{font-size:var(--fs-sm);color:var(--muted)}
  #v-cheats td:last-child a::before{content:"Урок "}
+}
+/* touch targets: visual size stays, hit area reaches 44px */
+@media (min-width:561px){nav.tabs a{min-height:44px;display:inline-flex;align-items:center}}
+.pathline a{position:relative}
+.pathline a::after{content:"";position:absolute;inset:-6px}
+.pathline .pl{pointer-events:none}
+@media (pointer:coarse),(max-width:560px){
+ .subnav a{min-height:44px}
+ #v-cheats a[data-open]{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding:0 6px}
+ .seq-wrap.split .cell{height:44px}
+ /* checkbox column is part of the label's hit area (the label is a sibling of the input, not its wrapper) */
+ ol.steps>li>label{position:relative}
+ ol.steps>li>label::before{content:"";position:absolute;top:-4px;bottom:-4px;left:-40px;width:40px}
+ ol.steps>li>input{position:relative;z-index:1}
 }
 </style>
 </head>
