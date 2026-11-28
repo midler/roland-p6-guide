@@ -227,7 +227,9 @@ ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4
 .focusmode .hideinfocus{display:none!important}
 li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.permalink{font-size:var(--fs-sm)}.recs{display:grid;gap:8px}.rec{margin:0;display:grid;gap:4px}.rec audio{width:100%;max-width:520px}.stepk{font-family:var(--f-mono);font-size:max(.85em,12px);color:var(--muted);white-space:nowrap}.ftools .flink,.ftools [data-fref]{font-size:var(--fs-sm)}
 .verify{display:none}.focusmode .verify{display:grid;gap:8px;padding:14px;border:2px solid var(--done);border-radius:10px;background:var(--surface)}.verify h4{margin:0}.focusmode.verifying ol.steps li{display:none!important}.focusmode.verifying .focusbar [data-fnext]{display:none}
-.lbody>.fpos{display:none;margin:0;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted)}.focusmode .lbody>.fpos{display:block}
+.lbody>.fpos{display:none;margin:0;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted)}.focusmode .lbody>.fpos{display:grid;gap:6px}
+.fpos .leds{display:flex;gap:4px;max-width:420px}.fpos .leds i{flex:1;height:8px;border-radius:2px;background:var(--line);min-width:6px}.fpos .leds i.on{background:color-mix(in srgb,var(--ink) 40%,var(--line))}.fpos .leds i.cur{background:var(--lit);box-shadow:0 0 6px color-mix(in srgb,var(--lit) 60%,transparent)}
+.focusmode>summary .lcount{display:none}
 .codebox{display:grid;gap:8px}
 .codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:var(--fs-xs);padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
@@ -2575,7 +2577,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  det.querySelectorAll("li.cur,li.curtip").forEach(x=>x.classList.remove("cur","curtip"));const li=det.querySelector(`li[data-si="${i}"]`);if(li)li.classList.add("cur");
  for(let k=i+1;isTip(n,k);k++){const t=det.querySelector(`li[data-si="${k}"]`);if(t)t.classList.add("curtip")}
  const sp=PARTS[n]||[];let part=0;sp.forEach(x=>{if(i>=x)part++});
- det.querySelector(".fpos").textContent=`Шаг ${a.indexOf(i)+1} из ${a.length}`+(sp.length?` · занятие ${part+1}`:"");{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
+ {const dn=a.filter(k=>done[n+"-"+k]).length;det.querySelector(".fpos").innerHTML=`<span class="leds" aria-hidden="true">${a.map(k=>`<i class="${k===i?"cur":done[n+"-"+k]?"on":""}"></i>`).join("")}</span><span>Шаг ${a.indexOf(i)+1} из ${a.length} · готово ${dn}${sp.length?` · занятие ${part+1}`:""}</span>`}{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
  {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const gi=li?stepGrid(n,li.textContent):-1;box.classList.toggle("autogrid",gi>=0);box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"})}}
 ["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);
