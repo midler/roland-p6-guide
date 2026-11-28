@@ -605,6 +605,20 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  #v-cheats td:last-child{font-size:var(--fs-sm);color:var(--muted)}
  #v-cheats td:last-child a::before{content:"Урок "}
 }
+/* touch targets: visual size stays, hit area reaches 44px */
+@media (min-width:561px){nav.tabs a{min-height:44px;display:inline-flex;align-items:center}}
+.pathline a{position:relative}
+.pathline a::after{content:"";position:absolute;inset:-6px}
+.pathline .pl{pointer-events:none}
+@media (pointer:coarse),(max-width:560px){
+ .subnav a{min-height:44px}
+ #v-cheats a[data-open]{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding:0 6px}
+ .seq-wrap.split .cell{height:44px}
+ /* checkbox column is part of the label's hit area (the label is a sibling of the input, not its wrapper) */
+ ol.steps>li>label{position:relative}
+ ol.steps>li>label::before{content:"";position:absolute;top:-4px;bottom:-4px;left:-40px;width:40px}
+ ol.steps>li>input{position:relative;z-index:1}
+}
 </style>
 
 <header class="wrap hero">
