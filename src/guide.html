@@ -520,8 +520,10 @@ ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radi
 .ftools{display:none}
 .focusmode .lbody{display:flex;flex-direction:column}
 
-.focusmode .lbody>*{order:5}.focusmode .lbody>.lrow{order:0}.focusmode .lbody>.fpos{order:1}.focusmode .lbody>ol.steps{order:2}.focusmode .lbody>.verify{order:2}.focusmode .lbody>.focusbar{order:4}.focusmode .lbody>.ftools{order:3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-.focusmode:not(.showref) .lbody>.lref{display:none!important}
+.focusmode .lbody>*{order:6}.focusmode .lbody>.lrow{order:0}.focusmode .lbody>.fpos{order:1}.focusmode .lbody>ol.steps{order:2}.focusmode .lbody>.verify{order:2}.focusmode .lbody>.lref.autogrid{order:3}.focusmode .lbody>.focusbar{order:5}.focusmode .lbody>.ftools{order:4;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.focusmode:not(.showref) .lbody>.lref:not(.autogrid){display:none!important}
+.focusmode:not(.showref) .lbody>.lref.autogrid>.seq:not(.pick){display:none}
+.focusmode.verifying .lbody>.lref.autogrid{display:none!important}
 .focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
 .focusmode .lbody>.lrow .permalink,.focusmode .lbody>.lrow [data-tosteps]{display:none}
 [data-tosteps]{gap:6px}
@@ -2445,6 +2447,10 @@ function extBox(x){const r=x.filter(e=>e[2]==="roland"),c=x.filter(e=>e[2]==="co
 const LESSON_LINKS={"23":["freesound","pixabay","n99","akwf","audacity","digichain","sampletool"],"19":["digichain","audacity","sampletool"],"16":["akwf","digichain"],"14":["sampletool","factory"],"00":["factory"],"27":["factory"],"22":["ableton"]};
 function linksBox(keys){return `<div class="box"><h4>Сайты и программы</h4><ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">${keys.map(k=>{const L=LINKS[k];return `<li><a href="${L[1]}" target="_blank" rel="noopener">${esc(L[0])} <span aria-hidden="true">↗</span></a><br>${esc(relabel(L[2]))}</li>`}).join("")}</ul></div>`}
 let focus=store.get("p6focus",{});function saveFocus(){store.set("p6focus",focus)}
+let fullPref=store.get("p6full",{});
+function autoStep(l){if(focus[l.n]!=null||fullPref[l.n]||!matchMedia("(max-width:560px)").matches)return;const i=act(l).find(k=>!done[l.n+"-"+k]);if(i!=null)focus[l.n]=i}
+function stepGrid(n,txt){const G=GRIDS[n];if(!G)return -1;const t=txt.replace(/\([^)]*\)/g,"");const set=new Set();for(const m of t.matchAll(/шаг(?:и|ах|ам)\s+([\d\s,и]+)/gi))for(const d of m[1].match(/\d+/g)||[])set.add(+d);if(set.size<2)return -1;const S=[...set];
+ return G.findIndex(g=>g.rows.some(r=>{const rs=new Set(r.s||[]);return S.every(x=>rs.has(x))&&(S.length===rs.size||S.length>=3)}))}
 const TIPS=new Set(["01-8","02-4","02-6","02-10","02-11","02-12","09-7","13-8","19-2","21-3","T2-6"]);
 function isTip(n,i){return TIPS.has(n+"-"+i)}
 function act(l){return l.steps.map((_,i)=>i).filter(i=>!isTip(l.n,i))}
@@ -2462,12 +2468,12 @@ function stepsHTML(l){const sp=PARTS[l.n]||[];const letters="абвг";let out="
  return out}
 function refLabel(l){const p=[];if(GRIDS[l.n]||TRACK.some(t=>t.n===l.n&&t.start))p.push("сетки");if(l.chords)p.push("аккорды");if(l.table)p.push("таблицу");return p.length?p.join(" и ").replace(/ и (?=.* и )/,", ")+" урока":""}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
-function lessonHTML0(l,open){
+function lessonHTML0(l,open){autoStep(l);
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
  return `<details class="lesson${complete?" complete":""}${focus[l.n]!=null?" focusmode":""}" data-n="${l.n}"${open?" open":""}>
 <summary><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></summary>
 <div class="lbody">
-<div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button>${(GRIDS[l.n]||[]).length>1?`<button type="button" class="btn quiet" data-tosteps="${l.n}">К шагам <span aria-hidden="true">↓</span></button>`:""}<a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
+${complete?doneHTML(l):""}<div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button>${(GRIDS[l.n]||[]).length>1?`<button type="button" class="btn quiet" data-tosteps="${l.n}">К шагам <span aria-hidden="true">↓</span></button>`:""}<a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
 ${l.gloss?`<details class="hideinfocus refbox"><summary>Словарик ударных: как звучит каждый барабан</summary>${stepNames(relabel(GLOSS.replace("<h4>Словарик ударных</h4>","")))}</details>`:""}${l.chords?`<div class="lref">${chordsHTML(l.chords)}</div>`:""}
 ${GRIDS[l.n]?`<div class="lref" style="display:grid;gap:10px">${gridsFor(l.n)}</div>`:""}
 ${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");return st?`<div class="lref"><details class="refbox"><summary>Пришёл сразу сюда? Собери основу по карточке</summary>${st.replace("<h4>Начать с этого урока</h4>","")}</details></div>`:""})()}<p class="fpos" aria-live="polite"></p><ol class="steps">${stepsHTML(l)}</ol>${l.table?`<div class="lref">${tableHTML(l.table)}</div>`:""}
@@ -2489,7 +2495,7 @@ ${l.task?`<div class="box task"><h4>Творческое задание</h4><p>$
 ${l.drill?[].concat(l.drill).map(d=>`<div class="box task"><h4>Упражнение · ${esc(d.t)}</h4><p>${fmt(d.goal)}</p><ol class="drill">${d.steps.map(x=>`<li>${fmt(x)}</li>`).join("")}</ol>${d.table?tableHTML(d.table):""}${d.clips?clipsHTML(d.clips):""}${d.tally?tallyHTML(l.n+"_"+d.tally):""}<p><b>Самопроверка.</b> ${fmt(d.check)}</p></div>`).join(""):""}
 <div class="box srcs"><h4>Источники</h4><ul class="small"><li><a href="${M}${l.page}.html" target="_blank" rel="noopener">Раздел руководства Roland <span aria-hidden="true">↗</span></a></li>${allVids.filter(v=>v[3].includes(l.n)).map(v=>`<li><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></div>
 </div>
-${complete?doneHTML(l):nextHTML(l)}
+${complete?"":nextHTML(l)}
 </div></details>`}
 function secOf(n){return SECTIONS.find(x=>x.order.includes(n))}
 function nextHTML(l){const sec=secOf(l.n);const nx=sec?sec.order[sec.order.indexOf(l.n)+1]:null;
@@ -2570,6 +2576,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  for(let k=i+1;isTip(n,k);k++){const t=det.querySelector(`li[data-si="${k}"]`);if(t)t.classList.add("curtip")}
  const sp=PARTS[n]||[];let part=0;sp.forEach(x=>{if(i>=x)part++});
  det.querySelector(".fpos").textContent=`Шаг ${a.indexOf(i)+1} из ${a.length}`+(sp.length?` · занятие ${part+1}`:"");{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
+ {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const gi=li?stepGrid(n,li.textContent):-1;box.classList.toggle("autogrid",gi>=0);box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"})}}
 ["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
@@ -2578,7 +2585,7 @@ host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbo
  const fd=cb.closest("details.focusmode");if(cb.checked&&fd&&cb.closest("li.cur")){const nb=fd.querySelector("[data-fnext]");if(nb){nb.click();const nf=document.querySelector(`details[data-n="${fd.dataset.n}"] [data-fnext]`)||document.querySelector(`details[data-n="${fd.dataset.n}"] .nextles a`);if(nf)nf.focus({preventScroll:true})}}});
 host.addEventListener("click",e=>{
  const f=e.target.closest("[data-focus]");if(f){const n=f.dataset.focus,l=lessonByN(n);
-  if(focus[n]!=null){delete focus[n]}else{const a=act(l);const i=a.find(k=>!done[n+"-"+k]);focus[n]=i==null?a[0]:i}saveFocus();
+  if(focus[n]!=null){delete focus[n];fullPref[n]=1}else{delete fullPref[n];const a=act(l);const i=a.find(k=>!done[n+"-"+k]);focus[n]=i==null?a[0]:i}saveFocus();store.set("p6full",fullPref);
   const det=f.closest("details");det.outerHTML=lessonHTML(l,true);const nd=document.querySelector(`details[data-n="${n}"]`);
   nd.addEventListener("toggle",saveOpen);
   if(focus[n]!=null)placeFocus(n);nd.scrollIntoView({block:"start"});if(focus[n]==null){const b=nd.querySelector("[data-focus]");if(b)b.focus({preventScroll:true})}else{const g=nd.querySelector("[data-fnext]");if(g)g.focus({preventScroll:true})}return}
