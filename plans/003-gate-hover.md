@@ -1,6 +1,6 @@
 # 003 — Ограничить :hover устройствами с курсором
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 3fb6912
 - **Severity**: MEDIUM
 - **Category**: Accessibility (touch)
