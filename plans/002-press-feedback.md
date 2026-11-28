@@ -1,6 +1,6 @@
 # 002 — Добавить тактильный отклик нажатия (scale .97)
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 3fb6912
 - **Severity**: MEDIUM
 - **Category**: Physicality & origin

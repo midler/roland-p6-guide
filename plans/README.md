@@ -5,7 +5,7 @@
 | # | План | Важность | Статус |
 | --- | --- | --- | --- |
 | 001 | [Токены движения](001-motion-tokens.md) | MEDIUM | DONE |
-| 002 | [Тактильный отклик нажатия](002-press-feedback.md) | MEDIUM | TODO |
+| 002 | [Тактильный отклик нажатия](002-press-feedback.md) | MEDIUM | DONE |
 | 003 | [Hover только для курсора](003-gate-hover.md) | MEDIUM | DONE |
 | 004 | [Появление нижней подсказки](004-helpsheet-entrance.md) | LOW | TODO |
 

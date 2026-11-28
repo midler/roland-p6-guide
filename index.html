@@ -362,8 +362,12 @@ ol.steps label,.fact p,.box p{overflow-wrap:anywhere}
 .progress .lcount{white-space:normal}
 .fork,.hero{grid-template-columns:minmax(0,1fr)}.branch{min-width:0;overflow-wrap:anywhere}.branch .bname .bt{min-width:0;flex:1}.branch .bmeta{flex-wrap:wrap}footer,.vid a,.box li{overflow-wrap:anywhere}
 h1,h2,h3,.lede,.meta,.secdesc{overflow-wrap:break-word;hyphens:auto}
-.btn,.modes button,nav.tabs a,.cell,.ctrl,.dev2 .el,.branch{transition:filter var(--dur-fast) ease,background-color var(--dur-fast) ease,border-color var(--dur-fast) ease}
+.btn,.modes button,nav.tabs a,.cell,.ctrl,.dev2 .el,.branch{transition:transform var(--dur-press) var(--ease-out),filter var(--dur-fast) ease,background-color var(--dur-fast) ease,border-color var(--dur-fast) ease}
 .btn:active,.modes button:active,nav.tabs a:active,.cell:not(:disabled):active,.ctrl:active,.dev2 .el:active,.branch:active{filter:brightness(.88)}
+@media (prefers-reduced-motion:no-preference){
+  .btn:active,.modes button:active,.cell:not(:disabled):active,.ctrl:active,.dev2 .el:active{transform:scale(.97)}
+  .branch:active{transform:scale(.98)}
+}
 @media (prefers-reduced-motion:reduce){.btn,.modes button,nav.tabs a,.cell,.ctrl,.dev2 .el,.branch{transition:none}}
 /* phones: flat layout, no card chrome */
 @media (max-width:560px){
