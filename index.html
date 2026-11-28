@@ -622,14 +622,15 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 @media (min-width:561px){nav.tabs a{min-height:44px;display:inline-flex;align-items:center}}
 .pathline a{position:relative}
 .pathline a::after{content:"";position:absolute;inset:-6px}
+.pathline .pl{pointer-events:none}
 @media (pointer:coarse),(max-width:560px){
  .subnav a{min-height:44px}
- #v-cheats a[data-open]{position:relative}
- #v-cheats a[data-open]::after{content:"";position:absolute;inset:-13px -6px}
+ #v-cheats a[data-open]{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
  .seq-wrap.split .cell{height:44px}
  /* checkbox column is part of the label's hit area (the label is a sibling of the input, not its wrapper) */
  ol.steps>li>label{position:relative}
- ol.steps>li>label::before{content:"";position:absolute;top:-10px;bottom:-10px;left:-40px;width:40px}
+ ol.steps>li>label::before{content:"";position:absolute;top:-4px;bottom:-4px;left:-40px;width:40px}
+ ol.steps>li>input{position:relative;z-index:1}
 }
 </style>
 </head>
