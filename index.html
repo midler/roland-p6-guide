@@ -618,6 +618,16 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  #v-cheats td:last-child{font-size:var(--fs-sm);color:var(--muted)}
  #v-cheats td:last-child a::before{content:"Урок "}
 }
+/* touch targets: visual size stays, hit area reaches 44px */
+@media (min-width:561px){nav.tabs a{min-height:44px;display:inline-flex;align-items:center}}
+.pathline a{position:relative}
+.pathline a::after{content:"";position:absolute;inset:-6px}
+@media (pointer:coarse),(max-width:560px){
+ .subnav a{min-height:44px}
+ #v-cheats a[data-open]{position:relative}
+ #v-cheats a[data-open]::after{content:"";position:absolute;inset:-13px -6px}
+ .seq-wrap.split .cell{height:44px}
+}
 </style>
 </head>
 <body>
