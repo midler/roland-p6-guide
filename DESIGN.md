@@ -104,8 +104,8 @@ components:
     rounded: "{rounded.control}"
     padding: "7px 12px"
   button-primary:
-    backgroundColor: "{colors.step-light}"
-    textColor: "{colors.step-light-ink}"
+    backgroundColor: "{colors.led-lit}"
+    textColor: "{colors.led-lit-ink}"
     typography: "{typography.body-small}"
     rounded: "{rounded.control}"
     padding: "7px 12px"
@@ -115,8 +115,8 @@ components:
     rounded: "{rounded.control}"
     padding: "8px 12px"
   tab-active:
-    backgroundColor: "{colors.step-light}"
-    textColor: "{colors.step-light-ink}"
+    backgroundColor: "{colors.step-light-soft}"
+    textColor: "{colors.step-light}"
     rounded: "{rounded.control}"
   sheet:
     backgroundColor: "{colors.page}"
