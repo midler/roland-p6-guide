@@ -153,7 +153,8 @@ details.menu.card{padding-block:14px}
 #chList{grid-auto-flow:row dense}
 @media (min-width:900px){.ch.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:28px;row-gap:8px;align-content:start}.ch.wide>*{grid-column:1}.ch.wide>.seq{grid-column:2;grid-row:1/span 5;align-self:start}.ch.wide>label{margin-top:0;align-self:end}}
 .ch .tags{display:flex;gap:6px;flex-wrap:wrap}
-.ch .tags span{font-size:var(--fs-xs);font-family:var(--f-mono);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.ch .tags span{font-size:var(--fs-xs);font-family:var(--f-mono);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}.ch .tags span.ok{color:var(--done);border-color:color-mix(in srgb,var(--done) 50%,transparent)}
+.ch>.chgrid>summary{font-size:var(--fs-sm);min-height:36px}.card.ch:has(>.chgrid[open]){grid-column:1/-1}
 .ch label{display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);color:var(--muted);cursor:pointer;min-height:36px}
 .ch label input{width:22px;height:22px;margin:0;accent-color:var(--done);cursor:pointer}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
@@ -2724,8 +2725,9 @@ function renderChallenges(){
   const f=document.getElementById("chFilters");
   f.innerHTML=tags.map(t=>`<button type="button" class="btn" aria-pressed="${t===chFilter}" style="${t===chFilter?"background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)":""}">${t}</button>`).join("");
   f.querySelectorAll("button").forEach(b=>b.onclick=()=>{chFilter=b.textContent;store.set("p6chf",chFilter);renderChallenges();const nb=[...f.querySelectorAll("button")].find(x=>x.textContent===chFilter);if(nb)nb.focus()});
-  const list=challenges.map((c,i)=>({...c,i})).filter(c=>chFilter==="Все"||c.tag===chFilter);
-  document.getElementById("chList").innerHTML=list.map(c=>terms(`<div class="card ch${CH_GRIDS[c.t]?" wide":""}"><div class="tags"><span>${c.tag}</span><span>после урока ${lbl(c.need)}</span></div><h3>${esc(c.t)}</h3><p class="small">${fmt(c.d)}</p>${CH_GRIDS[c.t]?(()=>{const id="ch_"+c.i;useGrid(id,CH_GRIDS[c.t]);return gridHTML(gridState[id],id)})():""}<label><input type="checkbox" data-i="${c.i}"${chDone[c.i]?" checked":""}> Сделано</label></div>`)).join("");
+  const opened=c=>{const L=lessonByN(c.need);return !L||doneCnt(L)===act(L).length};const rank=c=>chDone[c.i]?2:opened(c)?0:1;
+  const list=challenges.map((c,i)=>({...c,i})).filter(c=>chFilter==="Все"||c.tag===chFilter).sort((a,b)=>rank(a)-rank(b)||a.i-b.i);
+  document.getElementById("chList").innerHTML=list.map(c=>terms(`<div class="card ch"><div class="tags"><span>${c.tag}</span>${chDone[c.i]?"":opened(c)?`<span class="ok">доступно сейчас</span>`:`<span>после урока ${lbl(c.need)}</span>`}</div><h3>${esc(c.t)}</h3><p class="small">${fmt(c.d)}</p>${CH_GRIDS[c.t]?(()=>{const id="ch_"+c.i;useGrid(id,CH_GRIDS[c.t]);return `<details class="refbox chgrid"><summary>Показать сетку</summary>${gridHTML(gridState[id],id)}</details>`})():""}<label><input type="checkbox" data-i="${c.i}"${chDone[c.i]?" checked":""}> Сделано</label></div>`)).join("");
   const cnt=()=>{const n=Object.keys(chDone).filter(k=>challenges[k]).length,fn=list.filter(c=>chDone[c.i]).length;document.getElementById("chCount").textContent=chFilter==="Все"?`Сделано заданий: ${n} из ${challenges.length}`:`В этом фильтре сделано ${fn} из ${list.length} · всего ${n} из ${challenges.length}`};cnt();
   document.querySelectorAll("#chList input").forEach(cb=>{const card=cb.closest(".ch");card.classList.toggle("done",cb.checked);cb.onchange=()=>{if(cb.checked)chDone[cb.dataset.i]=1;else delete chDone[cb.dataset.i];store.set("p6chd",chDone);card.classList.toggle("done",cb.checked);cnt();announce(cb.checked?"Задание отмечено":"Отметка снята")}});
 }
@@ -3304,6 +3306,7 @@ function route(){
   document.body.dataset.view=h;
   {const sv=h==="branch"?((SECTIONS.find(x=>x.id===br)||{}).genre?"tracks":"skills"):h;document.querySelectorAll(".subnav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+sv?"true":"false"))}
   if(br)renderBranch(br);else curBranch=null;
+  if(h==="challenges")renderChallenges();
   const tab=["branch","skills","tracks"].includes(h)?"lessons":help?"cheats":h;
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+tab?"page":"false"));
   const cur=document.querySelector('nav.tabs a[aria-current="page"]');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
