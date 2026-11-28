@@ -228,7 +228,7 @@ ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4
 li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.permalink{font-size:var(--fs-sm)}.recs{display:grid;gap:8px}.rec{margin:0;display:grid;gap:4px}.rec audio{width:100%;max-width:520px}.stepk{font-family:var(--f-mono);font-size:max(.85em,12px);color:var(--muted);white-space:nowrap}.ftools .flink,.ftools [data-fref]{font-size:var(--fs-sm)}
 .verify{display:none}.focusmode .verify{display:grid;gap:8px;padding:14px;border:2px solid var(--done);border-radius:10px;background:var(--surface)}.verify h4{margin:0}.focusmode.verifying ol.steps li{display:none!important}.focusmode.verifying .focusbar [data-fnext]{display:none}
 .lbody>.fpos{display:none;margin:0;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted)}.focusmode .lbody>.fpos{display:grid;gap:6px}
-.fpos .leds{display:flex;gap:4px;max-width:420px}.fpos .leds i{flex:1;height:8px;border-radius:2px;background:var(--line);min-width:6px}.fpos .leds i.on{background:color-mix(in srgb,var(--ink) 40%,var(--line))}.fpos .leds i.cur{background:var(--lit);box-shadow:0 0 6px color-mix(in srgb,var(--lit) 60%,transparent)}
+.fpos .leds{display:flex;gap:4px;max-width:420px}.fpos .leds i{flex:1;height:8px;border-radius:3px;background:var(--line);min-width:6px}.fpos .leds i.on{background:color-mix(in srgb,var(--ink) 40%,var(--line))}.fpos .leds i.cur{background:var(--lit);box-shadow:0 0 6px color-mix(in srgb,var(--lit) 60%,transparent)}
 .focusmode>summary .lcount{display:none}
 .codebox{display:grid;gap:8px}
 .codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:var(--fs-xs);padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -265,7 +265,8 @@ li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.
 .skill .bt{font-weight:700}.skill .sd{font-size:var(--fs-sm);color:var(--muted)}.skill.complete{border-color:var(--done)}
 .tracks{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.trackc a.btn{text-decoration:none}
 .trackc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.trackc{position:relative}.trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tt::after{content:"";position:absolute;inset:0;border-radius:inherit}.trackc .ta{position:relative;z-index:1}.trackc:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}.trackc:has(.tt:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.trackc .tt:focus-visible{outline:none}
+.trackc{position:relative}.trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tt::after{content:"";position:absolute;inset:0;border-radius:inherit}.trackc .ta{position:relative;z-index:1}.trackc:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}.trackc .tt .go{color:var(--accent)}
+.lbody .seq,.recipe .seq{border-color:transparent}.trackc:has(.tt:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.trackc .tt:focus-visible{outline:none}
 .trackc .tprog{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}.trackc .tprog .bar{flex:1}
 h3.trkgroup{margin:18px 0 0;font-size:var(--fs-md)}
 .tree{display:grid;gap:0;margin-top:12px}
@@ -312,7 +313,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:var(--fs-sm);border-
 .box h4,.box h3,th,.dice .slot b{letter-spacing:var(--track-label);font-weight:700}
 .lcount,#ptext,.seq-head .ctl,.fpos,.lnum,td{font-variant-numeric:tabular-nums}
 ol.steps label{line-height:var(--lh-text)}
-kbd,.lcd{line-height:1.3;padding-block:.05em;vertical-align:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+kbd,.lcd{line-height:1.3;padding-block:.05em;}kbd{padding-block:.1em;}kbd,.lcd{vertical-align:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 ol.steps input{margin-top:.2em}
 /* ux audit (ui-ux-pro-max): touch targets, anchors under sticky nav, tab overflow cue */
 details.lesson,.recipe,.seq{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
@@ -446,13 +447,13 @@ main kbd[data-ctl]:hover{filter:brightness(1.25)}
 @media (max-width:560px){.mrow{grid-template-columns:minmax(0,1fr);gap:4px}}
 /* final pass: chevrons, filters row, offline note, returning start */
 .dev2 .lab{font-size:max(calc(.95cqw*var(--k,1)),11px)}
-@media (min-width:561px){.dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),11px)}.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),10px)}}
+@media (min-width:561px){.dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),11px)}.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),10px);line-height:1.05}@container (min-width:800px){.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),11px)}}}
 #v-videos .card p,#v-about .card p{max-width:68ch}
 .lesson>summary{position:relative;padding-right:40px}
 .lesson>summary::after{content:"";position:absolute;right:16px;top:50%;width:.5em;height:.5em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s ease}
 .lesson[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
 @media (max-width:560px){.lesson>summary{padding-right:28px}.lesson>summary::after{right:4px}
- .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .filters{flex-wrap:wrap}
  .filters .btn{flex:none}
  body.returning[data-view="start"] .hero .lede{display:none}}
 .offnote{margin:0;padding:10px 14px;border:1px solid var(--warn);border-radius:10px;background:color-mix(in srgb,var(--warn) 8%,var(--surface));font-size:var(--fs-sm)}
@@ -541,6 +542,7 @@ ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radi
 .focusmode:not(.showref) .lbody>.lref.autogrid>.seq:not(.pick){display:none}
 .focusmode.verifying .lbody>.lref.autogrid{display:none!important}
 .focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
+[data-progfocus]:focus-visible{outline:none}
 .focusmode .lbody>.lrow .permalink,.focusmode .lbody>.lrow [data-tosteps]{display:none}
 [data-tosteps]{gap:6px}
 details.refbox>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 0}
@@ -2066,7 +2068,7 @@ const KEYS=[["C","kC","EXIT"],["C♯","kCs","ENTER"],["D","kD","SHUFFLE"],["D♯
 const KX=[85,215,345,475,605,735,860,985,1105,1225,1350,1470,1590,1715,1840,1960];
 function devLayout(){const E=[];const add=(id,l,x,y,w,h,cls,sec,big)=>E.push({id,l,x,y,w,h,cls,sec,big});
  add(null,"90.0",350,170,220,170,"disp");add("tempo","",225,400,120,120,"knob");E.push({lab:"TEMPO/VALUE",x:300,y:470});
- add("shift","SHIFT",170,620,120,110,"");add("pattern","PATTERN",380,620,120,110,"",["STEP LOOP",380,700]);
+ add("shift","SHIFT",170,620,120,110,"");add("pattern","PATTERN",380,620,120,110,"",["STEP LOOP",380,679]);
  add("play","▶",170,780,120,110,"",["COPY",170,850]);add("rec","●",380,780,120,110,"",["QUANTIZE",380,850]);
  [["ctrl","CTRL1",590],["ctrl","CTRL2",820],["ctrl","CTRL3",1050]].forEach(c=>{add(c[0],"",c[2],250,90,90,"knob ctrlk");E.push({lab:c[1],x:c[2],y:310})});
  add("looper","LOOPER",590,430,130,120,"");add("pitchfx","PITCH",820,430,130,120,"");add("delay","DELAY",1050,430,130,120,"");
@@ -2077,12 +2079,12 @@ function devLayout(){const E=[];const add=(id,l,x,y,w,h,cls,sec,big)=>E.push({id
  [["kpitch","PITCH",1260],["kstart","START",1440],["kend","END",1620],["klevel","LEVEL",1840]].forEach(k=>{add(k[0],"",k[2],280,95,95,"knob");E.push({lab:k[1],x:k[2],y:345})});
  E.push({lab:"MIC ●",x:1190,y:410,sec:1});
  add("sampling","SAMPLING",1240,560,150,150,"round samp");
- add("lofi","LO-Fi",1420,440,110,105,"");add("gate","GATE",1570,440,110,105,"",["POLY",1570,510]);add("banks","A/E",1720,440,105,105,"");add("banks","B/F",1870,440,105,105,"");
+ add("lofi","LO-Fi",1420,440,110,105,"");add("gate","GATE",1570,440,110,105,"",["POLY",1570,489]);add("banks","A/E",1720,440,105,105,"");add("banks","B/F",1870,440,105,105,"");
  add("del","DELETE",1420,580,110,105,"",["MIC MUTE",1420,640]);add("loop","LOOP",1570,580,110,105,"",["REVERSE",1570,640]);add("banks","C/G",1720,580,105,105,"");add("banks","D/H",1870,580,105,105,"");E.push({lab:"BANK",x:1795,y:645,sec:1});
  [600,830,1060,1290,1520,1740].forEach((x,i)=>add("pads",String(i+1),x,770,175,165,"pad"));
  add("gran","GRANU-\nLAR",1940,690,110,100,"sm");add("kybd","KYBD",1940,810,110,100,"",["HOLD",1940,870]);
  KEYS.forEach((k,i)=>{add(k[1],k[0],KX[i],975,95,105,"key");E.push({lab:k[2],x:KX[i],y:1050,sec:1})});
- E.push({lab:"SAMPLE EDIT",x:985,y:892,sec:1});E.push({lab:"PTN CLEAR",x:1530,y:892,sec:1});
+ E.push({lab:"SAMPLE EDIT",x:985,y:875,sec:1});E.push({lab:"PTN CLEAR",x:1530,y:875,sec:1});
  return E}
 const PHONE=matchMedia("(max-width:560px)"),WIDE=matchMedia("(min-width:1200px)");
 function renderDevice(){
@@ -2544,7 +2546,7 @@ function skillTile(sec){const st=secStats(sec);return `<a class="skill${st.dn===
 const GENRE_TRAIT={"g-lofi":"ленивый бит со свингом, тёплые джазовые септаккорды, треск винила и приглушённые верха","g-amb":"почти без ударных: длинные тянущиеся звуки, медленные перемены и много реверба","g-dnb":"быстрый ломаный брейк около 170 BPM и глубокий бас, который движется вдвое медленнее","g-house":"бочка на каждую долю, открытый хэт между долями, клэп на «два» и «четыре»","g-dub":"медленный тяжёлый бас впереди всего, эхо и реверб как отдельный инструмент, партии то пропадают, то возвращаются","g-ukg":"бочка обходит ровный счёт, хэты сильно «качают» свингом, короткие порезанные вокальные фразы","g-min":"ровная бочка и всего несколько звуков: трек держится на повторе и мелких сдвигах тембра","g-disco":"хэт шестнадцатыми, прыгающий по октавам бас, ровная бочка и короткие танцевальные фразы","g-jungle":"порезанные и переставленные брейки на 160–175 BPM поверх медленного регги-баса","g-trap":"снейр на третьей доле — ощущение вдвое медленнее, дробные «роллы» хэтов, длинный гудящий бас","g-french":"зацикленная диско-фраза, фильтр то закрывается, то открывается, звук «дышит» от компрессии","g-electro":"ломаный ритм драм-машины, сухие электронные удары, «роботизированные» звуки","g-ind":"металлические и шумовые удары, перегруз, жёсткий механический ритм из найденных звуков"};
 function trackTile(sec){const st=secStats(sec),id="prev_"+sec.id;const stg=TRACK.filter(t=>t.track!=="cmp"&&sec.order.includes(t.n)&&(t.V||t.B));const last=stg[stg.length-1];
  if(last&&!gridState[id]){const v=last.V?last.V[last.V.length-1]:{rows:last.B,len:last.lenB,swing:last.swingB};gridState[id]={t:sec.name,bpm:v.bpm||last.bpm||sec.bpm||96,rows:v.rows,len:v.len,swing:v.swing||0,loop:4}}
- return `<div class="trackc${st.dn===st.ls.length?" complete":""}"><a class="tt" href="#branch-${sec.id}">${esc(sec.name)}</a><span class="tm">${sec.bpm} BPM · ${esc(sec.dur)} · ${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")}${sec.recipe?" · есть рецепт":""}</span>${GENRE_TRAIT[sec.id]?`<span class="trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</span>`:""}<span class="ta">${last?`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(sec.name)}">▶ Слушать</button>`:""}</span>${st.sd?`<span class="tprog"><span class="bar" role="progressbar" aria-label="Шаги трека ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${100*st.sd/st.steps}%"></i></span><span>${st.dn===st.ls.length?"готово":`пройдено ${st.dn} из ${st.ls.length}`}</span></span>`:""}</div>`}
+ return `<div class="trackc${st.dn===st.ls.length?" complete":""}"><a class="tt" href="#branch-${sec.id}">${esc(sec.name)} <span class="go" aria-hidden="true">→</span></a><span class="tm">${sec.bpm} BPM · ${esc(sec.dur)} · ${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")}${sec.recipe?" · есть рецепт":""}</span>${GENRE_TRAIT[sec.id]?`<span class="trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</span>`:""}<span class="ta">${last?`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(sec.name)}">▶ Слушать</button>`:""}</span>${st.sd?`<span class="tprog"><span class="bar" role="progressbar" aria-label="Шаги трека ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${100*st.sd/st.steps}%"></i></span><span>${st.dn===st.ls.length?"готово":`пройдено ${st.dn} из ${st.ls.length}`}</span></span>`:""}</div>`}
 function skillsHTML(){const sk=SECTIONS.slice(1).filter(x=>!x.genre);return `<div class="levelhead"><h2>Навыки</h2></div><p class="secdesc">Отдельные темы, в любом порядке. Теорию можно пройти до базы, остальное — когда база пройдена или по ходу.</p><div class="skills" id="forkMain">${sk.map(skillTile).join("")}</div>`}
 function tracksHTML(){const G=SECTIONS.filter(x=>x.genre),MAIN=["g-lofi","g-amb","g-dnb"],b=secStats(SECTIONS[0]),bd=b.dn===b.ls.length;
  const root=`<a class="troot${bd?" complete":""}" href="#lessons"><span class="lcd" aria-hidden="true">${bd?"donE":"bASE"}</span><span class="tt">База</span><span class="tm">Бит, бас, ноты, моушены, запись — общее для всех жанров.</span><span class="tm">${bd?"Пройдена: можно в любой жанр.":`Пройдено ${b.dn} из ${b.ls.length} ${plural(b.ls.length,"урока","уроков","уроков")}. Лучше начать с неё.`}</span></a>`;
@@ -2701,7 +2703,7 @@ const CH_GRIDS={
 function renderChallenges(){
   const tags=["Все",...new Set(challenges.map(c=>c.tag))];
   const f=document.getElementById("chFilters");
-  f.innerHTML=tags.map(t=>`<button type="button" class="btn" aria-pressed="${t===chFilter}" style="${t===chFilter?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}">${t}</button>`).join("");
+  f.innerHTML=tags.map(t=>`<button type="button" class="btn" aria-pressed="${t===chFilter}" style="${t===chFilter?"background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)":""}">${t}</button>`).join("");
   f.querySelectorAll("button").forEach(b=>b.onclick=()=>{chFilter=b.textContent;store.set("p6chf",chFilter);renderChallenges();const nb=[...f.querySelectorAll("button")].find(x=>x.textContent===chFilter);if(nb)nb.focus()});
   const list=challenges.map((c,i)=>({...c,i})).filter(c=>chFilter==="Все"||c.tag===chFilter);
   document.getElementById("chList").innerHTML=list.map(c=>terms(`<div class="card ch${CH_GRIDS[c.t]?" wide":""}"><div class="tags"><span>${c.tag}</span><span>после урока ${lbl(c.need)}</span></div><h3>${esc(c.t)}</h3><p class="small">${fmt(c.d)}</p>${CH_GRIDS[c.t]?(()=>{const id="ch_"+c.i;useGrid(id,CH_GRIDS[c.t]);return gridHTML(gridState[id],id)})():""}<label><input type="checkbox" data-i="${c.i}"${chDone[c.i]?" checked":""}> Сделано</label></div>`)).join("");
@@ -2937,7 +2939,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");i
 function netNote(){const n=document.getElementById("offNote");if(n)n.hidden=navigator.onLine!==false}
 addEventListener("online",netNote);addEventListener("offline",netNote);netNote();
 /* keyboard: step mode and Escape */
-document.addEventListener("keydown",e=>{
+document.addEventListener("keydown",e=>{document.querySelectorAll("[data-progfocus]").forEach(x=>delete x.dataset.progfocus);
  if(e.key==="Escape"){if(closeHelp()){e.preventDefault();return}const d=document.getElementById("detail");
   if(d&&d.classList.contains("sheet")&&!document.getElementById("v-panel").hidden){d.querySelector(".sheetx").click();e.preventDefault();return}
   const cb=document.getElementById("codeBox");if(cb&&!cb.hidden){cb.hidden=true;document.getElementById("copyCode").focus();e.preventDefault();return}
@@ -3296,7 +3298,7 @@ function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${
  if(!det.open){det.open=true;saveOpen()}document.querySelectorAll("li.linked").forEach(x=>x.classList.remove("linked"));
  if(d.s!=null&&det.classList.contains("focusmode")&&act(lessonByN(d.n)).includes(d.s)){det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();focus[d.n]=d.s;saveFocus();placeFocus(d.n)}
  let tgt=det;if(d.full){const fb=det.querySelector(`#full_${d.n}`);if(fb){det.classList.remove("focusmode");tgt=fb;const sc=()=>fb.scrollIntoView({block:"start",behavior:"instant"});sc();setTimeout(sc,150);fb.focus({preventScroll:true});return}}if(d.s!=null){const li=det.querySelector(`li[data-si="${d.s}"]`);if(li){li.classList.add("linked");tgt=li}}
- const sc=()=>tgt.scrollIntoView({block:d.s!=null?"center":"start",behavior:"instant"});sc();setTimeout(sc,150);const f=d.s!=null?tgt.querySelector("input"):det.querySelector("summary");if(f)f.focus({preventScroll:true})}
+ const sc=()=>tgt.scrollIntoView({block:d.s!=null?"center":"start",behavior:"instant"});sc();setTimeout(sc,150);const f=d.s!=null?tgt.querySelector("input"):det.querySelector("summary");if(f){f.dataset.progfocus="1";f.addEventListener("blur",()=>delete f.dataset.progfocus,{once:true});f.focus({preventScroll:true})}}
 ["lessons","skills","tracks","branch"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы уроков"><a href="#lessons">Путь</a><a href="#skills">Навыки</a><a href="#tracks">Собери трек</a></nav>`));
 ["cheats","menus","about","videos"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы справки"><a href="#cheats">Шпаргалка</a><a href="#menus">Меню</a><a href="#about">О приборе</a><a href="#videos">Видео</a></nav>`));
 window.addEventListener("hashchange",()=>{const dl=/^#l-/.test(location.hash);route();if(!dl)window.scrollTo(0,0)});
