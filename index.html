@@ -51,6 +51,8 @@ h3{font-family:var(--f-body);font-size:var(--fs-md);font-weight:700;letter-spaci
 p{margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,nav.tabs a{-webkit-tap-highlight-color:transparent}
+svg :is(path,circle,line,rect,polyline){vector-effect:non-scaling-stroke}
 .hero{padding-block:28px 18px;display:grid;gap:14px}
 header.hero{border:1px solid #2c3037;border-top:0;background:var(--panel);color:var(--panel-ink);border-radius:0 0 18px 18px;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #0e0f11,0 6px 0 var(--body-yellow)}
 header.hero .meta{color:var(--panel-muted)}header.hero .lede{color:#d7dbe1}
@@ -279,14 +281,14 @@ li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.
 .skill .bt{font-weight:700}.skill .sd{font-size:var(--fs-sm);color:var(--muted)}.skill.complete{border-color:var(--done)}
 .tracks{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.trackc a.btn{text-decoration:none}
 .trackc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.trackc{position:relative}.trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tt::after{content:"";position:absolute;inset:0;border-radius:inherit}.trackc .ta{position:relative;z-index:1}.trackc:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}.trackc .tt .go{color:var(--accent)}
+.trackc{position:relative}.trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tt::after{content:"";position:absolute;inset:0;border-radius:inherit}.trackc .ta{position:relative;z-index:1}@media (hover:hover){.trackc:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}}.trackc .tt .go{color:var(--accent)}
 .lbody .seq,.recipe .seq{border-color:transparent}.trackc:has(.tt:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.trackc .tt:focus-visible{outline:none}
 .trackc .tprog{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}.trackc .tprog .bar{flex:1}
 h3.trkgroup{margin:18px 0 0;font-size:var(--fs-md)}
 .tree{display:grid;gap:0;margin-top:12px}
 .troot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-width:520px;justify-self:center;width:100%}
 .troot .lcd{grid-row:1/span 3;align-self:start;margin-top:2px}.troot .tt{font-weight:700;font-size:var(--fs-md)}.troot .tm{font-size:var(--fs-sm);color:var(--muted)}
-.troot:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}.troot.complete{border-color:var(--done)}
+@media (hover:hover){.troot:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}}.troot.complete{border-color:var(--done)}
 .tbranches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;padding-top:28px}
 .tbranches::before{content:"";position:absolute;top:0;left:50%;width:2px;height:14px;background:var(--line);transform:translateX(-1px)}
 .tbranches::after{content:"";position:absolute;top:14px;left:calc(100%/6);right:calc(100%/6);height:2px;background:var(--line)}
@@ -304,7 +306,7 @@ h3.trkgroup{margin:18px 0 0;font-size:var(--fs-md)}
 .fork::before{content:"";position:absolute;left:-1px;top:-8px;bottom:34px;width:4px;background:var(--accent)}
 .branch{position:relative;display:grid;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .branch::before{content:"";position:absolute;left:-25px;top:34px;width:24px;height:2px;background:var(--accent)}
-.branch:hover,.branch:focus-visible{border-color:var(--accent)}
+.branch:focus-visible{border-color:var(--accent)}@media (hover:hover){.branch:hover{border-color:var(--accent)}}
 .branch .bname{font-family:var(--f-display);font-size:var(--fs-md);font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .branch .bname .go{color:var(--accent);font-family:var(--f-body);font-size:var(--fs-sm);white-space:nowrap}
 .branch .bdesc{color:var(--muted);font-size:var(--fs-sm)}
@@ -432,7 +434,7 @@ kbd{font-size:max(.78em,12px)}
 .dev2 .el.dim[aria-pressed="true"],.keystrip .sk.dim[aria-pressed="true"]{opacity:1}
 .dev2 .el.sm,.dev2 .el.round{font-size:max(calc(1.1cqw*var(--k,1)),11px)}
 main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
-main kbd[data-ctl]:hover{filter:brightness(1.25)}
+@media (hover:hover){main kbd[data-ctl]:hover{filter:brightness(1.25)}}
 .helpsheet{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100vw - 16px));max-height:50vh;overflow:auto;z-index:30;background:var(--surface);border:1px solid var(--ink);border-radius:14px;padding:12px 16px 14px;overscroll-behavior:contain}
 .helpsheet .sheetx{float:right;margin:-4px -8px 0 8px;min-height:44px;min-width:44px;display:inline-flex;justify-content:center;align-items:center;padding:0;border:0;background:transparent}
 .helpsheet h3{font-size:var(--fs-md);margin:4px 0 6px}
@@ -498,7 +500,7 @@ main kbd[data-ctl]:hover{filter:brightness(1.25)}
  #v-panel{padding-bottom:46vh}
 }
 /* adapt pass 2: phone key strip, larger hit areas */
-.keystrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#1c1e22;border-radius:14px;padding:10px}
+.keystrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#1c1e22;border-radius:16px;padding:10px}
 .keystrip .sk{position:relative;min-height:60px;display:grid;place-items:center;gap:3px;padding:16px 0 6px;border:1px solid #9aa0a8;border-radius:6px;background:#e9ebee;color:#202226;font-family:var(--f-mono);cursor:pointer}
 .keystrip .sk b{font-size:var(--fs-base);line-height:1}
 .keystrip .sk i{position:absolute;top:3px;left:5px;font-style:normal;font-size:var(--fs-xs);color:#596170;line-height:1}
@@ -617,11 +619,11 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 <a class="skip" href="#" data-skip>К содержимому</a>
 <nav class="tabs" aria-label="Разделы">
   <div class="wrap">
-    <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Старт</span></a>
-    <a href="#lessons"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 10 2 2 4-4"/></svg><span>Уроки</span></a>
-    <a href="#panel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 14h1M9 14h1M12 14h1M15 14h1M18 14h1"/><rect x="5.5" y="8.5" width="5" height="2.5" rx=".5"/></svg><span>Панель</span></a>
-    <a href="#challenges"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Задания</span></a>
-    <a href="#cheats"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg><span>Справка</span></a>
+    <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Старт</span></a>
+    <a href="#lessons"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 10 2 2 4-4"/></svg><span>Уроки</span></a>
+    <a href="#panel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 14h1M9 14h1M12 14h1M15 14h1M18 14h1"/><rect x="5.5" y="8.5" width="5" height="2.5" rx=".5"/></svg><span>Панель</span></a>
+    <a href="#challenges"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Задания</span></a>
+    <a href="#cheats"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg><span>Справка</span></a>
   </div>
 </nav>
 
@@ -2497,7 +2499,7 @@ const TIPS=new Set(["01-8","02-4","02-6","02-10","02-11","02-12","09-7","13-8","
 function isTip(n,i){return TIPS.has(n+"-"+i)}
 function act(l){return l.steps.map((_,i)=>i).filter(i=>!isTip(l.n,i))}
 function doneCnt(l){return act(l).filter(i=>done[l.n+"-"+i]).length}
-const INFO=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`;
+const INFO=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`;
 function lessonByN(n){return lessons.find(l=>l.n===n)}
 function sesLabel(l){if(SES[l.n])return SES[l.n];const k=(PARTS[l.n]||[]).length+1;return "≈ "+k+(k===1?" занятие":" занятия")+" по 30 минут"}
 function stepsHTML(l){const sp=PARTS[l.n]||[];const letters="абвг";let out="";
@@ -2526,7 +2528,7 @@ ${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");retu
 <div class="ftools">${refLabel(l)?`<button type="button" class="btn quiet" data-fref="${l.n}" aria-expanded="false">Показать ${refLabel(l)} <span aria-hidden="true">▾</span></button>`:""}<a class="btn quiet flink" href="#l-${l.n}">Ссылка на шаг</a></div>
 <div class="hideinfocus" style="display:grid;gap:14px">
 ${TRACK.filter(t=>t.n===l.n||(t.also||[]).includes(l.n)).sort((a,b)=>(b.first|0)-(a.first|0)).map(trkHTML).join("")}${l.ear?l.ear.map(earHTML).join(""):""}${l.diag?l.diag.map(diagHTML).join(""):""}
-${GL[l.n]?`<p class="small"><a href="#tracks"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>${esc(GL[l.n])} <span>, рецепты жанров в «Собери трек»</span> <span aria-hidden="true">→</span></a></p>`:""}
+${GL[l.n]?`<p class="small"><a href="#tracks"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>${esc(GL[l.n])} <span>, рецепты жанров в «Собери трек»</span> <span aria-hidden="true">→</span></a></p>`:""}
 ${l.src?`<p class="small muted">Идея из ролика ${esc(l.src)}. Нажатия сверены с руководством Roland.</p>`:""}
 ${l.ext?extBox(l.ext):""}
 ${l.tc?`<div class="box"><h4>Смотри в роликах · нужен интернет</h4><p class="small">${l.tc.map(t=>{const [m,sec]=t[1].split(":").map(Number);return `<a href="https://www.youtube.com/watch?v=${t[0]}&t=${m*60+sec}s" target="_blank" rel="noopener">▶ ${t[1]} · ${esc(t[2])}</a>`}).join("<br>")}</p></div>`:""}
