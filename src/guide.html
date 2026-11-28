@@ -56,7 +56,7 @@ nav.tabs a[aria-current="page"]{background:var(--accent-soft);color:var(--accent
 main{padding-block:22px 60px}
 section.view{display:grid;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .muted{color:var(--muted)}
 .small{font-size:var(--fs-sm);line-height:1.5}
 /* hardware chips */
@@ -148,8 +148,10 @@ ol.steps li.on label{color:var(--muted)}
 .ch{display:flex;flex-direction:column;gap:8px}
 .ch>label{margin-top:auto;padding-top:4px}
 .ch.wide{grid-column:1/-1}
+details.menu.card{padding-block:14px}
+.seq>.box{margin-top:4px}
 #chList{grid-auto-flow:row dense}
-@media (min-width:900px){.ch.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);column-gap:28px;align-content:start}.ch.wide>*{grid-column:1}.ch.wide>.seq{grid-column:2;grid-row:1/span 5;align-self:start}.ch.wide>label{margin-top:0;align-self:end}}
+@media (min-width:900px){.ch.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:28px;row-gap:8px;align-content:start}.ch.wide>*{grid-column:1}.ch.wide>.seq{grid-column:2;grid-row:1/span 5;align-self:start}.ch.wide>label{margin-top:0;align-self:end}}
 .ch .tags{display:flex;gap:6px;flex-wrap:wrap}
 .ch .tags span{font-size:var(--fs-xs);font-family:var(--f-mono);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
 .ch label{display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);color:var(--muted);cursor:pointer;min-height:36px}
@@ -259,7 +261,7 @@ li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
 .skill{display:grid;gap:6px;align-content:start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .skill .bt{font-weight:700}.skill .sd{font-size:var(--fs-sm);color:var(--muted)}.skill.complete{border-color:var(--done)}
-.tracks{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.trackc a.btn{text-decoration:none}
+.tracks{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.trackc a.btn{text-decoration:none}
 .trackc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tm{font-size:var(--fs-sm);color:var(--muted);grid-column:1}
 .trackc .ta{grid-column:2;grid-row:1/span 2;display:flex;gap:6px}.trackc .bar{grid-column:1/-1}
@@ -692,7 +694,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
       <div class="fact"><h3>Реверс только на весь пэд</h3><p>Перевернуть один шаг нельзя. Нужен перевёрнутый удар — скопируй пэд и включи реверс на копии.</p></div>
     </div>
   </div>
-  <div id="aboutMore" style="display:grid;gap:14px"></div>
+  <div id="aboutMore" style="display:grid;gap:18px"></div>
 </section>
 
 <section class="view" id="v-menus" hidden>
@@ -702,7 +704,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
   </div>
   <input class="search" id="mq" type="search" placeholder="Найти: метроном, vOL, кассета, Scatter…" aria-label="Поиск по меню">
   <p class="small muted" id="mCount" aria-live="polite"></p>
-  <div id="menuList" style="display:grid;gap:10px"></div>
+  <div id="menuList" style="display:grid;gap:14px"></div>
 </section>
 
 <section class="view" id="v-videos" hidden>
