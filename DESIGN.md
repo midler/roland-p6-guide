@@ -36,6 +36,11 @@ colors:
   knob-ring: "#f2df1d"
   body-yellow: "#f2df1d"
   panel: "#1c1e22"
+  panel-ink: "#eef0f3"
+  panel-muted: "#b9c0ca"
+  key-legend-dark: "#f4f5f7"
+  key-edge-dark: "#08090b"
+  lcd-glass-dark: "#0d0605"
 typography:
   display:
     fontFamily: "Unbounded, Manrope, system-ui, sans-serif"

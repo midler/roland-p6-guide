@@ -36,6 +36,11 @@ colors:
   knob-ring: "#f2df1d"
   body-yellow: "#f2df1d"
   panel: "#1c1e22"
+  panel-ink: "#eef0f3"
+  panel-muted: "#b9c0ca"
+  key-legend-dark: "#f4f5f7"
+  key-edge-dark: "#08090b"
+  lcd-glass-dark: "#0d0605"
 typography:
   display:
     fontFamily: "Unbounded, Manrope, system-ui, sans-serif"
@@ -175,7 +180,7 @@ A cool graphite-and-paper neutral palette with the P-6 button-LED orange as the 
 - **Step Light** (#b93c0b light / #ff6a33 dark): the P-6 button-LED orange tuned for text contrast. Links, the current state as text, selected states on the Step Light Soft tint (#fbe3d8 / #3a1f15): active tab, subnav, panel mode, chosen track variant. Text on solid Step Light is Step Light Ink (#ffffff light, #16181c dark).
 - **LED Lit** (#ff7a2b, ink #16181c): a lit P-6 key. Only lit step cells, the current path dot and the one primary action on a screen («Готово», the start CTA), with a soft glow.
 - **Body Yellow** (#f2df1d): the P-6 case sides and CTRL knob rings. Decoration only: the header’s bottom edge and the knob rings in the header. Never text or state.
-- **Panel** (#1c1e22): the dark header that reads as the device body.
+- **Panel** (#1c1e22): the dark header that reads as the device body. Text on it is Panel Ink (#eef0f3), secondary text Panel Muted (#b9c0ca).
 
 ### Tertiary
 - **LCD Red** (#ff5a36 light / #ff6a45 dark) on **LCD Glass** (#1a0d0a): reserved for reproductions of the P-6 seven-segment display (display readouts in text, the hero display, the panel drawing). Never used as a UI accent.

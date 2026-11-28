@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T19:58:48+00:00",
+  "generatedAt": "2026-11-28T20:00:54+00:00",
   "title": "Design System: Тренажёр Roland P-6",
   "extensions": {
     "colorMeta": {
@@ -512,6 +512,81 @@
           "#9c9ea3",
           "#c2c4c8",
           "#eeeef0"
+        ]
+      },
+      "panel-ink": {
+        "role": "neutral",
+        "displayName": "Panel Ink",
+        "canonical": "oklch(95.4% 0.005 258.3)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232426",
+          "#3e4042",
+          "#5c5e60",
+          "#7c7d80",
+          "#9d9ea1",
+          "#c3c4c6",
+          "#eeeeef"
+        ]
+      },
+      "panel-muted": {
+        "role": "neutral",
+        "displayName": "Panel Muted",
+        "canonical": "oklch(80.5% 0.016 257.2)",
+        "tonalRamp": [
+          "#090b0f",
+          "#20242b",
+          "#3a4048",
+          "#585e67",
+          "#777e87",
+          "#999fa8",
+          "#c0c4cb",
+          "#edeef1"
+        ]
+      },
+      "key-legend-dark": {
+        "role": "tertiary",
+        "displayName": "Key Legend (dark)",
+        "canonical": "oklch(97.0% 0.003 264.5)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232425",
+          "#3f4041",
+          "#5d5e5f",
+          "#7c7d7f",
+          "#9d9ea0",
+          "#c3c4c5",
+          "#eeeeef"
+        ]
+      },
+      "key-edge-dark": {
+        "role": "tertiary",
+        "displayName": "Key Edge (dark)",
+        "canonical": "oklch(13.9% 0.005 262.8)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3e4042",
+          "#5c5e60",
+          "#7c7d80",
+          "#9d9ea1",
+          "#c3c4c6",
+          "#eeeeef"
+        ]
+      },
+      "lcd-glass-dark": {
+        "role": "tertiary",
+        "displayName": "LCD Glass (dark)",
+        "canonical": "oklch(13.3% 0.015 30.9)",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2a2220",
+          "#473d3b",
+          "#665b59",
+          "#867a78",
+          "#a79c99",
+          "#cac2c0",
+          "#f0eeed"
         ]
       }
     },
