@@ -267,7 +267,7 @@ li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.
 .skill .bt{font-weight:700}.skill .sd{font-size:var(--fs-sm);color:var(--muted)}.skill.complete{border-color:var(--done)}
 .tracks{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.trackc a.btn{text-decoration:none}
 .trackc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.trackc{position:relative}.trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tt::after{content:"";position:absolute;inset:0;border-radius:inherit}.trackc .ta{position:relative;z-index:1}.trackc:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}.trackc .tt .go{color:var(--accent)}
+.trackc{position:relative}.trackc .tt{font-weight:700;color:var(--ink);text-decoration:none}.trackc .tt::after{content:"";position:absolute;inset:0;border-radius:inherit}.trackc .ta{position:relative;z-index:1}@media (hover:hover) and (pointer:fine){.trackc:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}}.trackc .tt .go{color:var(--accent)}
 .lbody .seq,.recipe .seq{border-color:transparent}.trackc:has(.tt:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.trackc .tt:focus-visible{outline:none}
 .trackc .tprog{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}.trackc .tprog .bar{flex:1}
 h3.trkgroup{margin:18px 0 0;font-size:var(--fs-md)}
@@ -349,13 +349,13 @@ ol.steps label,.fact p,.box p{overflow-wrap:anywhere}
 .progress .lcount{white-space:normal}
 .fork,.hero{grid-template-columns:minmax(0,1fr)}.branch{min-width:0;overflow-wrap:anywhere}.branch .bname .bt{min-width:0;flex:1}.branch .bmeta{flex-wrap:wrap}footer,.vid a,.box li{overflow-wrap:anywhere}
 h1,h2,h3,.lede,.meta,.secdesc{overflow-wrap:break-word;hyphens:auto}
-.btn,.modes button,nav.tabs a,.cell,.ctrl,.dev2 .el,.branch{transition:transform var(--dur-press) var(--ease-out),filter var(--dur-fast) ease,background-color var(--dur-fast) ease,border-color var(--dur-fast) ease}
-.btn:active,.modes button:active,nav.tabs a:active,.cell:not(:disabled):active,.ctrl:active,.dev2 .el:active,.branch:active{filter:brightness(.88)}
+.btn,.modes button,nav.tabs a,button.cell,.ctrl,.dev2 button.el,.keystrip .sk,.branch{transition:transform var(--dur-press) var(--ease-out),filter var(--dur-fast) ease,background-color var(--dur-fast) ease,border-color var(--dur-fast) ease}
+.btn:active,.modes button:active,nav.tabs a:active,button.cell:not(:disabled):active,.ctrl:active,.dev2 button.el:active,.keystrip .sk:active,.branch:active{filter:brightness(.88)}
 @media (prefers-reduced-motion:no-preference){
-  .btn:active,.modes button:active,.cell:not(:disabled):active,.ctrl:active,.dev2 .el:active{transform:scale(.97)}
+  .btn:active,.modes button:active,button.cell:not(:disabled):active,.ctrl:active,.dev2 button.el:active,.keystrip .sk:active{transform:scale(.97)}
   .branch:active{transform:scale(.98)}
 }
-@media (prefers-reduced-motion:reduce){.btn,.modes button,nav.tabs a,.cell,.ctrl,.dev2 .el,.branch{transition:none}}
+@media (prefers-reduced-motion:reduce){.btn,.modes button,nav.tabs a,button.cell,.ctrl,.dev2 button.el,.keystrip .sk,.branch{transition:none}}
 /* phones: flat layout, no card chrome */
 @media (max-width:560px){
  
