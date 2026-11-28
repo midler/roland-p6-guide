@@ -554,6 +554,7 @@ ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radi
 .focusmode:not(.showref) .lbody>.lref:not(.autogrid){display:none!important}
 .focusmode:not(.showref) .lbody>.lref.autogrid>.seq:not(.pick){display:none}
 .focusmode.verifying .lbody>.lref.autogrid{display:none!important}
+.focusmode:not(.showref) .lref[data-row="0"] .seq.pick :is(.cell,.lbl):not([data-r="0"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="0"] .seq.pick .lbl[data-r="0"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="1"] .seq.pick :is(.cell,.lbl):not([data-r="1"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="1"] .seq.pick .lbl[data-r="1"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="2"] .seq.pick :is(.cell,.lbl):not([data-r="2"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="2"] .seq.pick .lbl[data-r="2"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="3"] .seq.pick :is(.cell,.lbl):not([data-r="3"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="3"] .seq.pick .lbl[data-r="3"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="4"] .seq.pick :is(.cell,.lbl):not([data-r="4"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="4"] .seq.pick .lbl[data-r="4"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="5"] .seq.pick :is(.cell,.lbl):not([data-r="5"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="5"] .seq.pick .lbl[data-r="5"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="6"] .seq.pick :is(.cell,.lbl):not([data-r="6"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="6"] .seq.pick .lbl[data-r="6"]{color:var(--accent);font-weight:700}.focusmode:not(.showref) .lref[data-row="7"] .seq.pick :is(.cell,.lbl):not([data-r="7"]){opacity:.28}.focusmode:not(.showref) .lref[data-row="7"] .seq.pick .lbl[data-r="7"]{color:var(--accent);font-weight:700}
 .focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
 [data-progfocus]:focus-visible{outline:none}
 .focusmode .lbody>.lrow .permalink,.focusmode .lbody>.lrow [data-tosteps]{display:none}
@@ -1509,7 +1510,7 @@ const lessons=[
  steps:[
  "Пустой паттерн: [PATTERN] → держи [PATTERN] и нажми шаг 2 (банк 2) → отпусти → шаг 1 (паттерн 2-01) → [PATTERN].",
  "Выбери банк с ударными: например, F — нажми [B/F] дважды (кнопка мигает). Проверь, что [KYBD] не горит. Выбери пэд бочки без звука: держи [PATTERN] + пэд [1].",
- "Нажми шаги 1, 5, 9, 13: они загорятся. Повторное нажатие стирает ноту.",
+ "Бочка (в банке F — пэд [1]): нажми шаги 1, 5, 9, 13 — они загорятся. Повторное нажатие стирает ноту.",
  "Снейр (в банке F — пэд [4]): шаги 5 и 13.",
  "Нажми [▶] и продолжай вводить на ходу. Бочка и снейр — это интро твоего трека.",
  "Сохрани интро в 2-01, пока не ушёл на перерыв: останови паттерн кнопкой [▶] и нажми [SHIFT] + [TIE · WRITE] → ⟨Ptn⟩ → [C♯ · ENTER]. Точка на дисплее исчезнет. Если паттерн играет, дисплей покажет ⟨StoP⟩ — сначала останови.",
@@ -2225,7 +2226,7 @@ function gridHTML(g,id){const nb=nBars(g),cb=(g.curBar||0)%nb;
  const KN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B","C","O−","O+","TIE"];
  const bt={3:3,6:6}[spb(g)]||4;
  const blk=(a,b)=>{const nums=R(a,b).map(i=>`<span class="num${(i-1)%bt===0&&(!g.len||i<=g.len)?" beat":""}">${i}</span>`).join("")+`<span class="num kn">кнопка</span>`+R(a,b).map((i,j)=>`<span class="num kn${j===b-a&&b%16===0?" end":""}">${KN[(i-1)%16]}</span>`).join("");
- const rows=g.rows.map((r,ri)=>`<span class="lbl">${esc(r.n)}<small>${esc(r.pad)}</small></span>`+R(a,b).map(i=>{
+ const rows=g.rows.map((r,ri)=>`<span class="lbl" data-r="${ri}">${esc(r.n)}<small>${esc(r.pad)}</small></span>`+R(a,b).map(i=>{
    if(g.len&&i>g.len)return `<span class="cell off${(i-1)%bt===0&&i>a?" q":""}" aria-hidden="true"></span>`;
    const on=(r.s||[]).includes(i),q=((i-1)%bt===0&&i>a?" q":"")+(g.hl&&g.hl.includes(i)&&(g.hlr==null||g.hlr===ri)?" hl":"");
    if(r.k==="tone"||r.k==="pad"){const bar=r.bars[cb%r.bars.length];const st=bar.find(x=>x[0]===i),hold=bar.find(x=>i>x[0]&&i<x[0]+x[1]);
@@ -2477,7 +2478,7 @@ let focus=store.get("p6focus",{});function saveFocus(){store.set("p6focus",focus
 let fullPref=store.get("p6full",{});
 function autoStep(l){if(focus[l.n]!=null||fullPref[l.n]||!matchMedia("(max-width:560px)").matches)return;const i=act(l).find(k=>!done[l.n+"-"+k]);if(i!=null)focus[l.n]=i}
 function stepGrid(n,txt){const G=GRIDS[n];if(!G)return -1;const t=txt.replace(/\([^)]*\)/g,"");const set=new Set();for(const m of t.matchAll(/шаг(?:и|ах|ам)\s+([\d\s,и]+)/gi))for(const d of m[1].match(/\d+/g)||[])set.add(+d);if(set.size<2)return -1;const S=[...set];
- return G.findIndex(g=>g.rows.some(r=>{const rs=new Set(r.s||[]);return S.every(x=>rs.has(x))&&(S.length===rs.size||S.length>=3)}))}
+ const fit=r=>{const rs=new Set(r.s||[]);return S.every(x=>rs.has(x))&&(S.length===rs.size||S.length>=3)};for(let gi=0;gi<G.length;gi++){const ri=G[gi].rows.findIndex(fit);if(ri>=0)return [gi,ri]}return -1}
 const TIPS=new Set(["01-8","02-4","02-6","02-10","02-11","02-12","09-7","13-8","19-2","21-3","T2-6"]);
 function isTip(n,i){return TIPS.has(n+"-"+i)}
 function act(l){return l.steps.map((_,i)=>i).filter(i=>!isTip(l.n,i))}
@@ -2607,7 +2608,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  for(let k=i+1;isTip(n,k);k++){const t=det.querySelector(`li[data-si="${k}"]`);if(t)t.classList.add("curtip")}
  const sp=PARTS[n]||[];let part=0;sp.forEach(x=>{if(i>=x)part++});
  {const dn=a.filter(k=>done[n+"-"+k]).length;det.querySelector(".fpos").innerHTML=`<span class="leds" aria-hidden="true">${a.map(k=>`<i class="${k===i?"cur":done[n+"-"+k]?"on":""}"></i>`).join("")}</span><span>Шаг ${a.indexOf(i)+1} из ${a.length} · готово ${dn}${sp.length?` · занятие ${part+1}`:""}</span>`}{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
- {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const gi=li?stepGrid(n,li.textContent):-1;box.classList.toggle("autogrid",gi>=0);box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
+ {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const m=li?stepGrid(n,li.textContent):-1,gi=m===-1?-1:m[0];box.classList.toggle("autogrid",gi>=0);if(gi>=0)box.dataset.row=m[1];else delete box.dataset.row;box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"})}}
 ["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
