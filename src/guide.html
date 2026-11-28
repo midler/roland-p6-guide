@@ -41,19 +41,18 @@ a{color:var(--accent)}
 .hero{padding-block:28px 18px;display:grid;gap:14px}
 header.hero{border:1px solid #2c3037;border-top:0;background:var(--panel);color:var(--panel-ink);border-radius:0 0 18px 18px;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #0e0f11,0 6px 0 var(--body-yellow)}
 header.hero .meta{color:var(--panel-muted)}header.hero .lede{color:#d7dbe1}
-header.hero::after{content:"";position:absolute;right:-28px;top:-28px;width:120px;height:120px;border-radius:50%;border:3px solid #d22;opacity:.85;pointer-events:none}
 .hero .knobs{position:absolute;right:110px;bottom:16px;display:flex;gap:12px;pointer-events:none}
 body:not([data-view="start"]) .hero .knobs{bottom:50%;transform:translateY(50%)}
 .hero .knobs i{width:22px;height:22px;border-radius:50%;background:#15171a;border:3px solid var(--knob);box-shadow:0 0 0 2px #0e0f11}.hero .knobs i.w{border-color:#e9ebee}.hero .knobs .gap{width:8px}
-@media (max-width:560px){header.hero::after{width:84px;height:84px;right:-24px;top:-24px}.hero .knobs{display:none}}
+@media (max-width:560px){.hero .knobs{display:none}.hero .ldx{display:none}}
 header.hero{margin-bottom:6px}
 .hero .lede{max-width:62ch;color:var(--muted)}
 .lcdline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .meta{font-size:var(--fs-sm);color:var(--muted)}
-nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 0 var(--body-yellow)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
 nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:var(--fs-sm);padding:8px 12px;border-radius:8px}
-nav.tabs a[aria-current="page"]{background:var(--lit);color:var(--lit-ink)}
+nav.tabs a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
 main{padding-block:22px 60px}
 section.view{display:grid;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -77,7 +76,7 @@ kbd .fn{opacity:.7;font-weight:500}
 /* panel explorer */
 .modes{display:flex;flex-wrap:wrap;gap:6px}
 .modes button,.btn{font:inherit;font-weight:700;font-size:var(--fs-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
-.modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.modes button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .btn.primary{background:var(--lit);color:var(--lit-ink);border-color:color-mix(in srgb,var(--lit) 75%,#000);box-shadow:inset 0 -2px 0 color-mix(in srgb,#000 18%,transparent)}
 .devwrap{overflow-x:auto;border-radius:14px}
 .dev2{--lit:#ff7a2b;--lit-ink:#16181c;position:relative;aspect-ratio:2000/1080;min-width:640px;background:#1c1e22;border-radius:14px;container-type:inline-size;color:#d7dbe1;font-family:var(--f-mono)}
@@ -196,7 +195,7 @@ th{font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;let
 .cell.now{outline:2px solid var(--ink);outline-offset:1px}
 .cell.hl{box-shadow:0 0 0 2px var(--warn)}
 .ear .ctl .btn{min-width:56px}
-.ear p{margin:0}.ear .earstat:empty{display:none}.btn.queued{border-style:dashed;border-color:var(--accent)}.trk .btn.shown:not(.primary){box-shadow:inset 0 -3px 0 var(--accent)}
+.ear p{margin:0}.ear .earstat:empty{display:none}.btn.queued{border-style:dashed;border-color:var(--accent)}.trk .btn.shown:not(.primary){background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .earopts{display:flex;flex-wrap:wrap;gap:6px}
 .earopts .btn{white-space:normal;text-align:left}
 .earopts.steps16{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
@@ -477,7 +476,7 @@ main kbd[data-ctl]:hover{filter:brightness(1.25)}
 nav.tabs svg{display:none}
 .subnav{display:flex;gap:6px;flex-wrap:wrap}
 .subnav a{font-size:var(--fs-sm);font-weight:700;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
-.subnav a[aria-current="true"]{color:var(--lit-ink);background:var(--lit);border-color:color-mix(in srgb,var(--lit) 75%,#000)}
+.subnav a[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .ch .seq{background:transparent;border:0;padding:0}
 .devwrap.split{display:grid;gap:8px;overflow:visible}
 .devwrap.split .dev2{min-width:0}
@@ -551,7 +550,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
   <div class="knobs" aria-hidden="true"><i></i><i></i><i></i><span class="gap"></span><i class="w"></i><i class="w"></i></div>
   <div class="lcdline"><span class="lcd big" id="lcdHero">P-6</span><span class="meta">По официальному руководству Roland, система Ver.&nbsp;1.02</span></div>
   <h1>Тренажёр Roland P-6</h1>
-  <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах. Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</p>
+  <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах.<span class="ldx"> Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</span></p>
 </header>
 
 <nav class="tabs" aria-label="Разделы">
@@ -2197,7 +2196,7 @@ function gridHTML(g,id){const nb=nBars(g),cb=(g.curBar||0)%nb;
    return `<button type="button" class="cell${on&&!(v!=null&&v<1)?" on":""}${on&&p?" on prob":""}${q}" data-g="${id}" data-r="${ri}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(r.n)}, шаг ${i}${on&&p?", вероятность "+p+"%":""}${on&&sb?", дробь ×"+sb:""}${on&&mt?", сдвиг "+(mt>0?"позже":"раньше")+" на "+Math.round(Math.abs(mt)*100)+"% шага":""}">${inner}${tag}</button>`}).join("")).join("");
  return `<div class="seq-grid" style="--cols:${b-a+1}"><span></span>${nums}${rows}</div>`};
  const split=typeof PHONE!=="undefined"&&PHONE.matches;
- return `<div class="seq" id="${id}"><div class="seq-head"><h4>${esc(g.t)}</h4><span class="ctl"><span>${g.bpm} BPM${g.scale&&g.scale!=="1_16"?" · шаг "+g.scale:""}</span>${g.noplay?"":`<button type="button" class="btn primary" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(g.t)}">▶ Слушать</button>`}${g.edited&&GRID_SRC[id]?`<button type="button" class="btn" data-greset="${id}">Вернуть пример</button>`:""}</span></div>
+ return `<div class="seq" id="${id}"><div class="seq-head"><h4>${esc(g.t)}</h4><span class="ctl"><span>${g.bpm} BPM${g.scale&&g.scale!=="1_16"?" · шаг "+g.scale:""}</span>${g.noplay?"":`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(g.t)}">▶ Слушать</button>`}${g.edited&&GRID_SRC[id]?`<button type="button" class="btn" data-greset="${id}">Вернуть пример</button>`:""}</span></div>
  ${nb>1?`<div class="earrow gbars" role="group" aria-label="Какой такт показать"><span class="small muted" aria-live="polite">${seqPlaying===id?"Сейчас звучит":"Показан"} такт ${cb+1} из ${nb}</span>${R(1,nb).map(k=>`<button type="button" class="btn" data-gbar="${id}" data-b="${k-1}" aria-pressed="${k-1===cb}">Такт ${k}</button>`).join("")}</div>`:""}<div class="seq-wrap${split||g.len>16?" split":""}">${g.len>16&&g.len%16===0?R(1,g.len/16).map(k=>[16*k-15,16*k]).map(([a,b],k)=>`<p class="small" style="margin:0">Такт ${k+1} · шаги ${a}–${b} · страница ${k+1}</p>`+(split?blk(a,a+7)+blk(a+8,b):blk(a,b))).join(""):split?(g.len===12?blk(1,6)+blk(7,12):blk(1,8)+blk(9,16)):blk(1,16)}</div><p class="seq-note">${esc(relabel(g.note||""))} Нажимай на клетки, чтобы менять бит.</p></div>`}
 const gridState={},GRID_SRC={};let GRID_SAVED=store.get("p6grid",{});
 function useGrid(id,src){GRID_SRC[id]=src;if(!gridState[id]){const g=JSON.parse(JSON.stringify(src));if(GRID_SAVED[id]){try{GRID_SAVED[id].forEach((r,ri)=>{if(g.rows[ri]){g.rows[ri].s=r.s;if(r.v)g.rows[ri].v=r.v;else delete g.rows[ri].v;if(r.p)g.rows[ri].p=r.p;else delete g.rows[ri].p;if(r.sub)g.rows[ri].sub=r.sub;else delete g.rows[ri].sub;if(r.t)g.rows[ri].t=r.t;else delete g.rows[ri].t}});g.edited=1}catch(e){}}gridState[id]=g}return gridState[id]}
