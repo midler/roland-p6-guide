@@ -440,6 +440,14 @@ kbd{font-size:max(.78em,12px)}
 main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
 @media (hover:hover) and (pointer:fine){main kbd[data-ctl]:hover{filter:brightness(1.25)}}
 .helpsheet{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100vw - 16px));max-height:50vh;overflow:auto;z-index:30;background:var(--surface);border:1px solid var(--ink);border-radius:14px;padding:12px 16px 14px;overscroll-behavior:contain}
+@media (prefers-reduced-motion:no-preference){
+  .helpsheet:not([hidden]){animation:sheetin var(--dur-ui) var(--ease-out)}
+}
+@media (prefers-reduced-motion:reduce){
+  .helpsheet:not([hidden]){animation:sheetfade var(--dur-ui) ease}
+}
+@keyframes sheetin{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes sheetfade{from{opacity:0}}
 .helpsheet .sheetx{float:right;margin:-4px -8px 0 8px;min-height:44px;min-width:44px;display:inline-flex;justify-content:center;align-items:center;padding:0;border:0;background:transparent}
 .helpsheet h3{font-size:var(--fs-md);margin:4px 0 6px}
 .helpsheet ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}

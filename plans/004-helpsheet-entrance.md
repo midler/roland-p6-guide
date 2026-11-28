@@ -1,6 +1,6 @@
 # 004 — Плавное появление нижней подсказки (`#helpSheet`)
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 3fb6912
 - **Severity**: LOW (упущенная возможность)
 - **Category**: Missed opportunities
