@@ -163,7 +163,7 @@ Rules:
 - The Six Sizes Rule. Text uses the six scale steps (12/14/16/18/22 px and the fluid title).
 - The Device Voice Rule. Mono type means "this is on the P-6 or about the P-6 grid".
 - The Notebook Rhythm Rule. One idea per line group: a short heading on its own line, the explanation under it, space or a hairline before the next.
-- The Hardware-Only Relief Rule. Only elements that depict the P-6 (key chips, LCD chips, the panel drawing) may have bottom edges, glows or inset rings.
+- The Hardware-Only Relief Rule. Only elements that depict the P-6 (key chips, LCD chips, the panel drawing, and the LED-Lit «lit keys»: on step cells, the current path dot, the one primary action) may have bottom edges, glows or inset rings.
 Don't:
 - Don't add box shadows, lifts or glows to interface components; relief belongs to the device only.
 - Don't use LCD Red outside display reproductions.

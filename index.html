@@ -534,7 +534,9 @@ ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radi
 .focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
 .focusmode .lbody>.lrow .permalink{display:none}
 @media (max-width:560px){.focusmode:not(.showref):not(.verifying) .lbody{min-height:calc(100svh - 160px - env(safe-area-inset-bottom,0px))}.focusmode .lbody>.focusbar{margin-top:auto}.focusmode .lbody>.fpos{margin-bottom:-4px}}
-.focusbar .btn,.ftools .btn{gap:6px}
+.focusbar .btn,.ftools .btn,.verify .btn{gap:6px}
+.focusmode.verifying .lbody>.ftools{display:none}
+.verify h4:focus:not(:focus-visible){outline:none}
 .nextles{margin:0}
 .nextles .btn{text-decoration:none;display:inline-block;line-height:1.4;max-width:100%;text-align:left;padding:10px 14px}
 details.ptools>summary{cursor:pointer;font-size:var(--fs-sm);font-weight:700;color:var(--muted);padding:6px 0;list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
@@ -2514,7 +2516,7 @@ function renderResume(){document.body.classList.toggle("returning",Object.keys(d
 function progressLine(){const total=lessons.reduce((a,l)=>a+act(l).length,0),n=lessons.reduce((a,l)=>a+doneCnt(l),0),dl=lessons.filter(l=>doneCnt(l)===act(l).length).length;
  const st=`${n} ${plural(n,"шаг","шага","шагов")} из ${total}`;
  if(dl)return `Пройдено ${dl} ${plural(dl,"урок","урока","уроков")} из ${lessons.length} · ${st}`;
- const r=resumePoint(),cur=r&&doneCnt(r.l)>0?r.l:null;return n?`Сделано ${st}${cur?` · урок ${lbl(cur.n)} в процессе`:""}`:`Впереди ${lessons.length} уроков и ${total} шагов`}
+ const r=resumePoint(),cur=r&&doneCnt(r.l)>0?r.l:null;return n?`Сделано ${st}${cur?` · урок ${lbl(cur.n)} в процессе`:""}`:`Впереди ${lessons.length} ${plural(lessons.length,"урок","урока","уроков")} и ${total} ${plural(total,"шаг","шага","шагов")}`}
 function secStats(sec){const ls=sec.order.map(lessonByN).filter(Boolean);
  const dn=ls.filter(l=>doneCnt(l)===act(l).length).length;
  const steps=ls.reduce((a,l)=>a+act(l).length,0),sd=ls.reduce((a,l)=>a+doneCnt(l),0);
