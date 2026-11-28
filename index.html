@@ -627,6 +627,9 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  #v-cheats a[data-open]{position:relative}
  #v-cheats a[data-open]::after{content:"";position:absolute;inset:-13px -6px}
  .seq-wrap.split .cell{height:44px}
+ /* checkbox column is part of the label's hit area (the label is a sibling of the input, not its wrapper) */
+ ol.steps>li>label{position:relative}
+ ol.steps>li>label::before{content:"";position:absolute;top:-10px;bottom:-10px;left:-40px;width:40px}
 }
 </style>
 </head>
