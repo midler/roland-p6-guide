@@ -237,7 +237,7 @@ ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4
 .focusmode ol.steps li.cur{display:grid;font-size:var(--fs-md);line-height:1.5;padding:14px;border:2px solid var(--accent);border-radius:10px;background:var(--surface)}
 .focusmode ol.steps li.cur input{width:26px;height:26px}
 .focusmode .hideinfocus{display:none!important}
-li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.permalink{font-size:var(--fs-sm)}.recs{display:grid;gap:8px}.rec{margin:0;display:grid;gap:4px}.rec audio{width:100%;max-width:520px}.stepk{font-family:var(--f-mono);font-size:max(.85em,12px);color:var(--muted);white-space:nowrap}.focusbar .flink{font-size:var(--fs-sm)}
+li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.permalink{font-size:var(--fs-sm)}.recs{display:grid;gap:8px}.rec{margin:0;display:grid;gap:4px}.rec audio{width:100%;max-width:520px}.stepk{font-family:var(--f-mono);font-size:max(.85em,12px);color:var(--muted);white-space:nowrap}.ftools .flink,.ftools [data-fref]{font-size:var(--fs-sm)}
 .verify{display:none}.focusmode .verify{display:grid;gap:8px;padding:14px;border:2px solid var(--done);border-radius:10px;background:var(--surface)}.verify h4{margin:0}.focusmode.verifying ol.steps li{display:none!important}.focusmode.verifying .focusbar [data-fnext]{display:none}
 .focusbar .fpos{font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted);margin-right:auto}
 .codebox{display:grid;gap:8px}
@@ -528,6 +528,14 @@ ol.steps li.tip .tipmark{display:grid;justify-items:center;padding-top:.15em}
 ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 .focusmode ol.steps li.curtip{display:grid;padding:0 14px}
 .focusmode .lbody>.lrow [data-focus]{display:none}
+.ftools{display:none}
+.focusmode .lbody{display:flex;flex-direction:column}
+.focusmode .lbody>*{order:4}
+.focusmode .lbody>.lrow{order:0}.focusmode .lbody>ol.steps{order:1}.focusmode .lbody>.focusbar{order:2}.focusmode .lbody>.ftools{order:3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.focusmode:not(.showref) .lbody>.lref{display:none!important}
+.focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
+.focusmode .lbody>.lrow .permalink{display:none}
+.focusbar .btn,.ftools .btn{gap:6px}
 .nextles{margin:0}
 .nextles .btn{text-decoration:none;display:inline-block;line-height:1.4;max-width:100%;text-align:left;padding:10px 14px}
 details.ptools>summary{cursor:pointer;font-size:var(--fs-sm);font-weight:700;color:var(--muted);padding:6px 0;list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
@@ -2455,6 +2463,7 @@ function stepsHTML(l){const sp=PARTS[l.n]||[];const letters="абвг";let out="
   const id=`s${l.n}-${i}`,on=done[l.n+"-"+i];
   out+=`<li class="${on?"on":""}" data-si="${i}"><input type="checkbox" id="${id}" data-k="${l.n}-${i}"${on?" checked":""}><label for="${id}">${fmt(st)}</label></li>`});
  return out}
+function refLabel(l){const p=[];if(GRIDS[l.n]||TRACK.some(t=>t.n===l.n&&t.start))p.push("сетки");if(l.chords)p.push("аккорды");if(l.table)p.push("таблицу");return p.length?p.join(" и ").replace(/ и (?=.* и )/,", ")+" урока":""}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
 function lessonHTML0(l,open){
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
@@ -2462,10 +2471,11 @@ function lessonHTML0(l,open){
 <summary><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></summary>
 <div class="lbody">
 <div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button><a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
-${l.gloss?`<div class="hideinfocus">${stepNames(relabel(GLOSS))}</div>`:""}${l.chords?chordsHTML(l.chords):""}
-${GRIDS[l.n]?`<div style="display:grid;gap:10px">${gridsFor(l.n)}</div>`:""}
-${TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("")}<ol class="steps">${stepsHTML(l)}</ol>${l.table?tableHTML(l.table):""}
-<div class="focusbar"><span class="fpos" aria-live="polite"></span><a class="btn quiet flink" href="#l-${l.n}">Ссылка на шаг</a><button type="button" class="btn" data-fprev="${l.n}"><span aria-hidden="true">←</span> Назад</button><button type="button" class="btn primary" data-fnext="${l.n}">Готово <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-focus="${l.n}">Весь урок</button><span class="khint" aria-hidden="true">Enter — готово, ← → — листать шаги</span></div>
+${l.gloss?`<div class="hideinfocus">${stepNames(relabel(GLOSS))}</div>`:""}${l.chords?`<div class="lref">${chordsHTML(l.chords)}</div>`:""}
+${GRIDS[l.n]?`<div class="lref" style="display:grid;gap:10px">${gridsFor(l.n)}</div>`:""}
+${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");return st?`<div class="lref">${st}</div>`:""})()}<ol class="steps">${stepsHTML(l)}</ol>${l.table?`<div class="lref">${tableHTML(l.table)}</div>`:""}
+<div class="focusbar"><span class="fpos" aria-live="polite"></span><button type="button" class="btn" data-fprev="${l.n}"><span aria-hidden="true">←</span> Назад</button><button type="button" class="btn primary" data-fnext="${l.n}">Готово <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-focus="${l.n}">Весь урок</button><span class="khint" aria-hidden="true">Enter — готово, ← → — листать шаги</span></div>
+<div class="ftools">${refLabel(l)?`<button type="button" class="btn quiet" data-fref="${l.n}" aria-expanded="false">Показать ${refLabel(l)} <span aria-hidden="true">▾</span></button>`:""}<a class="btn quiet flink" href="#l-${l.n}">Ссылка на шаг</a></div>
 <div class="hideinfocus" style="display:grid;gap:14px">
 ${TRACK.filter(t=>t.n===l.n||(t.also||[]).includes(l.n)).sort((a,b)=>(b.first|0)-(a.first|0)).map(trkHTML).join("")}${l.ear?l.ear.map(earHTML).join(""):""}${l.diag?l.diag.map(diagHTML).join(""):""}
 ${GL[l.n]?`<p class="small"><a href="#recipes"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>${esc(GL[l.n])} <span>, раздел «Рецепты»</span> <span aria-hidden="true">→</span></a></p>`:""}
@@ -2587,6 +2597,7 @@ host.addEventListener("click",e=>{
   if(nxt!=null){focus[n]=nxt;saveFocus();placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
    const nd=document.querySelector(`details[data-n="${n}"]`);nd.addEventListener("toggle",saveOpen);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
+ const fr=e.target.closest("[data-fref]");if(fr){const det=fr.closest("details.lesson"),on=det.classList.toggle("showref");fr.setAttribute("aria-expanded",on);fr.innerHTML=(on?"Скрыть ":"Показать ")+refLabel(lessonByN(fr.dataset.fref))+` <span aria-hidden="true">${on?"▴":"▾"}</span>`;if(on){const r=det.querySelector(".lbody>.lref");if(r)r.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"})}return}
  const pv=e.target.closest("[data-fprev]");if(pv){const n=pv.dataset.fprev,a=act(lessonByN(n)),p=a.indexOf(focus[n]);if(p>0){focus[n]=a[p-1];saveFocus();placeFocus(n,true)}return}
 });});
 function updateProgress(){
