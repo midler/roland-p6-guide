@@ -40,6 +40,8 @@ p{margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,.branch,nav.tabs a{-webkit-tap-highlight-color:transparent}
+button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,.branch,nav.tabs a,summary{touch-action:manipulation}
+button,.btn,.cell,.ctrl,.dev2 .el,.keystrip .sk,nav.tabs a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 svg :is(path,circle,line,rect,polyline){vector-effect:non-scaling-stroke}
 .hero{padding-block:28px 18px;display:grid;gap:14px}
 header.hero{border:1px solid #2c3037;border-top:0;background:var(--panel);color:var(--panel-ink);border-radius:0 0 18px 18px;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #0e0f11,0 6px 0 var(--body-yellow)}
@@ -235,7 +237,7 @@ li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.
 .fpos .leds{display:flex;gap:4px;max-width:420px}.fpos .leds i{flex:1;height:8px;border-radius:3px;background:var(--line);min-width:6px}.fpos .leds i.on{background:color-mix(in srgb,var(--ink) 40%,var(--line))}.fpos .leds i.cur{background:var(--lit);box-shadow:0 0 6px color-mix(in srgb,var(--lit) 60%,transparent)}
 .focusmode>summary .lcount{display:none}
 .codebox{display:grid;gap:8px}
-.codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:var(--fs-xs);padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:max(16px,var(--fs-xs));padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .chord{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
 .chord b{font-family:var(--f-display);font-size:var(--fs-base)}
@@ -427,7 +429,7 @@ kbd{font-size:max(.78em,12px)}
 .dev2 .el.sm,.dev2 .el.round{font-size:max(calc(1.1cqw*var(--k,1)),11px)}
 main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
 @media (hover:hover) and (pointer:fine){main kbd[data-ctl]:hover{filter:brightness(1.25)}}
-.helpsheet{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100vw - 16px));max-height:50vh;overflow:auto;z-index:30;background:var(--surface);border:1px solid var(--ink);border-radius:14px;padding:12px 16px 14px;overscroll-behavior:contain}
+.helpsheet{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100vw - 16px));max-height:50vh;max-height:50dvh;overflow:auto;z-index:30;background:var(--surface);border:1px solid var(--ink);border-radius:14px;padding:12px 16px 14px;overscroll-behavior:contain}
 @media (prefers-reduced-motion:no-preference){
   .helpsheet:not([hidden]){animation:sheetin var(--dur-ui) var(--ease-out)}
 }
@@ -490,11 +492,11 @@ main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
 @media (min-width:1200px){
  #v-panel{--pw:min(1248px,calc(100vw - 32px));width:var(--pw);margin-left:calc(50% - var(--pw)/2)}
  .panelgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
- .panelgrid #detail{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+ .panelgrid #detail{position:sticky;top:76px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain}
 }
 
 @media (max-width:1199px){
- #detail.sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));bottom:16px;z-index:15;max-height:46vh;overflow:auto;background:var(--surface);border:1px solid var(--ink);border-radius:14px;padding:12px 16px 16px;overscroll-behavior:contain}
+ #detail.sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));bottom:16px;z-index:15;max-height:46vh;max-height:46dvh;overflow:auto;background:var(--surface);border:1px solid var(--ink);border-radius:14px;padding:12px 16px 16px;overscroll-behavior:contain}
  #detail.sheet .sheetx{display:inline-flex;float:right;margin:-4px -8px 0 8px;min-height:44px;min-width:44px;justify-content:center;align-items:center;padding:0;border:0;background:transparent}
  #v-panel{padding-bottom:46vh}
 }
