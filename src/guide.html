@@ -216,7 +216,7 @@ th{font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;let
 .secdesc{color:var(--muted);font-size:var(--fs-sm);margin:-4px 0 4px}
 ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);padding-top:6px;grid-template-columns:none}
 .lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-@media (max-width:560px){.lbody>.lrow{flex-direction:column;align-items:stretch}.lbody>.lrow .goal{flex:none!important}.lbody>.lrow .btn{align-self:flex-start}}
+@media (max-width:560px){.lbody>.lrow{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.lbody>.lrow .goal{flex:1 1 100%!important}}
 .focusbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3}
 .focusmode .focusbar{display:flex}
 .focusmode ol.steps li{display:none}
@@ -519,7 +519,13 @@ ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radi
 .focusmode .lbody>*{order:5}.focusmode .lbody>.lrow{order:0}.focusmode .lbody>.fpos{order:1}.focusmode .lbody>ol.steps{order:2}.focusmode .lbody>.verify{order:2}.focusmode .lbody>.focusbar{order:4}.focusmode .lbody>.ftools{order:3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .focusmode:not(.showref) .lbody>.lref{display:none!important}
 .focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
-.focusmode .lbody>.lrow .permalink{display:none}
+.focusmode .lbody>.lrow .permalink,.focusmode .lbody>.lrow [data-tosteps]{display:none}
+[data-tosteps]{gap:6px}
+details.refbox>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 0}
+details.refbox>summary::-webkit-details-marker{display:none}
+details.refbox>summary::after{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);flex:none}
+details.refbox[open]>summary::after{transform:rotate(225deg)}
+details.refbox>.box{margin-top:8px}
 @media (max-width:560px){.focusmode:not(.showref):not(.verifying) .lbody{min-height:calc(100svh - 160px - env(safe-area-inset-bottom,0px))}.focusmode .lbody>.focusbar{margin-top:auto}.focusmode .lbody>.fpos{margin-bottom:-4px}}
 .focusbar .btn,.ftools .btn,.verify .btn{gap:6px}
 .focusmode.verifying .lbody>.ftools{display:none}
@@ -2457,10 +2463,10 @@ function lessonHTML0(l,open){
  return `<details class="lesson${complete?" complete":""}${focus[l.n]!=null?" focusmode":""}" data-n="${l.n}"${open?" open":""}>
 <summary><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></summary>
 <div class="lbody">
-<div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button><a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
-${l.gloss?`<div class="hideinfocus">${stepNames(relabel(GLOSS))}</div>`:""}${l.chords?`<div class="lref">${chordsHTML(l.chords)}</div>`:""}
+<div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button>${(GRIDS[l.n]||[]).length>1?`<button type="button" class="btn quiet" data-tosteps="${l.n}">К шагам <span aria-hidden="true">↓</span></button>`:""}<a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
+${l.gloss?`<details class="hideinfocus refbox"><summary>Словарик ударных: как звучит каждый барабан</summary>${stepNames(relabel(GLOSS.replace("<h4>Словарик ударных</h4>","")))}</details>`:""}${l.chords?`<div class="lref">${chordsHTML(l.chords)}</div>`:""}
 ${GRIDS[l.n]?`<div class="lref" style="display:grid;gap:10px">${gridsFor(l.n)}</div>`:""}
-${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");return st?`<div class="lref">${st}</div>`:""})()}<p class="fpos" aria-live="polite"></p><ol class="steps">${stepsHTML(l)}</ol>${l.table?`<div class="lref">${tableHTML(l.table)}</div>`:""}
+${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");return st?`<div class="lref"><details class="refbox"><summary>Пришёл сразу сюда? Собери основу по карточке</summary>${st.replace("<h4>Начать с этого урока</h4>","")}</details></div>`:""})()}<p class="fpos" aria-live="polite"></p><ol class="steps">${stepsHTML(l)}</ol>${l.table?`<div class="lref">${tableHTML(l.table)}</div>`:""}
 <div class="focusbar"><button type="button" class="btn" data-fprev="${l.n}"><span aria-hidden="true">←</span> Назад</button><button type="button" class="btn primary" data-fnext="${l.n}">Готово <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-focus="${l.n}">Весь урок</button><span class="khint" aria-hidden="true">Enter — готово, ← → — листать шаги</span></div>
 <div class="ftools">${refLabel(l)?`<button type="button" class="btn quiet" data-fref="${l.n}" aria-expanded="false">Показать ${refLabel(l)} <span aria-hidden="true">▾</span></button>`:""}<a class="btn quiet flink" href="#l-${l.n}">Ссылка на шаг</a></div>
 <div class="hideinfocus" style="display:grid;gap:14px">
@@ -2584,6 +2590,7 @@ host.addEventListener("click",e=>{
   if(nxt!=null){focus[n]=nxt;saveFocus();placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
    const nd=document.querySelector(`details[data-n="${n}"]`);nd.addEventListener("toggle",saveOpen);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
+ const ts=e.target.closest("[data-tosteps]");if(ts){const det=ts.closest("details.lesson"),ol=det&&det.querySelector("ol.steps"),i=ol&&ol.querySelector("li input");if(ol){ol.firstElementChild.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});if(i)i.focus({preventScroll:true})}return}
  const fr=e.target.closest("[data-fref]");if(fr){const det=fr.closest("details.lesson"),on=det.classList.toggle("showref");fr.setAttribute("aria-expanded",on);fr.innerHTML=(on?"Скрыть ":"Показать ")+refLabel(lessonByN(fr.dataset.fref))+` <span aria-hidden="true">${on?"▴":"▾"}</span>`;if(on){const r=det.querySelector(".lbody>.lref");if(r)r.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"})}return}
  const pv=e.target.closest("[data-fprev]");if(pv){const n=pv.dataset.fprev,a=act(lessonByN(n)),p=a.indexOf(focus[n]);if(p>0){focus[n]=a[p-1];saveFocus();placeFocus(n,true)}return}
 });});
