@@ -417,6 +417,18 @@ kbd{font-size:max(.78em,12px)}
 .donecard .nextles{grid-column:1/-1;margin-top:6px}
 @media (prefers-reduced-motion:no-preference){.donecard{animation:donein var(--dur-ui) var(--ease-out)}}
 @keyframes donein{from{opacity:0;transform:translateY(6px)}}
+@keyframes noticein{from{opacity:0;transform:translateY(6px)}}
+@keyframes noticefade{from{opacity:0}}
+@keyframes donblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:no-preference){
+  #codeBox:not([hidden]),#resetConfirm:not([hidden]),#undoNote:not([hidden]),#offNote:not([hidden]){animation:noticein var(--dur-ui) var(--ease-out)}
+  #undoNote{transition:opacity var(--dur-fast) ease,display var(--dur-fast) allow-discrete}
+  #undoNote[hidden]{opacity:0}
+  .troot .lcd.blink{animation:donblink 160ms steps(1) 2}
+}
+@media (prefers-reduced-motion:reduce){
+  #codeBox:not([hidden]),#resetConfirm:not([hidden]),#undoNote:not([hidden]),#offNote:not([hidden]){animation:noticefade var(--dur-ui) ease}
+}
 
 
 
@@ -576,7 +588,7 @@ ol.steps li .parts{display:none}
 [data-tosteps]{gap:6px}
 details.refbox>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 0}
 details.refbox>summary::-webkit-details-marker{display:none}
-details.refbox>summary::after{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);flex:none}
+details.refbox>summary::after{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);flex:none;transition:transform var(--dur-ui) var(--ease-in-out)}
 details.refbox[open]>summary::after{transform:rotate(225deg)}
 details.refbox>.box{margin-top:8px}
 details.recipebox>.recipe{display:grid;gap:12px;padding-top:8px}details.recipebox>.recipe p{margin:0}
@@ -589,7 +601,7 @@ details.recipebox>.recipe{display:grid;gap:12px;padding-top:8px}details.recipebo
 .nextles .btn{text-decoration:none;display:inline-block;line-height:1.4;max-width:100%;text-align:left;padding:10px 14px}
 details.ptools>summary{cursor:pointer;font-size:var(--fs-sm);font-weight:700;color:var(--muted);padding:6px 0;list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
 details.ptools>summary::-webkit-details-marker{display:none}
-details.ptools>summary::after{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+details.ptools>summary::after{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-ui) var(--ease-in-out)}
 details.ptools[open]>summary::after{transform:rotate(225deg)}
 details.ptools>div{display:grid;gap:10px;padding-top:4px}
 .modes .more{border-style:dashed}
@@ -621,6 +633,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  ol.steps>li>label::before{content:"";position:absolute;top:-4px;bottom:-4px;left:-40px;width:40px}
  ol.steps>li>input{position:relative;z-index:1}
 }
+@media (prefers-reduced-motion:reduce){details.refbox>summary::after,details.ptools>summary::after{transition:none}}
 </style>
 
 <header class="wrap hero">
@@ -2597,7 +2610,8 @@ function trackTile(sec){const st=secStats(sec),id="prev_"+sec.id;const stg=TRACK
  return `<div class="trackc${st.dn===st.ls.length?" complete":""}"><a class="tt" href="#branch-${sec.id}">${esc(sec.name)} <span class="go" aria-hidden="true">→</span></a><span class="tm">${sec.bpm} BPM · ${esc(sec.dur)} · ${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")}${sec.recipe?" · есть рецепт":""}</span>${GENRE_TRAIT[sec.id]?`<span class="trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</span>`:""}<span class="ta">${last?`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(sec.name)}">▶ Слушать</button>`:""}</span>${st.sd?`<span class="tprog"><span class="bar" role="progressbar" aria-label="Шаги трека ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${100*st.sd/st.steps}%"></i></span><span>${st.dn===st.ls.length?"готово":`пройдено ${st.dn} из ${st.ls.length}`}</span></span>`:""}</div>`}
 function skillsHTML(){const sk=SECTIONS.slice(1).filter(x=>!x.genre);return `<div class="levelhead"><h2>Навыки</h2></div><p class="secdesc">Отдельные темы, в любом порядке. Теорию можно пройти до базы, остальное — когда база пройдена или по ходу.</p><div class="skills" id="forkMain">${sk.map(skillTile).join("")}</div>`}
 function tracksHTML(){const G=SECTIONS.filter(x=>x.genre),MAIN=["g-lofi","g-amb","g-dnb"],b=secStats(SECTIONS[0]),bd=b.dn===b.ls.length;
- const root=`<a class="troot${bd?" complete":""}" href="#lessons"><span class="lcd" aria-hidden="true">${bd?"donE":"bASE"}</span><span class="tt">База</span><span class="tm">Бит, бас, ноты, моушены, запись — общее для всех жанров.</span><span class="tm">${bd?"Пройдена: можно в любой жанр.":`Пройдено ${b.dn} из ${b.ls.length} ${plural(b.ls.length,"урока","уроков","уроков")}. Лучше начать с неё.`}</span></a>`;
+ const blink=bd&&!store.get("p6blink",0);if(blink)store.set("p6blink",1);
+ const root=`<a class="troot${bd?" complete":""}" href="#lessons"><span class="lcd${blink?" blink":""}" aria-hidden="true">${bd?"donE":"bASE"}</span><span class="tt">База</span><span class="tm">Бит, бас, ноты, моушены, запись — общее для всех жанров.</span><span class="tm">${bd?"Пройдена: можно в любой жанр.":`Пройдено ${b.dn} из ${b.ls.length} ${plural(b.ls.length,"урока","уроков","уроков")}. Лучше начать с неё.`}</span></a>`;
  return `<div class="levelhead"><h2>Собери трек</h2></div><p class="secdesc">От базы — к жанрам. Трек в жанре собирается по слоям, от первого грува до записи; у главных жанров есть рецепт с сеткой. Нажми «Слушать», чтобы услышать, к чему придёшь.</p>
 <div class="tree">${root}<div class="tbranches" id="forkGenre">${G.filter(x=>MAIN.includes(x.id)).map(trackTile).join("")}</div></div>
 <h3 class="trkgroup">Ещё ${G.length-MAIN.length} ${plural(G.length-MAIN.length,"направление","направления","направлений")}</h3><p class="secdesc">В любом порядке, когда захочется нового.</p><div class="tracks">${G.filter(x=>!MAIN.includes(x.id)).map(trackTile).join("")}</div>`}
