@@ -8,7 +8,7 @@
 :root{
   --bg:#e7e9ec; --surface:#f6f7f8; --surface-2:#eef0f2; --ink:#16181c; --muted:#596170; --line:#cbd0d7;
   --accent:#b93c0b; --accent-ink:#ffffff; --accent-soft:#fbe3d8;
-  --lit:#ff5a1f; --lit-ink:#16181c; --knob:#e2d61a; --panel:#1c1e22; --panel-ink:#eef0f3; --panel-muted:#b9c0ca; --done:#2a7146; --warn:#8a5000;
+  --lit:#ff7a2b; --lit-ink:#16181c; --knob:#f2df1d; --body-yellow:#f2df1d; --panel:#1c1e22; --panel-ink:#eef0f3; --panel-muted:#b9c0ca; --done:#2a7146; --warn:#8a5000;
   --key-bg:#2a2d33; --key-ink:#f1f2f4; --key-edge:#111316;
   --lcd-bg:#1a0d0a; --lcd-ink:#ff5a36;
   --f-display:"Unbounded","Manrope",system-ui,sans-serif;
@@ -39,20 +39,21 @@ p{margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hero{padding-block:28px 18px;display:grid;gap:14px}
-header.hero{border:1px solid #2c3037;border-top:0;background:var(--panel);color:var(--panel-ink);border-radius:0 0 18px 18px;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #0e0f11}
+header.hero{border:1px solid #2c3037;border-top:0;background:var(--panel);color:var(--panel-ink);border-radius:0 0 18px 18px;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 #0e0f11,0 6px 0 var(--body-yellow)}
 header.hero .meta{color:var(--panel-muted)}header.hero .lede{color:#d7dbe1}
 header.hero::after{content:"";position:absolute;right:-28px;top:-28px;width:120px;height:120px;border-radius:50%;border:3px solid #d22;opacity:.85;pointer-events:none}
 .hero .knobs{position:absolute;right:110px;bottom:16px;display:flex;gap:12px;pointer-events:none}
 body:not([data-view="start"]) .hero .knobs{bottom:50%;transform:translateY(50%)}
-.hero .knobs i{width:22px;height:22px;border-radius:50%;background:#15171a;border:3px solid var(--knob);box-shadow:0 0 0 2px #0e0f11}
+.hero .knobs i{width:22px;height:22px;border-radius:50%;background:#15171a;border:3px solid var(--knob);box-shadow:0 0 0 2px #0e0f11}.hero .knobs i.w{border-color:#e9ebee}.hero .knobs .gap{width:8px}
 @media (max-width:560px){header.hero::after{width:84px;height:84px;right:-24px;top:-24px}.hero .knobs{display:none}}
+header.hero{margin-bottom:6px}
 .hero .lede{max-width:62ch;color:var(--muted)}
 .lcdline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .meta{font-size:var(--fs-sm);color:var(--muted)}
-nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 0 var(--body-yellow)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
 nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:var(--fs-sm);padding:8px 12px;border-radius:8px}
-nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+nav.tabs a[aria-current="page"]{background:var(--lit);color:var(--lit-ink)}
 main{padding-block:22px 60px}
 section.view{display:grid;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -77,9 +78,9 @@ kbd .fn{opacity:.7;font-weight:500}
 .modes{display:flex;flex-wrap:wrap;gap:6px}
 .modes button,.btn{font:inherit;font-weight:700;font-size:var(--fs-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
 .modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary{background:var(--lit);color:var(--lit-ink);border-color:color-mix(in srgb,var(--lit) 75%,#000);box-shadow:inset 0 -2px 0 color-mix(in srgb,#000 18%,transparent)}
 .devwrap{overflow-x:auto;border-radius:14px}
-.dev2{--lit:#ff5a1f;--lit-ink:#16181c;position:relative;aspect-ratio:2000/1080;min-width:640px;background:#1c1e22;border-radius:14px;container-type:inline-size;color:#d7dbe1;font-family:var(--f-mono)}
+.dev2{--lit:#ff7a2b;--lit-ink:#16181c;position:relative;aspect-ratio:2000/1080;min-width:640px;background:#1c1e22;border-radius:14px;container-type:inline-size;color:#d7dbe1;font-family:var(--f-mono)}
 .dev2 .el{position:absolute;display:grid;place-items:center;border:1px solid #3c424b;background:#2a2e35;color:#eef0f3;border-radius:calc(.6cqw*var(--k,1));font-size:calc(1.25cqw*var(--k,1));font-weight:700;cursor:pointer;padding:0;line-height:1.05;text-align:center}
 .dev2 .el.key{background:#e9ebee;color:#202226;border-color:#9aa0a8}
 .dev2 .el.pad{background:#f2f3f5;color:#202226;font-size:calc(2.6cqw*var(--k,1));border-radius:calc(.8cqw*var(--k,1))}
@@ -476,7 +477,7 @@ main kbd[data-ctl]:hover{filter:brightness(1.25)}
 nav.tabs svg{display:none}
 .subnav{display:flex;gap:6px;flex-wrap:wrap}
 .subnav a{font-size:var(--fs-sm);font-weight:700;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
-.subnav a[aria-current="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.subnav a[aria-current="true"]{color:var(--lit-ink);background:var(--lit);border-color:color-mix(in srgb,var(--lit) 75%,#000)}
 .ch .seq{background:transparent;border:0;padding:0}
 .devwrap.split{display:grid;gap:8px;overflow:visible}
 .devwrap.split .dev2{min-width:0}
@@ -539,7 +540,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 </style>
 
 <header class="wrap hero">
-  <div class="knobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="knobs" aria-hidden="true"><i></i><i></i><i></i><span class="gap"></span><i class="w"></i><i class="w"></i></div>
   <div class="lcdline"><span class="lcd big" id="lcdHero">P-6</span><span class="meta">По официальному руководству Roland, система Ver.&nbsp;1.02</span></div>
   <h1>Тренажёр Roland P-6</h1>
   <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах. Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</p>

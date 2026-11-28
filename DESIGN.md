@@ -31,9 +31,10 @@ colors:
   warning-amber-dark: "#e0a446"
   key-graphite-dark: "#3a3f47"
   lcd-red-dark: "#ff6a45"
-  led-lit: "#ff5a1f"
+  led-lit: "#ff7a2b"
   led-lit-ink: "#16181c"
-  knob-ring: "#e2d61a"
+  knob-ring: "#f2df1d"
+  body-yellow: "#f2df1d"
   panel: "#1c1e22"
 typography:
   display:
@@ -170,8 +171,8 @@ Don't:
 - Don't bring card chrome back on phones.
 - Don't set prose in mono or headings in mono.
 Do:
-- Do reserve Step Light (#b93c0b / #ff6a33, the P-6 button-LED orange tuned for text contrast) for on, current and link states. Lit step cells and the current path dot use LED Lit #ff5a1f with dark ink and a soft glow, like a lit P-6 key.
-- Do use the CTRL knob-ring yellow (#e2d61a) and the SAMPLING-ring red only as decoration on the panel header, never for text or states.
+- Do reserve Step Light (#b93c0b / #ff6a33, the P-6 button-LED orange tuned for text contrast) for on, current and link states. Lit step cells, the current path dot, primary buttons and the active tab use LED Lit #ff7a2b with dark ink and a soft glow, like a lit P-6 key.
+- Do use the P-6 body yellow (#f2df1d: case sides, CTRL knob rings) and the SAMPLING-ring red only as decoration: the header’s bottom edge, the line under the tabs and the knob rings. Never for text or states.
 - Do write every P-6 control as a key chip and every display readout as an LCD chip.
 - Do keep headings on their own line in fact lists, with 18px rhythm and hairline dividers on phones.
 - Do keep text on the six-step scale and body copy at 16px with 1.55 line height, 68ch max.
