@@ -239,7 +239,7 @@ ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4
 .focusmode .hideinfocus{display:none!important}
 li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.permalink{font-size:var(--fs-sm)}.recs{display:grid;gap:8px}.rec{margin:0;display:grid;gap:4px}.rec audio{width:100%;max-width:520px}.stepk{font-family:var(--f-mono);font-size:max(.85em,12px);color:var(--muted);white-space:nowrap}.ftools .flink,.ftools [data-fref]{font-size:var(--fs-sm)}
 .verify{display:none}.focusmode .verify{display:grid;gap:8px;padding:14px;border:2px solid var(--done);border-radius:10px;background:var(--surface)}.verify h4{margin:0}.focusmode.verifying ol.steps li{display:none!important}.focusmode.verifying .focusbar [data-fnext]{display:none}
-.focusbar .fpos{font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted);margin-right:auto}
+.lbody>.fpos{display:none;margin:0;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted)}.focusmode .lbody>.fpos{display:block}
 .codebox{display:grid;gap:8px}
 .codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:var(--fs-xs);padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
@@ -460,7 +460,7 @@ main kbd[data-ctl]:hover{filter:brightness(1.25)}
 /* harden pass 2: held key, keyboard hint, resume reminder */
 .dev2 .el.held{background:var(--lit);color:var(--lit-ink);border-color:var(--lit);box-shadow:0 0 calc(1.2cqw) color-mix(in srgb,var(--lit) 60%,transparent)}
 .keystrip .sk.held{background:var(--lit)}
-.khint{font-size:var(--fs-xs);color:var(--muted);flex-basis:100%}
+.khint{font-size:var(--fs-xs);color:var(--muted);margin-left:auto}
 @media (hover:none),(max-width:560px){.khint{display:none}}
 .resume .also{font-size:var(--fs-sm);color:var(--ink)}
 /* layout pass 3: panel beside its description on wide screens */
@@ -510,7 +510,6 @@ nav.tabs svg{display:none}
  html{scroll-padding-top:12px}
  details.lesson,.recipe,.seq{scroll-margin-top:12px}
  .focusbar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
- .focusbar .fpos{flex-basis:100%;margin-right:0}
  .focusbar [data-fnext]{flex:1;justify-content:center}
  #detail.sheet{left:8px;right:8px;width:auto;transform:none;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
@@ -530,11 +529,12 @@ ol.steps li.flash{outline:2px solid var(--accent);outline-offset:4px;border-radi
 .focusmode .lbody>.lrow [data-focus]{display:none}
 .ftools{display:none}
 .focusmode .lbody{display:flex;flex-direction:column}
-.focusmode .lbody>*{order:4}
-.focusmode .lbody>.lrow{order:0}.focusmode .lbody>ol.steps{order:1}.focusmode .lbody>.focusbar{order:2}.focusmode .lbody>.ftools{order:3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+
+.focusmode .lbody>*{order:5}.focusmode .lbody>.lrow{order:0}.focusmode .lbody>.fpos{order:1}.focusmode .lbody>ol.steps{order:2}.focusmode .lbody>.verify{order:2}.focusmode .lbody>.focusbar{order:4}.focusmode .lbody>.ftools{order:3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .focusmode:not(.showref) .lbody>.lref{display:none!important}
 .focusmode .lbody>.lrow .goal{color:var(--muted);font-size:var(--fs-sm)}
 .focusmode .lbody>.lrow .permalink{display:none}
+@media (max-width:560px){.focusmode:not(.showref):not(.verifying) .lbody{min-height:calc(100svh - 160px - env(safe-area-inset-bottom,0px))}.focusmode .lbody>.focusbar{margin-top:auto}.focusmode .lbody>.fpos{margin-bottom:-4px}}
 .focusbar .btn,.ftools .btn{gap:6px}
 .nextles{margin:0}
 .nextles .btn{text-decoration:none;display:inline-block;line-height:1.4;max-width:100%;text-align:left;padding:10px 14px}
@@ -2473,8 +2473,8 @@ function lessonHTML0(l,open){
 <div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button><a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
 ${l.gloss?`<div class="hideinfocus">${stepNames(relabel(GLOSS))}</div>`:""}${l.chords?`<div class="lref">${chordsHTML(l.chords)}</div>`:""}
 ${GRIDS[l.n]?`<div class="lref" style="display:grid;gap:10px">${gridsFor(l.n)}</div>`:""}
-${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");return st?`<div class="lref">${st}</div>`:""})()}<ol class="steps">${stepsHTML(l)}</ol>${l.table?`<div class="lref">${tableHTML(l.table)}</div>`:""}
-<div class="focusbar"><span class="fpos" aria-live="polite"></span><button type="button" class="btn" data-fprev="${l.n}"><span aria-hidden="true">←</span> Назад</button><button type="button" class="btn primary" data-fnext="${l.n}">Готово <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-focus="${l.n}">Весь урок</button><span class="khint" aria-hidden="true">Enter — готово, ← → — листать шаги</span></div>
+${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");return st?`<div class="lref">${st}</div>`:""})()}<p class="fpos" aria-live="polite"></p><ol class="steps">${stepsHTML(l)}</ol>${l.table?`<div class="lref">${tableHTML(l.table)}</div>`:""}
+<div class="focusbar"><button type="button" class="btn" data-fprev="${l.n}"><span aria-hidden="true">←</span> Назад</button><button type="button" class="btn primary" data-fnext="${l.n}">Готово <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-focus="${l.n}">Весь урок</button><span class="khint" aria-hidden="true">Enter — готово, ← → — листать шаги</span></div>
 <div class="ftools">${refLabel(l)?`<button type="button" class="btn quiet" data-fref="${l.n}" aria-expanded="false">Показать ${refLabel(l)} <span aria-hidden="true">▾</span></button>`:""}<a class="btn quiet flink" href="#l-${l.n}">Ссылка на шаг</a></div>
 <div class="hideinfocus" style="display:grid;gap:14px">
 ${TRACK.filter(t=>t.n===l.n||(t.also||[]).includes(l.n)).sort((a,b)=>(b.first|0)-(a.first|0)).map(trkHTML).join("")}${l.ear?l.ear.map(earHTML).join(""):""}${l.diag?l.diag.map(diagHTML).join(""):""}
