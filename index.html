@@ -23,7 +23,7 @@
   --accent:#b93c0b; --accent-ink:#ffffff; --accent-soft:#fbe3d8;
   --lit:#ff7a2b; --lit-ink:#16181c; --knob:#f2df1d; --body-yellow:#f2df1d; --panel:#1c1e22; --panel-ink:#eef0f3; --panel-muted:#b9c0ca; --done:#2a7146; --warn:#8a5000;
   --key-bg:#2a2d33; --key-ink:#f1f2f4; --key-edge:#111316;
-  --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1); --dur-fast:120ms; --dur-press:160ms; --dur-ui:200ms;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1); --dur-fast:120ms; --dur-press:160ms; --dur-ui:200ms; --dur-slow:300ms;
   --lcd-bg:#1a0d0a; --lcd-ink:#ff5a36;
   --f-display:"Unbounded","Manrope",system-ui,sans-serif;
   --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -129,7 +129,7 @@ kbd .fn{opacity:.7;font-weight:500}
 /* lessons */
 .progress{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.progress .bar{min-width:120px}
 .bar{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--done);width:0;transition:width 300ms var(--ease-out)}
+.bar i{display:block;height:100%;background:var(--done);width:0;transition:width var(--dur-slow) var(--ease-out)}
 .lesson{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .lesson>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .lesson>summary::-webkit-details-marker{display:none}
@@ -368,7 +368,6 @@ h1,h2,h3,.lede,.meta,.secdesc{overflow-wrap:break-word;hyphens:auto}
   .btn:active,.modes button:active,button.cell:not(:disabled):active,.ctrl:active,.dev2 button.el:active,.keystrip .sk:active{transform:scale(.97)}
   .branch:active{transform:scale(.98)}
 }
-@media (prefers-reduced-motion:reduce){.btn,.modes button,nav.tabs a,button.cell,.ctrl,.dev2 button.el,.keystrip .sk,.branch{transition:none}}
 /* phones: flat layout, no card chrome */
 @media (max-width:560px){
  
@@ -485,7 +484,6 @@ main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
  .filters .btn{flex:none}
  body.returning[data-view="start"] .hero .lede{display:none}}
 .offnote{margin:0;padding:10px 14px;border:1px solid var(--warn);border-radius:10px;background:color-mix(in srgb,var(--warn) 8%,var(--surface));font-size:var(--fs-sm)}
-@media (prefers-reduced-motion:reduce){.lesson>summary::after{transition:none}}
 /* polish pass 3: phones keep notebook rows, not cards */
 @media (max-width:560px){
  .fork .branch,.othergrid .branch{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0 14px}
