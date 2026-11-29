@@ -65,6 +65,16 @@ async function rangeReply(req, hit) {
     "Content-Range": "bytes " + start + "-" + end + "/" + size,
     "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes"}});
 }
+// A cached file answers without touching the network. On a miss fetch the whole file (a 206 cannot be cached),
+// so a recording that failed to download during install is saved the first time it is played.
+async function serveRange(cache, req, hit) {
+  if (hit) return rangeReply(req, hit);
+  let res;
+  try { res = await fetch(req.url); } catch (err) { return Response.error(); }
+  if (res.status !== 200) return res;
+  cache.put(req.url, res.clone()).catch(() => {});
+  return rangeReply(req, res);
+}
 // Best-effort: cache the Cyrillic and Latin web fonts up front so the first offline launch keeps the real typography.
 async function precacheFonts(cache) {
   if (!FONT_CSS) return;
@@ -100,11 +110,11 @@ self.addEventListener("fetch", e => {
   e.respondWith(
     caches.open(CACHE).then(async cache => {
       const hit = await cache.match(req, {ignoreSearch: sameOrigin, ignoreVary: sameOrigin});
+      if (sameOrigin && req.headers.has("range")) return serveRange(cache, req, hit);
       const net = fetch(req).then(res => {
         if (res && (res.status === 200 || res.type === "opaque")) cache.put(req, res.clone()).catch(() => {});
         return res;
       }).catch(() => hit || (req.mode === "navigate" ? cache.match("index.html") : undefined));
-      if (hit && req.headers.has("range")) return rangeReply(req, hit);
       return hit || net;
     })
   );
