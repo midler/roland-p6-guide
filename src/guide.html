@@ -120,7 +120,7 @@ kbd .fn{opacity:.7;font-weight:500}
 /* lessons */
 .progress{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.progress .bar{min-width:120px}
 .bar{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--done);width:0;transition:width var(--dur-slow) var(--ease-out)}
+.bar i{display:block;height:100%;background:var(--done);width:100%;transform:scaleX(0);transform-origin:left;transition:transform var(--dur-ui) var(--ease-out)}
 .lesson{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .lesson>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .lesson>summary::-webkit-details-marker{display:none}
@@ -417,11 +417,10 @@ kbd{font-size:max(.78em,12px)}
 .donecard .nextles{grid-column:1/-1;margin-top:6px}
 @media (prefers-reduced-motion:no-preference){.donecard{animation:donein var(--dur-ui) var(--ease-out)}}
 @keyframes donein{from{opacity:0;transform:translateY(6px)}}
-@keyframes noticein{from{opacity:0;transform:translateY(6px)}}
 @keyframes noticefade{from{opacity:0}}
 @keyframes donblink{50%{opacity:.25}}
 @media (prefers-reduced-motion:no-preference){
-  #codeBox:not([hidden]),#resetConfirm:not([hidden]),#undoNote:not([hidden]),#offNote:not([hidden]){animation:noticein var(--dur-ui) var(--ease-out)}
+  #codeBox:not([hidden]),#resetConfirm:not([hidden]),#undoNote:not([hidden]),#offNote:not([hidden]){animation:donein var(--dur-ui) var(--ease-out)}
   #undoNote{transition:opacity var(--dur-fast) ease,display var(--dur-fast) allow-discrete}
   #undoNote[hidden]{opacity:0}
   .troot .lcd.blink{animation:donblink 160ms steps(1) 2}
@@ -633,7 +632,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  ol.steps>li>label::before{content:"";position:absolute;top:-4px;bottom:-4px;left:-40px;width:40px}
  ol.steps>li>input{position:relative;z-index:1}
 }
-@media (prefers-reduced-motion:reduce){details.refbox>summary::after,details.ptools>summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.lesson>summary::after,details.refbox>summary::after,details.ptools>summary::after{transition:none}}
 </style>
 
 <header class="wrap hero">
@@ -2603,11 +2602,11 @@ function curBase(){const b=SECTIONS[0];const ls=b.order.map(lessonByN);const las
 function pathHTML(){const b=SECTIONS[0],ls=b.order.map(lessonByN),cur=curBase();const isDone=l=>doneCnt(l)===act(l).length;
  return `<section class="card pathcard" aria-labelledby="pathH"><h2 id="pathH">Путь</h2><ol class="pathline" style="--n:${ls.length}">${ls.map(l=>{const d=isDone(l),c=cur&&cur.n===l.n;return `<li class="${d?"done":""}${c?" cur":""}"><a href="#l-${l.n}" aria-label="Урок ${lbl(l.n)} · ${esc(l.t)}${d?", пройден":c?", ты здесь":""}"${c?' aria-current="step"':""}>${lbl(l.n)}</a><span class="pl" aria-hidden="true">${esc(l.t.split(/[:,]/)[0])}</span></li>`}).join("")}</ol>
  ${cur?"":`<p class="pathnow"><b>База пройдена.</b> Выбирай навык или собери трек ниже.</p>`}</section>`}
-function skillTile(sec){const st=secStats(sec);return `<a class="skill${st.dn===st.ls.length?" complete":""}" href="#branch-${sec.id}"><span class="bt">${esc(sec.name)}</span><span class="sd">${esc(relabel(sec.desc))}</span><span class="small muted">${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${st.steps?100*st.sd/st.steps:0}%"></i></span></a>`}
+function skillTile(sec){const st=secStats(sec);return `<a class="skill${st.dn===st.ls.length?" complete":""}" href="#branch-${sec.id}"><span class="bt">${esc(sec.name)}</span><span class="sd">${esc(relabel(sec.desc))}</span><span class="small muted">${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span></a>`}
 const GENRE_TRAIT={"g-lofi":"ленивый бит со свингом, тёплые джазовые септаккорды, треск винила и приглушённые верха","g-amb":"почти без ударных: длинные тянущиеся звуки, медленные перемены и много реверба","g-dnb":"быстрый ломаный брейк около 170 BPM и глубокий бас, который движется вдвое медленнее","g-house":"бочка на каждую долю, открытый хэт между долями, клэп на «два» и «четыре»","g-dub":"медленный тяжёлый бас впереди всего, эхо и реверб как отдельный инструмент, партии то пропадают, то возвращаются","g-ukg":"бочка обходит ровный счёт, хэты сильно «качают» свингом, короткие порезанные вокальные фразы","g-min":"ровная бочка и всего несколько звуков: трек держится на повторе и мелких сдвигах тембра","g-disco":"хэт шестнадцатыми, прыгающий по октавам бас, ровная бочка и короткие танцевальные фразы","g-jungle":"порезанные и переставленные брейки на 160–175 BPM поверх медленного регги-баса","g-trap":"снейр на третьей доле — ощущение вдвое медленнее, дробные «роллы» хэтов, длинный гудящий бас","g-french":"зацикленная диско-фраза, фильтр то закрывается, то открывается, звук «дышит» от компрессии","g-electro":"ломаный ритм драм-машины, сухие электронные удары, «роботизированные» звуки","g-ind":"металлические и шумовые удары, перегруз, жёсткий механический ритм из найденных звуков"};
 function trackTile(sec){const st=secStats(sec),id="prev_"+sec.id;const stg=TRACK.filter(t=>t.track!=="cmp"&&sec.order.includes(t.n)&&(t.V||t.B));const last=stg[stg.length-1];
  if(last&&!gridState[id]){const v=last.V?last.V[last.V.length-1]:{rows:last.B,len:last.lenB,swing:last.swingB};gridState[id]={t:sec.name,bpm:v.bpm||last.bpm||sec.bpm||96,rows:v.rows,len:v.len,swing:v.swing||0,loop:4}}
- return `<div class="trackc${st.dn===st.ls.length?" complete":""}"><a class="tt" href="#branch-${sec.id}">${esc(sec.name)} <span class="go" aria-hidden="true">→</span></a><span class="tm">${sec.bpm} BPM · ${esc(sec.dur)} · ${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")}${sec.recipe?" · есть рецепт":""}</span>${GENRE_TRAIT[sec.id]?`<span class="trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</span>`:""}<span class="ta">${last?`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(sec.name)}">▶ Слушать</button>`:""}</span>${st.sd?`<span class="tprog"><span class="bar" role="progressbar" aria-label="Шаги трека ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${100*st.sd/st.steps}%"></i></span><span>${st.dn===st.ls.length?"готово":`пройдено ${st.dn} из ${st.ls.length}`}</span></span>`:""}</div>`}
+ return `<div class="trackc${st.dn===st.ls.length?" complete":""}"><a class="tt" href="#branch-${sec.id}">${esc(sec.name)} <span class="go" aria-hidden="true">→</span></a><span class="tm">${sec.bpm} BPM · ${esc(sec.dur)} · ${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")}${sec.recipe?" · есть рецепт":""}</span>${GENRE_TRAIT[sec.id]?`<span class="trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</span>`:""}<span class="ta">${last?`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(sec.name)}">▶ Слушать</button>`:""}</span>${st.sd?`<span class="tprog"><span class="bar" role="progressbar" aria-label="Шаги трека ${esc(sec.name)}" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.sd/st.steps})"></i></span><span>${st.dn===st.ls.length?"готово":`пройдено ${st.dn} из ${st.ls.length}`}</span></span>`:""}</div>`}
 function skillsHTML(){const sk=SECTIONS.slice(1).filter(x=>!x.genre);return `<div class="levelhead"><h2>Навыки</h2></div><p class="secdesc">Отдельные темы, в любом порядке. Теорию можно пройти до базы, остальное — когда база пройдена или по ходу.</p><div class="skills" id="forkMain">${sk.map(skillTile).join("")}</div>`}
 function tracksHTML(){const G=SECTIONS.filter(x=>x.genre),MAIN=["g-lofi","g-amb","g-dnb"],b=secStats(SECTIONS[0]),bd=b.dn===b.ls.length;
  const root=`<a class="troot${bd?" complete":""}" href="#lessons"><span class="lcd" aria-hidden="true">${bd?"donE":"bASE"}</span><span class="tt">База</span><span class="tm">Бит, бас, ноты, моушены, запись — общее для всех жанров.</span><span class="tm">${bd?"Пройдена: можно в любой жанр.":`Пройдено ${b.dn} из ${b.ls.length} ${plural(b.ls.length,"урока","уроков","уроков")}. Лучше начать с неё.`}</span></a>`;
@@ -2618,7 +2617,7 @@ function branchTile(sec,showList){const st=secStats(sec);
  return `<a class="branch${st.dn===st.ls.length?" complete":""}" href="#branch-${sec.id}"><span class="bname"><span class="bt">${esc(sec.name.replace(/^(Ветка|Жанр) · /,""))}</span><span class="go">Открыть <span aria-hidden="true">→</span></span></span>
  <span class="bdesc">${esc(relabel(sec.desc))}</span>
  ${showList?`<span class="bles">${st.ls.map(l=>`${lbl(l.n)} · ${esc(l.t)}`).join("<br>")}</span>`:""}
- <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${st.steps?100*st.sd/st.steps:0}%"></i></span><span>${st.dn} из ${st.ls.length}</span></span></a>`}
+ <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>${st.dn} из ${st.ls.length}</span></span></a>`}
 function bindDetails(box){box.querySelectorAll("details").forEach(d=>{d.addEventListener("toggle",saveOpen);if(focus[d.dataset.n]!=null)placeFocus(d.dataset.n)})}
 function saveOpen(){const o=new Set(store.get("p6open",[]));document.querySelectorAll("details.lesson").forEach(d=>{if(d.open)o.add(d.dataset.n);else o.delete(d.dataset.n)});store.set("p6open",[...o])}
 function renderLessons(){
@@ -2636,7 +2635,7 @@ function renderLessons(){
 let curBranch=null;
 function renderBranch(id){const sec=SECTIONS.find(x=>x.id===id);if(!sec)return;curBranch=id;const st=secStats(sec);const open=store.get("p6open",[]);
  document.getElementById("branchHead").innerHTML=`<div class="bhead"><a class="crumb" href="#${sec.genre?"tracks":"skills"}"><span aria-hidden="true">←</span> ${sec.genre?"Собери трек":"Навыки"}</a><h2>${esc(sec.name)}</h2><p class="secdesc">${esc(relabel(sec.desc))} Уроки ${sec.span}.</p>${GENRE_TRAIT[sec.id]?`<p class="secdesc trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</p>`:""}
- <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${st.steps?100*st.sd/st.steps:0}%"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span></span></div>`;
+ <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span></span></div>`;
  const box=document.getElementById("branchList");const rc=sec.recipe&&RECIPES.find(r=>r.id===sec.recipe);box.innerHTML=(rc?`<details class="refbox recipebox" open><summary>Рецепт жанра: темп, бит, пэды, приёмы</summary>${recipeHTML(rc)}</details>`:"")+st.ls.map(l=>lessonHTML(l,open.includes(l.n))).join("");bindDetails(box);if(rc)bindOpenLinks(box.querySelector(".recipebox"));
  document.getElementById("branchOther").innerHTML=`<div class="levelhead" style="margin:32px 0 12px"><h2>${sec.genre?"Другие треки":"Другие навыки"}</h2></div><div class="othergrid">${SECTIONS.slice(1).filter(x=>x.id!==id&&!!x.genre===!!sec.genre).map(x=>branchTile(x,false)).join("")}</div>`}
 function setStep(k,on){if(on)done[k]=1;else delete done[k];store.set("p6done",done);store.set("p6last",k.slice(0,k.lastIndexOf("-")))}
@@ -2647,7 +2646,7 @@ function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}
  updateProgress();refreshTiles()}
 function refreshTiles(){const bs=document.getElementById("baseStat");if(bs){const b=SECTIONS[0],t=secStats(b);bs.textContent=`${b.span} · пройдено уроков ${t.dn} из ${t.ls.length}`}
  const bo=document.querySelector("#branchOther .othergrid");if(bo&&curBranch){const cs=SECTIONS.find(x=>x.id===curBranch);bo.innerHTML=SECTIONS.slice(1).filter(x=>x.id!==curBranch&&!!x.genre===!!(cs&&cs.genre)).map(x=>branchTile(x,false)).join("")}const fb=document.getElementById("forkMain");if(fb)fb.innerHTML=SECTIONS.slice(1).filter(x=>!x.genre).map(skillTile).join("");const fg=document.getElementById("forkGenre");if(fg&&!(seqPlaying||"").startsWith("prev_"))fg.innerHTML=SECTIONS.filter(x=>x.genre).map(trackTile).join("");const pc=document.querySelector("#lessonList .pathcard");if(pc)pc.outerHTML=pathHTML();const tr=document.querySelector("#tracksBox .troot");if(tr){const t=document.createElement("div");t.innerHTML=tracksHTML();const nt=t.querySelector(".troot");if(nt)tr.replaceWith(nt)}
- if(curBranch&&!document.getElementById("v-branch").hidden){const sec=SECTIONS.find(x=>x.id===curBranch),st=secStats(sec);const m=document.querySelector("#branchHead .bmeta");if(m)m.innerHTML=`<span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="width:${st.steps?100*st.sd/st.steps:0}%"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span>`}}
+ if(curBranch&&!document.getElementById("v-branch").hidden){const sec=SECTIONS.find(x=>x.id===curBranch),st=secStats(sec);const m=document.querySelector("#branchHead .bmeta");if(m)m.innerHTML=`<span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span>`}}
 function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;if(det.classList.contains("verifying")){det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove()}const l=lessonByN(n);const a=act(l);let i=focus[n];
  if(!a.includes(i)){i=a.find(k=>k>=i);if(i==null)i=a[0];focus[n]=i;saveFocus()}
  det.querySelectorAll("li.cur,li.curtip").forEach(x=>x.classList.remove("cur","curtip"));const li=det.querySelector(`li[data-si="${i}"]`);if(li)li.classList.add("cur");
@@ -2655,7 +2654,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  const sp=PARTS[n]||[];let part=0;sp.forEach(x=>{if(i>=x)part++});
  {const dn=a.filter(k=>done[n+"-"+k]).length;det.querySelector(".fpos").innerHTML=`<span class="leds" aria-hidden="true">${a.map(k=>`<i class="${k===i?"cur":done[n+"-"+k]?"on":""}"></i>`).join("")}</span><span>Шаг ${a.indexOf(i)+1} из ${a.length} · готово ${dn}${sp.length?` · занятие ${part+1}`:""}</span>`}{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
  {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const m=li?stepGrid(n,li.textContent):-1,gi=m===-1?-1:m[0];box.classList.toggle("autogrid",gi>=0);if(gi>=0)box.dataset.row=m[1];else delete box.dataset.row;box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
- if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"})}}
+ if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:"instant"})}}
 ["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
  {const fd0=cb.closest("details.focusmode"),n0=cb.closest("details").dataset.n;if(cb.checked&&fd0&&cb.closest("li.cur")){const l0=lessonByN(n0),si=+cb.closest("li").dataset.si,rest=act(l0).filter(x=>x!==si&&!done[n0+"-"+x]);if(!rest.length){cb.checked=false;const nb=fd0.querySelector(".focusbar [data-fnext]");if(nb)nb.click();return}}}
@@ -2694,7 +2693,7 @@ function updateProgress(){
   const B=secStats(SECTIONS[0]),bOnly=B.dn<B.ls.length;
   const total=bOnly?B.steps:lessons.reduce((a,l)=>a+act(l).length,0);
   const n=bOnly?B.sd:lessons.reduce((a,l)=>a+doneCnt(l),0);
-  document.getElementById("pbar").style.width=(100*n/total)+"%";
+  document.getElementById("pbar").style.transform="scaleX("+(total?n/total:0)+")";
   const pw=document.getElementById("pbarWrap");pw.setAttribute("aria-valuemax",total);pw.setAttribute("aria-valuenow",n);
   document.getElementById("ptext").textContent=progressLine();
   renderResume();
@@ -3375,7 +3374,7 @@ function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${
 ["lessons","skills","tracks","branch"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы уроков"><a href="#lessons">Путь</a><a href="#skills">Навыки</a><a href="#tracks">Собери трек</a></nav>`));
 ["cheats","menus","about","videos"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы справки"><a href="#cheats">Шпаргалка</a><a href="#menus">Меню</a><a href="#about">О приборе</a><a href="#videos">Видео</a></nav>`));
 document.querySelector("[data-skip]").addEventListener("click",e=>{e.preventDefault();const v=document.querySelector("section.view:not([hidden]) h2")||document.getElementById("main");if(!v.hasAttribute("tabindex"))v.setAttribute("tabindex","-1");v.focus()});
-window.addEventListener("hashchange",()=>{const dl=/^#l-/.test(location.hash);route();if(!dl)window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{const dl=/^#l-/.test(location.hash);route();if(!dl)window.scrollTo({top:0,behavior:"instant"})});
 renderModes();renderDevice();renderLessons();renderChallenges();roll();renderCheats("");route();
 })();
 </script>
