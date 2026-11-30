@@ -164,7 +164,7 @@ details.menu.card{padding-block:14px}
 .ch label input{width:22px;height:22px;margin:0;accent-color:var(--done);cursor:pointer}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 /* cheats */
-.search{width:100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.search{width:100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--muted) 75%,var(--bg));background:var(--surface);color:var(--ink)}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-sm)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -221,7 +221,7 @@ th{font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;let
 .cl-clip.bad{border-style:dashed;border-color:var(--warn);background:transparent}
 .drill{margin:8px 0;padding-left:1.4em;display:grid;gap:6px}
 .seq-note{font-size:var(--fs-xs);color:var(--muted)}
-.secdesc{color:var(--muted);font-size:var(--fs-sm);margin:-4px 0 4px}
+.secdesc{color:var(--muted);font-size:var(--fs-sm);margin:-4px 0 4px}.levelhead+.secdesc{margin-top:8px}
 ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);padding-top:6px;grid-template-columns:none}
 .lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (max-width:560px){.lbody>.lrow{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.lbody>.lrow .goal{flex:1 1 100%!important}}
@@ -232,12 +232,12 @@ ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4
 .focusmode ol.steps li.cur input{width:26px;height:26px}
 .focusmode .hideinfocus{display:none!important}
 li.linked{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.permalink{font-size:var(--fs-sm)}.recs{display:grid;gap:8px}.rec{margin:0;display:grid;gap:4px}.rec audio{width:100%;max-width:520px}.stepk{font-family:var(--f-mono);font-size:max(.85em,12px);color:var(--muted);white-space:nowrap}.ftools .flink,.ftools [data-fref]{font-size:var(--fs-sm)}
-.verify{display:none}.focusmode .verify{display:grid;gap:8px;padding:14px;border:2px solid var(--done);border-radius:10px;background:var(--surface)}.verify h4{margin:0}.focusmode.verifying ol.steps li{display:none!important}.focusmode.verifying .focusbar [data-fnext]{display:none}
+.verify{display:none}.focusmode .verify{display:grid;gap:8px;padding:14px;border:2px solid var(--done);border-radius:10px;background:var(--surface)}.verify h3{margin:0;font-size:var(--fs-base);letter-spacing:0}.focusmode.verifying ol.steps li{display:none!important}.focusmode.verifying .focusbar [data-fnext]{display:none}
 .lbody>.fpos{display:none;margin:0;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted)}.focusmode .lbody>.fpos{display:grid;gap:6px}
 .fpos .leds{display:flex;gap:4px;max-width:420px}.fpos .leds i{flex:1;height:8px;border-radius:3px;background:var(--line);min-width:6px}.fpos .leds i.on{background:color-mix(in srgb,var(--ink) 40%,var(--line))}.fpos .leds i.cur{background:var(--lit);box-shadow:0 0 6px color-mix(in srgb,var(--lit) 60%,transparent)}
 .focusmode>summary .lcount{display:none}
 .codebox{display:grid;gap:8px}
-.codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:max(16px,var(--fs-xs));padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.codebox textarea{width:100%;min-height:64px;font-family:var(--f-mono);font-size:max(16px,var(--fs-xs));padding:8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--muted) 75%,var(--bg));background:var(--surface);color:var(--ink)}
 .chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .chord{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
 .chord b{font-family:var(--f-display);font-size:var(--fs-base)}
@@ -478,6 +478,7 @@ main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
 .dev2 .lab{font-size:max(calc(.95cqw*var(--k,1)),11px)}
 @media (min-width:561px){.dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),11px)}.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),10px);line-height:1.05}@container (min-width:800px){.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),11px)}}}
 #v-videos .card p,#v-about .card p{max-width:68ch}
+header.hero .lede,#v-panel .card>p.muted,#v-videos .card>p.muted{max-width:52ch}
 .lesson>summary{position:relative;padding-right:40px}
 .lesson>summary::after{content:"";position:absolute;right:16px;top:50%;width:.5em;height:.5em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform var(--dur-ui) var(--ease-in-out)}
 .lesson[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
@@ -526,13 +527,15 @@ nav.tabs svg{display:none}
 .subnav{display:flex;gap:6px;flex-wrap:wrap}
 .subnav a{font-size:var(--fs-sm);font-weight:700;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
 .subnav a[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+@media (max-width:560px){.subnav a{flex:1 0 auto;justify-content:center;padding-inline:8px}}
 .ch .seq{background:transparent;border:0;padding:0}
 .devwrap.split{display:grid;gap:8px;overflow:visible}
 .devwrap.split .dev2{min-width:0}
 .devwrap.split .dev2 .lab{font-size:max(calc(.95cqw*var(--k,1)),10px);letter-spacing:-.03em}
-.devwrap.split .dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),9px)}
+.devwrap.split .dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),9px);letter-spacing:-.04em}
 .devwrap.split .dev2 .el.pad{font-size:calc(2.6cqw*var(--k,1))}
 .devwrap.split .dev2 .el.disp{font-size:calc(3cqw*var(--k,1))}
+@media (max-width:359px){.devwrap.split .dev2 .el:not(.pad):not(.disp){font-size:8px}}
 .sheetx{display:none}
 @media (max-width:560px){
  nav.tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:20;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -596,7 +599,7 @@ details.recipebox>.recipe{display:grid;gap:12px;padding-top:8px}details.recipebo
 .focusbar .btn,.ftools .btn,.verify .btn{gap:6px}
 .verify.sesend{border-color:var(--line)}.verify.sesend .lcd{justify-self:start}
 .focusmode.verifying .lbody>.ftools{display:none}
-.verify h4:focus:not(:focus-visible){outline:none}
+.verify h3:focus:not(:focus-visible){outline:none}
 .nextles{margin:0}
 .nextles .btn{text-decoration:none;display:inline-block;line-height:1.4;max-width:100%;text-align:left;padding:10px 14px}
 details.ptools>summary{cursor:pointer;font-size:var(--fs-sm);font-weight:700;color:var(--muted);padding:6px 0;list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
@@ -662,7 +665,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
   <div class="resume" id="resumeStart"></div>
   <div class="card">
     <h2>Как проходить курс</h2>
-    <p class="muted small" style="margin:6px 0 10px">Темп выбираешь сам. У каждого урока написано, сколько занятий по 30 минут он займёт, а длинные уроки разбиты на части.</p>
+    <p class="muted small" style="margin:8px 0 10px">Темп выбираешь сам. У каждого урока написано, сколько занятий по 30 минут он займёт, а длинные уроки разбиты на части.</p>
     <div class="plan" id="plan"></div>
   </div>
   <div class="grid2">
@@ -691,7 +694,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 <section class="view" id="v-panel" hidden>
   <div class="card">
     <h2>Интерактивная панель</h2>
-    <p class="muted small" style="margin-top:6px">Схема повторяет раскладку настоящего P-6. Выбери, какую кнопку держишь, — подсветятся органы, у которых есть функция в этом сочетании. Нажми на любой орган, чтобы увидеть всё, что он умеет. USB и MIDI находятся на задней стороне, они под схемой.</p>
+    <p class="muted small" style="margin-top:8px">Схема повторяет раскладку настоящего P-6. Выбери, какую кнопку держишь, — подсветятся органы, у которых есть функция в этом сочетании. Нажми на любой орган, чтобы увидеть всё, что он умеет. USB и MIDI находятся на задней стороне, они под схемой.</p>
   </div>
   <div class="modes" role="group" aria-label="Что удерживаешь" id="modes"></div>
   <div class="panelgrid">
@@ -756,7 +759,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
   </div>
   <div class="card">
     <h2>Чего P-6 не умеет</h2>
-    <p class="muted small" style="margin:6px 0 10px">Об этом говорят почти все обзоры. Лучше знать заранее и не искать функцию, которой нет.</p>
+    <p class="muted small" style="margin:8px 0 10px">Об этом говорят почти все обзоры. Лучше знать заранее и не искать функцию, которой нет.</p>
     <div class="facts">
       <div class="fact"><h3>Нет карты памяти</h3><p>Всего 48 сэмплов. Старое выгружай на компьютер (урок про бэкап), а 8–16 ударов можно уложить на один пэд (урок Б4).</p></div>
       <div class="fact"><h3>Нет «ленивой» нарезки</h3><p>Нельзя ставить метки нажатиями на ходу. Есть только деление на равные части (Chop) и step sampling.</p></div>
@@ -775,7 +778,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 <section class="view" id="v-menus" hidden>
   <div class="card">
     <h2>Меню прибора</h2>
-    <p class="muted small" style="margin-top:6px">Все пункты меню P-6 и 20 эффектов MFX по официальному руководству Roland, версия 1.02. Как ходить по меню: крути <kbd>TEMPO/VALUE</kbd>, выбери пункт, нажми <kbd>C♯ <span class="fn">ENTER</span></kbd>; меняй значение <kbd>TEMPO/VALUE</kbd>; <kbd>C <span class="fn">EXIT</span></kbd> возвращает к списку, ещё раз <kbd>C <span class="fn">EXIT</span></kbd> — выход. Красным показано, как пункт выглядит на дисплее.</p>
+    <p class="muted small" style="margin-top:8px">Все пункты меню P-6 и 20 эффектов MFX по официальному руководству Roland, версия 1.02. Как ходить по меню: крути <kbd>TEMPO/VALUE</kbd>, выбери пункт, нажми <kbd>C♯ <span class="fn">ENTER</span></kbd>; меняй значение <kbd>TEMPO/VALUE</kbd>; <kbd>C <span class="fn">EXIT</span></kbd> возвращает к списку, ещё раз <kbd>C <span class="fn">EXIT</span></kbd> — выход. Красным показано, как пункт выглядит на дисплее.</p>
   </div>
   <input class="search" id="mq" type="search" placeholder="Найти: метроном, vOL, кассета, Scatter…" aria-label="Поиск по меню">
   <p class="small muted" id="mCount" aria-live="polite"></p>
@@ -786,7 +789,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
   <p class="offnote" id="offNote" role="status" hidden>Сейчас нет сети. Ролики откроются, когда она появится, а уроки, панель и шпаргалка работают и без неё.</p>
   <div class="card">
     <h2>Видео и источники</h2>
-    <p class="muted small" style="margin-top:6px">Ссылки на подходящие ролики есть и внизу каждого урока. Ролики привязаны к урокам по расшифровкам их субтитров. Внутри уроков есть ссылки сразу на нужную минуту. Нажатия в старых видео могут отличаться, если прошивка старше 1.02. Сверяй со шпаргалкой.</p>
+    <p class="muted small" style="margin-top:8px">Ссылки на подходящие ролики есть и внизу каждого урока. Ролики привязаны к урокам по расшифровкам их субтитров. Внутри уроков есть ссылки сразу на нужную минуту. Нажатия в старых видео могут отличаться, если прошивка старше 1.02. Сверяй со шпаргалкой.</p>
   </div>
   <div class="grid2" id="vidList"></div>
 </section>
@@ -2126,21 +2129,21 @@ const KEYS=[["C","kC","EXIT"],["C♯","kCs","ENTER"],["D","kD","SHUFFLE"],["D♯
 const KX=[85,215,345,475,605,735,860,985,1105,1225,1350,1470,1590,1715,1840,1960];
 function devLayout(){const E=[];const add=(id,l,x,y,w,h,cls,sec,big)=>E.push({id,l,x,y,w,h,cls,sec,big});
  add(null,"90.0",350,170,220,170,"disp");add("tempo","",225,400,120,120,"knob");E.push({lab:"TEMPO/VALUE",x:300,y:470});
- add("shift","SHIFT",170,620,120,110,"");add("pattern","PATTERN",380,620,120,110,"",["STEP LOOP",380,679]);
+ add("shift","SHIFT",170,620,120,110,"");add("pattern","PATTERN",380,620,155,110,"",["STEP LOOP",380,679]);
  add("play","▶",170,780,120,110,"",["COPY",170,850]);add("rec","●",380,780,120,110,"",["QUANTIZE",380,850]);
  [["ctrl","CTRL1",590],["ctrl","CTRL2",820],["ctrl","CTRL3",1050]].forEach(c=>{add(c[0],"",c[2],250,90,90,"knob ctrlk");E.push({lab:c[1],x:c[2],y:310})});
- add("looper","LOOPER",590,430,130,120,"");add("pitchfx","PITCH",820,430,130,120,"");add("delay","DELAY",1050,430,130,120,"");
- add("filter","FILTER",590,575,130,120,"");add("scatter","SCATTER",820,575,130,120,"");add("mfx","MFX",1050,575,130,120,"");E.push({lab:"EFFECTS",x:820,y:642,sec:1});
+ add("looper","LOOPER",590,430,155,120,"");add("pitchfx","PITCH",820,430,155,120,"");add("delay","DELAY",1050,430,155,120,"");
+ add("filter","FILTER",590,575,155,120,"");add("scatter","SCATTER",820,575,155,120,"");add("mfx","MFX",1050,575,155,120,"");E.push({lab:"EFFECTS",x:820,y:642,sec:1});
  E.push({lab:"● CHARGE",x:950,y:80,sec:1});
  [["sync","SYNC IN",1190],["sync","SYNC OUT",1340],["mixin","MIX IN",1490],["mixout","MIX OUT",1640]].forEach(j=>{add(j[0],"",j[2],95,70,70,"jack");E.push({lab:j[1],x:j[2],y:150,sec:1})});
  add("volume","",1880,95,95,95,"knob");E.push({lab:"VOLUME",x:1880,y:160});
  [["kpitch","PITCH",1260],["kstart","START",1440],["kend","END",1620],["klevel","LEVEL",1840]].forEach(k=>{add(k[0],"",k[2],280,95,95,"knob");E.push({lab:k[1],x:k[2],y:345})});
  E.push({lab:"MIC ●",x:1190,y:410,sec:1});
- add("sampling","SAMPLING",1240,560,150,150,"round samp");
- add("lofi","LO-Fi",1420,440,110,105,"");add("gate","GATE",1570,440,110,105,"",["POLY",1570,489]);add("banks","A/E",1720,440,105,105,"");add("banks","B/F",1870,440,105,105,"");
- add("del","DELETE",1420,580,110,105,"",["MIC MUTE",1420,640]);add("loop","LOOP",1570,580,110,105,"",["REVERSE",1570,640]);add("banks","C/G",1720,580,105,105,"");add("banks","D/H",1870,580,105,105,"");E.push({lab:"BANK",x:1795,y:645,sec:1});
+ add("sampling","SAMPLING",1240,560,170,170,"round samp");
+ add("lofi","LO-Fi",1420,440,128,105,"");add("gate","GATE",1570,440,128,105,"",["POLY",1570,489]);add("banks","A/E",1720,440,105,105,"");add("banks","B/F",1870,440,105,105,"");
+ add("del","DELETE",1420,580,128,105,"",["MIC MUTE",1420,640]);add("loop","LOOP",1570,580,128,105,"",["REVERSE",1570,640]);add("banks","C/G",1720,580,105,105,"");add("banks","D/H",1870,580,105,105,"");E.push({lab:"BANK",x:1795,y:645,sec:1});
  [600,830,1060,1290,1520,1740].forEach((x,i)=>add("pads",String(i+1),x,770,175,165,"pad"));
- add("gran","GRANU-\nLAR",1940,690,110,100,"sm");add("kybd","KYBD",1940,810,110,100,"",["HOLD",1940,870]);
+ add("gran","GRANU-\nLAR",1935,690,125,100,"sm");add("kybd","KYBD",1935,810,110,100,"",["HOLD",1935,870]);
  KEYS.forEach((k,i)=>{add(k[1],k[0],KX[i],975,95,105,"key");E.push({lab:k[2],x:KX[i],y:1050,sec:1})});
  E.push({lab:"SAMPLE EDIT",x:985,y:875,sec:1});E.push({lab:"PTN CLEAR",x:1530,y:875,sec:1});
  return E}
@@ -2672,15 +2675,15 @@ host.addEventListener("click",e=>{
   {const a0=act(l),rest=a0.filter(x=>x!==i&&!done[n+"-"+x]);const det=document.querySelector(`details[data-n="${n}"]`);
    if(!rest.length&&!nx.hasAttribute("data-verified")&&det&&det.classList.contains("focusmode")){const V=l.verify||{},bk=V.back??((PARTS[n]||[]).slice(-1)[0]??a0[0]);
     det.classList.add("verifying");const old=det.querySelector(".verify");if(old)old.remove();
-    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify" role="group" aria-labelledby="vh_${n}"><h4 id="vh_${n}" tabindex="-1">Проверь на приборе</h4><p>${fmt(V.q||l.check)}</p><p class="earrow"><button type="button" class="btn primary" data-fnext="${n}" data-verified="1">Получилось <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-vback="${n}" data-s="${bk}">${esc(V.backLabel||"Вернуться к шагу "+(a0.indexOf(bk)+1))}</button></p></div>`);
-    const h=det.querySelector(".verify h4");if(h)h.focus();announce("Проверь результат на приборе");return}}
+    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify" role="group" aria-labelledby="vh_${n}"><h3 id="vh_${n}" tabindex="-1">Проверь на приборе</h3><p>${fmt(V.q||l.check)}</p><p class="earrow"><button type="button" class="btn primary" data-fnext="${n}" data-verified="1">Получилось <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-vback="${n}" data-s="${bk}">${esc(V.backLabel||"Вернуться к шагу "+(a0.indexOf(bk)+1))}</button></p></div>`);
+    const h=det.querySelector(".verify h3");if(h)h.focus();announce("Проверь результат на приборе");return}}
   setStep(k,true);
   const li=document.querySelector(`details[data-n="${n}"] li[data-si="${i}"]`);if(li){li.classList.add("on");li.querySelector("input").checked=true}
   refreshLesson(n);const a=act(l),nxt=a.find(k=>k>i&&!done[n+"-"+k])??a.find(k=>!done[n+"-"+k]);
   if(nxt!=null){focus[n]=nxt;saveFocus();const sp=PARTS[n]||[],det=document.querySelector(`details[data-n="${n}"]`);
    if(sp.includes(nxt)&&nxt>i&&det&&det.classList.contains("focusmode")){const pn=sp.filter(x=>x<=nxt).length;placeFocus(n);det.classList.add("verifying");const old=det.querySelector(".verify");if(old)old.remove();
-    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify sesend" role="group" aria-labelledby="vh_${n}"><span class="lcd" aria-hidden="true">PAUS</span><h4 id="vh_${n}" tabindex="-1">Занятие ${pn} из ${sp.length+1} готово</h4><p>Можно остановиться: отметки сохранены, в следующий раз урок откроется на занятии ${pn+1}. Паттерн на приборе сохраняй сам: ${fmt("[SHIFT] + [TIE · WRITE]")}.</p><p class="earrow"><button type="button" class="btn primary" data-sesnext="${n}">Начать занятие ${pn+1} <span aria-hidden="true">→</span></button></p></div>`);
-    const h=det.querySelector(".verify h4");if(h)h.focus();announce(`Занятие ${pn} готово`);return}
+    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify sesend" role="group" aria-labelledby="vh_${n}"><span class="lcd" aria-hidden="true">PAUS</span><h3 id="vh_${n}" tabindex="-1">Занятие ${pn} из ${sp.length+1} готово</h3><p>Можно остановиться: отметки сохранены, в следующий раз урок откроется на занятии ${pn+1}. Паттерн на приборе сохраняй сам: ${fmt("[SHIFT] + [TIE · WRITE]")}.</p><p class="earrow"><button type="button" class="btn primary" data-sesnext="${n}">Начать занятие ${pn+1} <span aria-hidden="true">→</span></button></p></div>`);
+    const h=det.querySelector(".verify h3");if(h)h.focus();announce(`Занятие ${pn} готово`);return}
    placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
    const nd=document.querySelector(`details[data-n="${n}"]`);nd.addEventListener("toggle",saveOpen);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
@@ -3341,8 +3344,8 @@ const COMMUNITY=[
  ["Кассета «жуёт» на ударах","В Cassette Sim крути CATCH ([SHIFT] + [CTRL3]) от 0 до 20–30 и обратно в моменты удара баса или снейра.","https://www.elektronauts.com/t/roland-p6-aira-compact-sampler/219692/1771"],
  ["S-1 управляет гранулами","Ручки синтезатора Roland S-1 по MIDI уже управляют параметрами гранулярного пэда P-6 (это подтверждает и статья Roland).","https://articles.roland.com/getting-to-know-aira-compact-p-6-creative-sampler/"],
  ["Своя «пачка» на банке","Если путаешься в банках на выступлении, переставь нужные сэмплы в один банк: держи пэд и жми [SHIFT] + [▶ · COPY] → ⟨EXCG⟩.","https://www.elektronauts.com/t/roland-p6-aira-compact-sampler/219692/2028"]];
-document.getElementById("aboutMore").innerHTML=`<div class="card"><h2>Если что-то не так</h2><p class="muted small" style="margin:6px 0 10px">Ответы из справочного центра Roland и обзоров.</p><div class="facts">${TROUBLE.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>
-<div class="card"><h2>Советы сообщества</h2><p class="muted small" style="margin:6px 0 10px">Приёмы владельцев P-6 с форума Elektronauts. Это не руководство Roland: проверяй на своём приборе.</p><div class="facts">${COMMUNITY.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>`;
+document.getElementById("aboutMore").innerHTML=`<div class="card"><h2>Если что-то не так</h2><p class="muted small" style="margin:8px 0 10px">Ответы из справочного центра Roland и обзоров.</p><div class="facts">${TROUBLE.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>
+<div class="card"><h2>Советы сообщества</h2><p class="muted small" style="margin:8px 0 10px">Приёмы владельцев P-6 с форума Elektronauts. Это не руководство Roland: проверяй на своём приборе.</p><div class="facts">${COMMUNITY.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>`;
 /* ---------------- ROUTING ---------------- */
 const views=["start","panel","lessons","skills","tracks","challenges","cheats","menus","about","videos"];
 function route(){
