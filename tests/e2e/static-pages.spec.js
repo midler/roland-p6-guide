@@ -19,7 +19,7 @@ for (const [view, url, title, lcd, tab] of SCREENS) {
     expect(await textOf(page, `#v-${view}`)).toBe(baseline.pages[view]);
     await expect(page).toHaveTitle(title);
     await expect(page.locator("#lcdHero")).toHaveText(lcd);
-    await expect(page.locator('nav.tabs a[aria-current="page"]')).toHaveText(tab);
+    await expect(page.locator('nav.tabs a[aria-current]:not([aria-current="false"])')).toHaveText(tab);
     errors.check();
   });
 }

@@ -299,7 +299,7 @@ function stepParts(st){if(typeof st!=="string")return null;const out=[];
  const p=out.map(x=>x.trim()).filter(Boolean);if(p.some(x=>x.split("(").length!==x.split(")").length))return null;return p.length>=3&&p.length<=9?p:null}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
 function lessonRowHTML(l){autoStep(l);const tot=act(l).length,cnt=doneCnt(l);
- return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
+ return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" aria-label="Урок ${lbl(l.n)} · ${esc(l.t)}, ${sesLabel(l)}, пройдено ${cnt} из ${tot} ${plural(tot,"шага","шагов","шагов")}" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
 function lessonHTML0(l,open){autoStep(l);
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
  return `<details class="lesson${complete?" complete":""}${focus[l.n]!=null?" focusmode":""}" data-n="${l.n}"${open?" open":""}>
@@ -598,13 +598,13 @@ const views=["start","panel","lessons","skills","tracks","challenges","cheats","
 function pageHref(h){const v=h.slice(1);if(v==="recipes")return pageUrl("tracks");if(views.includes(v))return pageUrl(v);
  if(v.startsWith("branch-")&&SECTIONS.some(x=>"branch-"+x.id===v&&x.id!=="base"))return sectionUrl(v.slice(7));
  const m=v.match(/^l-([0-9A-Za-z]+?)(?:-s(\d+)|-(full))?$/);if(m&&lessonByN(m[1]))return lessonUrl(m[1],{step:m[2]?+m[2]-1:null,full:!!m[3]});return null}
-function fixLinks(root){if(!root.querySelectorAll)return;root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)});bindOpenLinks(root)}
+function fixLinks(root){if(!root.querySelectorAll)return;root.querySelectorAll("kbd,.lcd").forEach(e=>e.setAttribute("translate","no"));root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)});bindOpenLinks(root)}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fixLinks(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
 function initPage(){
   const h=document.querySelector("main").dataset.page,br=(document.getElementById("v-branch")||{dataset:{}}).dataset.sec||null;
   if(h==="tracks"){const lcd=document.querySelector("#tracksBox .troot.complete .lcd");if(lcd&&!store.get("p6blink",0)){store.set("p6blink",1);lcd.classList.remove("blink");void lcd.offsetWidth;lcd.classList.add("blink");lcd.addEventListener("animationend",()=>lcd.classList.remove("blink"),{once:true})}}
   if(br)renderBranch(br);
-  const cur=document.querySelector('nav.tabs a[aria-current="page"]');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
+  const cur=document.querySelector('nav.tabs a[aria-current]:not([aria-current="false"])');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
   fixLinks(document);
   {const m=location.hash.match(/^#(ctl|mq)-(.+)$/);const v=m&&decodeURIComponent(m[2]);
    if(m&&m[1]==="ctl"&&document.getElementById("device")&&findCtrl(v)){curCtrl=v;renderDevice();showCtrl(v)}

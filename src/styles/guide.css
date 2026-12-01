@@ -52,7 +52,7 @@ header.hero{margin-bottom:6px}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
 nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:var(--fs-sm);padding:8px 12px;border-radius:8px}
-nav.tabs a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+nav.tabs a[aria-current]:not([aria-current="false"]){background:var(--accent-soft);color:var(--accent)}
 main{padding-block:22px 60px}
 section.view{display:grid;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -526,7 +526,7 @@ header.hero .lede,#v-panel .card>p.muted,#v-videos .card>p.muted{max-width:52ch}
 nav.tabs svg{display:none}
 .subnav{display:flex;gap:6px;flex-wrap:wrap}
 .subnav a{font-size:var(--fs-sm);font-weight:700;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
-.subnav a[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.subnav a[aria-current]:not([aria-current="false"]){background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 @media (max-width:560px){.subnav a{flex:1 0 auto;justify-content:center;padding-inline:8px}}
 .ch .seq{background:transparent;border:0;padding:0}
 .devwrap.split{display:grid;gap:8px;overflow:visible}
@@ -542,8 +542,8 @@ nav.tabs svg{display:none}
  nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:2px;overflow:visible;padding:4px 4px;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
  nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1 1 0;min-width:max-content;min-height:56px;padding:4px 2px;text-align:center;white-space:nowrap;font-size:var(--fs-xs);line-height:1.2;border-radius:10px;scroll-snap-align:none}
  nav.tabs a svg{display:block;width:22px;height:22px;padding:3px 14px;border-radius:999px;box-sizing:content-box}
- nav.tabs a[aria-current="page"]{background:transparent;color:var(--accent)}
- nav.tabs a[aria-current="page"] svg{background:var(--accent-soft)}
+ nav.tabs a[aria-current]:not([aria-current="false"]){background:transparent;color:var(--accent)}
+ nav.tabs a[aria-current]:not([aria-current="false"]) svg{background:var(--accent-soft)}
  body{padding-bottom:var(--tabh,calc(72px + env(safe-area-inset-bottom,0px)))}
  html{scroll-padding-top:12px}
  details.lesson,.recipe,.seq{scroll-margin-top:12px}
@@ -648,3 +648,6 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 #lessonHost>.lesson>summary::after{display:none}
 .lessonnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .lessonnav a[rel=next]{margin-left:auto}
+/* One «next lesson» link on a lesson page: the buttons under the lesson replace the one inside it (section-end notes stay). */
+#lessonHost .lbody>.nextles:has(a[data-open]){display:none}
+.lesson>a.lrow:hover{background:var(--surface-2);border-radius:inherit}

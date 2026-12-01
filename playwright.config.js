@@ -13,8 +13,8 @@ export default defineConfig({
     launchOptions: { executablePath },
   },
   webServer: {
-    // Own port, so another project's dev server on 4321 cannot answer the tests.
-    command: "npx astro preview --host 127.0.0.1 --port 4329 --ignore-lock",
+    // Own port and a plain Node server: another project's dev server on 4321 and its astro processes must not interfere with the tests.
+    command: "node scripts/serve-dist.mjs 4329",
     url: "http://127.0.0.1:4329/roland-p6-guide/",
     reuseExistingServer: false,
     timeout: 60_000,
