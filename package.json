@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/build-sw.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4321 --ignore-lock",
     "test": "vitest run",
     "e2e": "playwright test"

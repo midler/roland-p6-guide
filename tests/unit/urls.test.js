@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { lessonUrl, sectionUrl, pageUrl, parseLessonHash } from "../../src/lib/urls.js";
+import { lessonUrl, sectionUrl, pageUrl, parseLessonHash, assetUrl } from "../../src/lib/urls.js";
 
 describe("page addresses under the GitHub Pages base", () => {
   it("lesson pages", () => {
@@ -16,6 +16,11 @@ describe("page addresses under the GitHub Pages base", () => {
     expect(pageUrl("start")).toBe("/roland-p6-guide/");
     expect(pageUrl("cheats")).toBe("/roland-p6-guide/cheats/");
   });
+});
+
+describe("files under public/", () => {
+  // Recording paths in the lesson data are relative ("audio/x.mp3"); on /l/34/ they must not resolve to /l/34/audio/.
+  it("resolve from the site root", () => expect(assetUrl("audio/43-frwd.mp3")).toBe("/roland-p6-guide/audio/43-frwd.mp3"));
 });
 
 describe("lesson hash", () => {
