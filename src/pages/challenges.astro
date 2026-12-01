@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Задания · Тренажёр Roland P-6" lcd="PLAY" tab="challenges" view="challenges">
+<section class="view" id="v-challenges">
+  <div class="card dice">
+    <h2>Генератор задания</h2>
+    <p class="muted small">Брось кубики: получишь источник звука, ограничение, эффект и темп. Сделай из этого паттерн за 20 минут и сохрани его. Слова с пунктиром можно нажать: появится пояснение.</p>
+    <div class="out" id="diceOut"></div>
+    <div><button class="btn primary" id="roll" type="button">Бросить кубики</button></div>
+  </div>
+  <div class="filters" id="chFilters" role="group" aria-label="Фильтр заданий"></div>
+  <p class="small muted" id="chCount" aria-live="polite"></p>
+  <div class="grid2" id="chList"></div>
+</section>
+</Base>

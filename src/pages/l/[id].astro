@@ -1,0 +1,30 @@
+---
+// One page per lesson. The lesson itself is drawn in the browser (progress lives in localStorage).
+import Base from "../../layouts/Base.astro";
+import Subnav from "../../components/Subnav.astro";
+import { lessons } from "../../data/lessons.js";
+import { lbl } from "../../lib/text.js";
+import { lessonByN, lessonNav, secOf } from "../../lib/lessons-meta.js";
+import { lessonUrl, sectionUrl } from "../../lib/urls.js";
+
+export function getStaticPaths() { return lessons.map(l => ({ params: { id: l.n } })); }
+const id = Astro.params.id;
+// Every lesson belongs to a section (the 74 ids come from SECTIONS), so these are never empty.
+const l = lessonByN(id)!, sec = secOf(id)!, nav = lessonNav(id)!;
+const base = !sec || sec.id === "base";
+const LCD: Record<string, string> = { theory: "tEOr", beats: "bEAt", sound: "Snd", live: "LivE", comp: "PC" };
+const lcd = base ? "LESn" : LCD[sec.id] || (sec.genre ? "trAc" : "LESn");
+const sub = base ? "lessons" : sec.genre ? "tracks" : "skills";
+const link = (n: string) => `${lbl(n)} · ${lessonByN(n)!.t}`;
+---
+<Base title={`${lbl(id)} · ${l.t} · Тренажёр Roland P-6`} lcd={lcd} tab="lessons" view={base ? "lessons" : "branch"}>
+<section class="view" id="v-lesson"><Subnav group="lessons" current={sub} />
+  <div class="bhead"><a class="crumb" href={sectionUrl(sec ? sec.id : "base")}><span aria-hidden="true">←</span> {base ? "Путь" : sec.name}</a></div>
+  <h2 class="vh">{lbl(id) + " · " + l.t}</h2>
+  <div id="lessonHost" data-n={id} style="display:grid;gap:10px"></div>
+  <nav class="lessonnav" aria-label="Соседние уроки">
+    {nav.prev && <a class="btn" href={lessonUrl(nav.prev)} rel="prev"><span aria-hidden="true">←</span>{" " + link(nav.prev)}</a>}
+    {nav.next && <a class="btn" href={lessonUrl(nav.next)} rel="next">{link(nav.next) + " "}<span aria-hidden="true">→</span></a>}
+  </nav>
+</section>
+</Base>

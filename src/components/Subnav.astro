@@ -1,0 +1,11 @@
+---
+// Sub-menus of «Уроки» and «Справка» (the old script inserted these at the top of each screen).
+import { pageUrl } from "../lib/urls.js";
+interface Props { group: "lessons" | "help"; current: string }
+const { group, current } = Astro.props;
+const LINKS = group === "lessons"
+  ? [["lessons", "Путь"], ["skills", "Навыки"], ["tracks", "Собери трек"]]
+  : [["cheats", "Шпаргалка"], ["menus", "Меню"], ["about", "О приборе"], ["videos", "Видео"]];
+const label = group === "lessons" ? "Разделы уроков" : "Разделы справки";
+---
+<nav class="subnav" aria-label={label}>{LINKS.map(([v, t]) => <a href={pageUrl(v)} aria-current={v === current ? "true" : "false"}>{t}</a>)}</nav>
