@@ -52,3 +52,18 @@ test("a page restored by the Back button shows the latest progress", async ({ pa
   });
   await expect(page.locator("#ptext")).toContainText("2 из 81 шага");
 });
+
+// Rotating a phone or resizing the window crosses the layout breakpoints (560px, 1200px) on any page.
+for (const url of ["l/72/", "lessons/", "./", "cheats/", "challenges/", "panel/"]) {
+  test(`crossing layout breakpoints on ${url} raises no errors`, async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await freshPage(page);
+    await page.goto(url);
+    for (const width of [390, 800, 1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    }
+    errors.check();
+  });
+}

@@ -100,7 +100,7 @@ function showCtrl(id,keep){
 }
 const DETAIL0=(document.getElementById("detail")||{}).innerHTML;
 PHONE.addEventListener("change",()=>{stopSeq();renderLessons();if(curBranch)renderBranch(curBranch);renderChallenges()});
-[PHONE,WIDE].forEach(m=>m.addEventListener("change",()=>{renderDevice();const d=document.getElementById("detail");if(curCtrl)showCtrl(curCtrl);else d.classList.remove("sheet")}));
+[PHONE,WIDE].forEach(m=>m.addEventListener("change",()=>{renderDevice();const d=document.getElementById("detail");if(!d)return;if(curCtrl)showCtrl(curCtrl);else d.classList.remove("sheet")}));
 function RM(){return matchMedia("(prefers-reduced-motion:reduce)").matches}
 let AC=null,seqTimer=null,seqPlaying=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
