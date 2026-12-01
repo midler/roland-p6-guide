@@ -117,11 +117,11 @@ kbd .fn{opacity:.7;font-weight:500}
 .bar{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:var(--done);width:100%;transform:scaleX(0);transform-origin:left;transition:transform var(--dur-ui) var(--ease-out)}
 .lesson{background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.lesson>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.lesson>summary,.lesson>a.lrow{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .lesson>summary::-webkit-details-marker{display:none}
-.lesson>summary{grid-template-columns:auto minmax(0,1fr)}
-.lesson>summary .lmeta{display:inline}
-.lesson>summary .lcount{display:inline-block;margin-left:12px;grid-column:auto}
+.lesson>summary,.lesson>a.lrow{grid-template-columns:auto minmax(0,1fr)}
+.lesson>summary .lmeta,.lesson>a.lrow .lmeta{display:inline}
+.lesson>summary .lcount,.lesson>a.lrow .lcount{display:inline-block;margin-left:12px;grid-column:auto}
 .lnum{font-family:var(--f-mono);font-weight:700;font-size:var(--fs-sm);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-width:38px;text-align:center}
 .lesson.complete .lnum{background:var(--done);color:var(--surface);border-color:var(--done)}
 .lmeta{font-size:var(--fs-sm);color:var(--muted)}
@@ -313,7 +313,7 @@ h3.trkgroup{margin:18px 0 0;font-size:var(--fs-md)}
 .othergrid .branch::before{display:none}
 footer{padding-block:24px 40px;color:var(--muted);font-size:var(--fs-sm);border-top:1px solid var(--line)}
 @media (max-width:760px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.plan{grid-template-columns:1fr;gap:0}.plan .wk{padding:10px 0}.lesson>summary{grid-template-columns:auto 1fr}.lcount{grid-column:2}}
+@media (max-width:560px){.plan{grid-template-columns:1fr;gap:0}.plan .wk{padding:10px 0}.lesson>summary,.lesson>a.lrow{grid-template-columns:auto 1fr}.lcount{grid-column:2}}
 /* typography: readable measure, aligned labels, steady numbers */
 .goal,.secdesc,ol.steps label,.box p,.box li,.recipe>p,.hero .lede,.seq-note{max-width:68ch}
 .box h4,.box h3,th,.levelhead span,.dice .slot b,.zone>span,.lmeta,.lcount,.meta{line-height:var(--lh-ui)}
@@ -367,7 +367,7 @@ h1,h2,h3,.lede,.meta,.secdesc{overflow-wrap:break-word;hyphens:auto}
  .card,.lesson,.box,.seq,.chord,.recipe{background:transparent;border:0;border-radius:0;box-shadow:none}
  .card{padding:10px 0}
  .lesson{border-bottom:1px solid var(--line)}
- .lesson>summary{padding:12px 0;gap:10px}
+ .lesson>summary,.lesson>a.lrow{padding:12px 0;gap:10px}
  .lbody{padding:0 0 16px;gap:12px}
  .box{padding:10px 0 0;border-top:1px solid var(--line)}
  .seq{padding:6px 0;border-top:1px solid var(--line)}
@@ -479,10 +479,10 @@ main kbd[data-ctl],main .lcd[data-menu]{cursor:help}
 @media (min-width:561px){.dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),11px)}.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),10px);line-height:1.05}@container (min-width:800px){.dev2 .el.sm{font-size:max(calc(.95cqw*var(--k,1)),11px)}}}
 #v-videos .card p,#v-about .card p{max-width:68ch}
 header.hero .lede,#v-panel .card>p.muted,#v-videos .card>p.muted{max-width:52ch}
-.lesson>summary{position:relative;padding-right:40px}
-.lesson>summary::after{content:"";position:absolute;right:16px;top:50%;width:.5em;height:.5em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform var(--dur-ui) var(--ease-in-out)}
+.lesson>summary,.lesson>a.lrow{position:relative;padding-right:40px}
+.lesson>summary::after,.lesson>a.lrow::after{content:"";position:absolute;right:16px;top:50%;width:.5em;height:.5em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform var(--dur-ui) var(--ease-in-out)}
 .lesson[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
-@media (max-width:560px){.lesson>summary{padding-right:28px}.lesson>summary::after{right:4px}
+@media (max-width:560px){.lesson>summary,.lesson>a.lrow{padding-right:28px}.lesson>summary::after,.lesson>a.lrow::after{right:4px}
  .filters{flex-wrap:wrap}
  .filters .btn{flex:none}
  body.returning[data-view="start"] .hero .lede{display:none}}
@@ -636,4 +636,12 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  ol.steps>li>label::before{content:"";position:absolute;top:-4px;bottom:-4px;left:-40px;width:40px}
  ol.steps>li>input{position:relative;z-index:1}
 }
-@media (prefers-reduced-motion:reduce){.lesson>summary::after,details.refbox>summary::after,details.ptools>summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.lesson>summary::after,details.refbox>summary::after,details.ptools>summary::after,.lesson>a.lrow::after{transition:none}}
+/* Multi-page site: lesson rows in lists link to the lesson page; lesson pages link to their neighbours. */
+#lessonHost{grid-template-columns:minmax(0,1fr)}
+.lesson>a.lrow{color:inherit;text-decoration:none}
+.lesson>a.lrow::after{transform:translateY(-50%) rotate(-45deg)}
+.focusmode>a.lrow .lcount{display:none}
+.lessonnav .btn{text-decoration:none}
+.lessonnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.lessonnav a[rel=next]{margin-left:auto}

@@ -1,4 +1,4 @@
-import { pageUrl, sectionUrl, lessonUrl } from "../lib/urls.js";
+import { pageUrl, sectionUrl, lessonUrl, parseLessonHash } from "../lib/urls.js";
 import { runMigrations } from "../lib/migrate.js";
 import { makeCode, readCode } from "../lib/progress-code.js";
 import { searchCheats } from "../lib/search.js";
@@ -298,6 +298,8 @@ function stepParts(st){if(typeof st!=="string")return null;const out=[];
  for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}out.push(se)}
  const p=out.map(x=>x.trim()).filter(Boolean);if(p.some(x=>x.split("(").length!==x.split(")").length))return null;return p.length>=3&&p.length<=9?p:null}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
+function lessonRowHTML(l){autoStep(l);const tot=act(l).length,cnt=doneCnt(l);
+ return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
 function lessonHTML0(l,open){autoStep(l);
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
  return `<details class="lesson${complete?" complete":""}${focus[l.n]!=null?" focusmode":""}" data-n="${l.n}"${open?" open":""}>
@@ -374,25 +376,24 @@ function branchTile(sec,showList){const st=secStats(sec);
  <span class="bdesc">${esc(relabel(sec.desc))}</span>
  ${showList?`<span class="bles">${st.ls.map(l=>`${lbl(l.n)} · ${esc(l.t)}`).join("<br>")}</span>`:""}
  <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>${st.dn} из ${st.ls.length}</span></span></a>`}
-function bindDetails(box){box.querySelectorAll("details").forEach(d=>{d.addEventListener("toggle",saveOpen);if(focus[d.dataset.n]!=null)placeFocus(d.dataset.n)})}
-function saveOpen(){const o=new Set(store.get("p6open",[]));document.querySelectorAll("details.lesson").forEach(d=>{if(d.open)o.add(d.dataset.n);else o.delete(d.dataset.n)});store.set("p6open",[...o])}
+function bindDetails(box){box.querySelectorAll("details").forEach(d=>{if(focus[d.dataset.n]!=null)placeFocus(d.dataset.n)})}
 function renderLessons(){
   const box=document.getElementById("lessonList");
-  const open=store.get("p6open",[]);
   const base=SECTIONS[0],st=secStats(base);
   if(box){let html=pathHTML();
   html+=`<div class="levelhead"><h2>${base.name}</h2><span id="baseStat">${base.span} · пройдено уроков ${st.dn} из ${st.ls.length}</span></div><p class="secdesc">${esc(base.desc)}</p>`;
-  st.ls.forEach(l=>{html+=lessonHTML(l,open.includes(l.n))});
+  st.ls.forEach(l=>{html+=lessonRowHTML(l)});
   box.innerHTML=html;bindDetails(box)}
   const sb=document.getElementById("skillsBox");if(sb)sb.innerHTML=skillsHTML();const tb=document.getElementById("tracksBox");if(tb)tb.innerHTML=tracksHTML();
   if(curBranch)renderBranch(curBranch);
+  const lh=document.getElementById("lessonHost");if(lh){lh.innerHTML=lessonHTML(lessonByN(lh.dataset.n),true);bindDetails(lh)}
   updateProgress();
 }
 let curBranch=null;
-function renderBranch(id){const sec=SECTIONS.find(x=>x.id===id);if(!sec)return;curBranch=id;const st=secStats(sec);const open=store.get("p6open",[]);
+function renderBranch(id){const sec=SECTIONS.find(x=>x.id===id);if(!sec)return;curBranch=id;const st=secStats(sec);
  document.getElementById("branchHead").innerHTML=`<div class="bhead"><a class="crumb" href="#${sec.genre?"tracks":"skills"}"><span aria-hidden="true">←</span> ${sec.genre?"Собери трек":"Навыки"}</a><h2>${esc(sec.name)}</h2><p class="secdesc">${esc(relabel(sec.desc))} Уроки ${sec.span}.</p>${GENRE_TRAIT[sec.id]?`<p class="secdesc trait"><b>Чем узнаётся:</b> ${GENRE_TRAIT[sec.id]}.</p>`:""}
  <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span></span></div>`;
- const box=document.getElementById("branchList");const rc=sec.recipe&&RECIPES.find(r=>r.id===sec.recipe);box.innerHTML=(rc?`<details class="refbox recipebox" open><summary>Рецепт жанра: темп, бит, пэды, приёмы</summary>${recipeHTML(rc)}</details>`:"")+st.ls.map(l=>lessonHTML(l,open.includes(l.n))).join("");bindDetails(box);if(rc)bindOpenLinks(box.querySelector(".recipebox"));
+ const box=document.getElementById("branchList");const rc=sec.recipe&&RECIPES.find(r=>r.id===sec.recipe);box.innerHTML=(rc?`<details class="refbox recipebox" open><summary>Рецепт жанра: темп, бит, пэды, приёмы</summary>${recipeHTML(rc)}</details>`:"")+st.ls.map(lessonRowHTML).join("");bindDetails(box);if(rc)bindOpenLinks(box.querySelector(".recipebox"));
  document.getElementById("branchOther").innerHTML=`<div class="levelhead" style="margin:32px 0 12px"><h2>${sec.genre?"Другие треки":"Другие навыки"}</h2></div><div class="othergrid">${SECTIONS.slice(1).filter(x=>x.id!==id&&!!x.genre===!!sec.genre).map(x=>branchTile(x,false)).join("")}</div>`}
 function setStep(k,on){if(on){done[k]=1;dropUndo()}else delete done[k];store.set("p6done",done);store.set("p6last",k.slice(0,k.lastIndexOf("-")))}
 function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;const l=lessonByN(n);
@@ -412,7 +413,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const m=li?stepGrid(n,li.textContent):-1,gi=m===-1?-1:m[0];box.classList.toggle("autogrid",gi>=0);if(gi>=0)box.dataset.row=m[1];else delete box.dataset.row;box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
  {const pv=det.querySelector("[data-fprev]");if(pv){const had=pv===document.activeElement;pv.disabled=a.indexOf(i)<=0;if(had&&pv.disabled)det.querySelector(".focusbar [data-fnext]").focus({preventScroll:true})}}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:"instant"})}}
-["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);if(!host)return;
+["lessonList","branchList","lessonHost"].forEach(hid=>{const host=document.getElementById(hid);if(!host)return;
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
  {const fd0=cb.closest("details.focusmode"),n0=cb.closest("details").dataset.n;if(cb.checked&&fd0&&cb.closest("li.cur")){const l0=lessonByN(n0),si=+cb.closest("li").dataset.si,rest=act(l0).filter(x=>x!==si&&!done[n0+"-"+x]);if(!rest.length){cb.checked=false;const nb=fd0.querySelector(".focusbar [data-fnext]");if(nb)nb.click();return}}}
  setStep(cb.dataset.k,cb.checked);cb.closest("li").classList.toggle("on",cb.checked);refreshLesson(cb.closest("details").dataset.n);
@@ -421,7 +422,7 @@ host.addEventListener("click",e=>{
  const f=e.target.closest("[data-focus]");if(f){const n=f.dataset.focus,l=lessonByN(n);
   if(focus[n]!=null){delete focus[n];fullPref[n]=1}else{delete fullPref[n];const a=act(l);const i=a.find(k=>!done[n+"-"+k]);focus[n]=i==null?a[0]:i}saveFocus();store.set("p6full",fullPref);
   const det=f.closest("details");det.outerHTML=lessonHTML(l,true);const nd=document.querySelector(`details[data-n="${n}"]`);
-  nd.addEventListener("toggle",saveOpen);
+  
   if(focus[n]!=null)placeFocus(n);nd.scrollIntoView({block:"start"});if(focus[n]==null){const b=nd.querySelector("[data-focus]");if(b)b.focus({preventScroll:true})}else{const g=nd.querySelector("[data-fnext]");if(g)g.focus({preventScroll:true})}return}
  const vb=e.target.closest("[data-vback]");if(vb){const n=vb.dataset.vback,det=document.querySelector(`details[data-n="${n}"]`);det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();focus[n]=+vb.dataset.s;saveFocus();placeFocus(n,true);const cur=det.querySelector("li.cur input");if(cur)cur.focus();return}
  const nx=e.target.closest("[data-fnext]");if(nx){const n=nx.dataset.fnext,l=lessonByN(n),i=focus[n];const k=n+"-"+i;
@@ -438,7 +439,7 @@ host.addEventListener("click",e=>{
     det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify sesend" role="group" aria-labelledby="vh_${n}"><span class="lcd" aria-hidden="true">PAUS</span><h3 id="vh_${n}" tabindex="-1">Занятие ${pn} из ${sp.length+1} готово</h3><p>Можно остановиться: отметки сохранены, в следующий раз урок откроется на занятии ${pn+1}. Паттерн на приборе сохраняй сам: ${fmt("[SHIFT] + [TIE · WRITE]")}.</p><p class="earrow"><button type="button" class="btn primary" data-sesnext="${n}">Начать занятие ${pn+1} <span aria-hidden="true">→</span></button></p></div>`);
     const h=det.querySelector(".verify h3");if(h)h.focus();announce(`Занятие ${pn} готово`);return}
    placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
-   const nd=document.querySelector(`details[data-n="${n}"]`);nd.addEventListener("toggle",saveOpen);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
+   const nd=document.querySelector(`details[data-n="${n}"]`);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
  const sn=e.target.closest("[data-sesnext]");if(sn){const n=sn.dataset.sesnext,det=document.querySelector(`details[data-n="${n}"]`);det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();placeFocus(n,true);const g=det.querySelector("[data-fnext]");if(g)g.focus({preventScroll:true});return}
  const ts=e.target.closest("[data-tosteps]");if(ts){const det=ts.closest("details.lesson"),ol=det&&det.querySelector("ol.steps"),i=ol&&ol.querySelector("li input");if(ol){ol.firstElementChild.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});if(i)i.focus({preventScroll:true})}return}
@@ -605,10 +606,12 @@ function initPage(){
   if(br)renderBranch(br);
   const cur=document.querySelector('nav.tabs a[aria-current="page"]');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
   fixLinks(document);
-  if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:"start",behavior:"instant"})}
+  const lh=document.getElementById("lessonHost");
+  if(lh){const go=()=>openDeep(Object.assign({n:lh.dataset.n},parseLessonHash(location.hash)));go();addEventListener("hashchange",go)}
+  else if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:"start",behavior:"instant"})}
 }
 function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${d.n}"]`)].find(x=>x.offsetParent!==null||!x.closest("[hidden]"));if(!det)return;
- if(!det.open){det.open=true;saveOpen()}document.querySelectorAll("li.linked").forEach(x=>x.classList.remove("linked"));
+ if(!det.open)det.open=true;document.querySelectorAll("li.linked").forEach(x=>x.classList.remove("linked"));
  if(d.s!=null&&det.classList.contains("focusmode")&&act(lessonByN(d.n)).includes(d.s)){det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();focus[d.n]=d.s;saveFocus();placeFocus(d.n)}
  let tgt=det;if(d.full){const fb=det.querySelector(`#full_${d.n}`);if(fb){det.classList.remove("focusmode");tgt=fb;const sc=()=>fb.scrollIntoView({block:"start",behavior:"instant"});sc();setTimeout(sc,150);fb.focus({preventScroll:true});return}}if(d.s!=null){const li=det.querySelector(`li[data-si="${d.s}"]`);if(li){li.classList.add("linked");tgt=li}}
  const sc=()=>tgt.scrollIntoView({block:d.s!=null?"center":"start",behavior:"instant"});sc();setTimeout(sc,150);const f=d.s!=null?tgt.querySelector("input"):det.querySelector("summary");if(f){f.dataset.progfocus="1";f.addEventListener("blur",()=>delete f.dataset.progfocus,{once:true});f.focus({preventScroll:true})}}
