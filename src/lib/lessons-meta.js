@@ -1,0 +1,9 @@
+import { lessons } from "../data/lessons.js";
+import { TIPS } from "../data/links.js";
+import { PARTS, SECTIONS, SES } from "../data/sections.js";
+
+export function isTip(n,i){return TIPS.has(n+"-"+i)}
+export function act(l){return l.steps.map((_,i)=>i).filter(i=>!isTip(l.n,i))}
+export function lessonByN(n){return lessons.find(l=>l.n===n)}
+export function sesLabel(l){if(SES[l.n])return SES[l.n];const k=(PARTS[l.n]||[]).length+1;return "≈ "+k+(k===1?" занятие":" занятия")+" по 30 минут"}
+export function secOf(n){return SECTIONS.find(x=>x.order.includes(n))}

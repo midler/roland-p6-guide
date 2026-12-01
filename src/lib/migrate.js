@@ -1,0 +1,9 @@
+import { store } from "./store.js";
+
+// One-time fixes of saved step marks; mutates `done` in place, as the old inline code did.
+export function runMigrations(done){
+/* lesson 02 got a new step 8 (menu navigation): shift old marks 8+ by one */
+if(!store.get("p6mig02",0)){const ks=Object.keys(done).filter(k=>k.startsWith("02-")&&+k.slice(3)>=8).sort((a,b)=>+b.slice(3)-+a.slice(3));ks.forEach(k=>{delete done[k];done["02-"+(+k.slice(3)+1)]=1});if(ks.length)store.set("p6done",done);store.set("p6mig02",1)}
+/* one-time move of old step marks after lesson 06 was rewritten (old index -> new index) */
+if(!store.get("p6mig06b",0)){const M={2:1,0:2,1:2,5:5,4:6};const old=Object.keys(done).filter(k=>k.startsWith("06-"));if(!store.get("p6mig06",0)&&old.some(k=>+k.slice(3)>=8)){const nd={};old.forEach(k=>{const o=+k.slice(3);if(M[o]!=null)nd["06-"+M[o]]=1;delete done[k]});Object.assign(done,nd);store.set("p6done",done)}store.set("p6mig06b",1)}
+}
