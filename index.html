@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Интерактивный курс по сэмплеру Roland P-6: уроки с точными нажатиями, сетки битов, аккорды, жанровые рецепты.">
-<meta name="theme-color" content="#1c1e22">
+<meta name="theme-color" content="#1c1e22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -238,6 +239,9 @@ th{font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;let
 ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-family:var(--f-mono);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);padding-top:6px;grid-template-columns:none}
 .lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (max-width:560px){.lbody>.lrow{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.lbody>.lrow .goal{flex:1 1 100%!important}}
+.focusbar .btn:disabled{opacity:.45;cursor:default}
+#v-cheats tr.grp th{text-align:left;padding-top:18px}
+@media (max-width:560px){#v-cheats tr.grp th{display:block;width:100%}}
 .focusbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3}
 .focusmode .focusbar{display:flex}
 .focusmode ol.steps li{display:none}
@@ -544,11 +548,11 @@ nav.tabs svg{display:none}
 .ch .seq{background:transparent;border:0;padding:0}
 .devwrap.split{display:grid;gap:8px;overflow:visible}
 .devwrap.split .dev2{min-width:0}
-.devwrap.split .dev2 .lab{font-size:max(calc(.95cqw*var(--k,1)),10px);letter-spacing:-.03em}
+.devwrap.split .dev2 .lab{font-size:max(calc(.95cqw*var(--k,1)),11px);letter-spacing:-.03em}
 .devwrap.split .dev2 .el{font-size:max(calc(1.25cqw*var(--k,1)),9px);letter-spacing:-.04em}
 .devwrap.split .dev2 .el.pad{font-size:calc(2.6cqw*var(--k,1))}
 .devwrap.split .dev2 .el.disp{font-size:calc(3cqw*var(--k,1))}
-@media (max-width:359px){.devwrap.split .dev2 .el:not(.pad):not(.disp){font-size:8px}}
+@media (max-width:359px){.devwrap.split .dev2 .el:not(.pad):not(.disp){font-size:8px}.devwrap.split .dev2 .lab{font-size:10px}}
 .sheetx{display:none}
 @media (max-width:560px){
  nav.tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:20;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -562,6 +566,8 @@ nav.tabs svg{display:none}
  details.lesson,.recipe,.seq{scroll-margin-top:12px}
  .focusbar{bottom:calc(var(--tabh,calc(72px + env(safe-area-inset-bottom,0px))) + 4px)}
  .focusbar [data-fnext]{flex:1;justify-content:center}
+ nav.tabs a{font-size:min(var(--fs-xs),max(12px,3.4vw))}
+ html.bigtext .focusbar{position:static}
  #detail.sheet{left:8px;right:8px;width:auto;transform:none;bottom:calc(var(--tabh,calc(72px + env(safe-area-inset-bottom,0px))) + 4px)}
 }
 /* onboard / layout / clarify / adapt / distill pass */
@@ -722,13 +728,13 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
   <div class="card progress"><div class="bar" role="progressbar" aria-label="Пройдено шагов" id="pbarWrap" aria-valuemin="0"><i id="pbar"></i></div><span class="lcount" id="ptext">0 / 0</span></div>
   <details class="ptools"><summary>Перенести прогресс на другое устройство</summary><div>
   <div class="lrow"><button class="btn" id="copyCode" type="button">Скопировать код</button><button class="btn" id="loadCodeBtn" type="button">Загрузить код</button></div>
-  <div class="card codebox" id="codeBox" hidden><p class="small" id="codeHint"></p><textarea id="codeText" aria-label="Код прогресса" spellcheck="false"></textarea><div class="lrow"><button class="btn primary" id="codeApply" type="button" hidden>Загрузить</button><button class="btn" id="codeClose" type="button">Закрыть</button><span class="small codemsg" id="codeMsg" role="status" aria-live="polite"></span></div></div>
+  <div class="card codebox" id="codeBox" hidden><p class="small" id="codeHint"></p><textarea id="codeText" name="progress-code" autocomplete="off" aria-label="Код прогресса" spellcheck="false"></textarea><div class="lrow"><button class="btn primary" id="codeApply" type="button" hidden>Загрузить</button><button class="btn" id="codeClose" type="button">Закрыть</button><span class="small codemsg" id="codeMsg" role="status" aria-live="polite"></span></div></div>
   </div></details>
   <div id="lessonList" style="display:grid;gap:10px"></div>
   <div class="resetzone">
    <button class="btn quiet" id="resetProgress" type="button" aria-expanded="false" aria-controls="resetConfirm">Сбросить прогресс…</button>
    <div class="warnnote" id="resetConfirm" hidden>
-    <p><b>Стереть все отметки уроков в этом браузере?</b> Сразу после сброса их можно вернуть кнопкой «Вернуть». Чтобы перенести их на другое устройство, сначала скопируй код прогресса.</p>
+    <p><b>Стереть все отметки уроков в этом браузере?</b> Пока не отмечены новые шаги, их можно вернуть кнопкой «Вернуть». Чтобы перенести их на другое устройство, сначала скопируй код прогресса.</p>
     <div class="lrow"><button class="btn danger" id="resetYes" type="button">Стереть отметки</button><button class="btn" id="resetNo" type="button">Оставить</button></div>
    </div>
    <div class="donenote" id="undoNote" role="status" hidden><span id="undoText">Отметки стёрты.</span><button class="btn primary" id="undoReset" type="button">Вернуть</button></div>
@@ -757,7 +763,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 
 <section class="view" id="v-cheats" hidden>
   <h2 class="vh">Шпаргалка</h2>
-  <input class="search" id="q" type="search" placeholder="Поиск: копировать, свинг, chop…" aria-label="Поиск по шпаргалке">
+  <input class="search" id="q" name="q" autocomplete="off" type="search" placeholder="Поиск: копировать, свинг, chop…" aria-label="Поиск по шпаргалке">
   <div class="card tablewrap"><table><thead><tr><th>Нажатие</th><th>Что делает</th><th>Урок</th></tr></thead><tbody id="cheatBody"></tbody></table></div>
 </section>
 
@@ -794,7 +800,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
     <h2>Меню прибора</h2>
     <p class="muted small" style="margin-top:8px">Все пункты меню P-6 и 20 эффектов MFX по официальному руководству Roland, версия 1.02. Как ходить по меню: крути <kbd>TEMPO/VALUE</kbd>, выбери пункт, нажми <kbd>C♯ <span class="fn">ENTER</span></kbd>; меняй значение <kbd>TEMPO/VALUE</kbd>; <kbd>C <span class="fn">EXIT</span></kbd> возвращает к списку, ещё раз <kbd>C <span class="fn">EXIT</span></kbd> — выход. Красным показано, как пункт выглядит на дисплее.</p>
   </div>
-  <input class="search" id="mq" type="search" placeholder="Найти: метроном, vOL, кассета, Scatter…" aria-label="Поиск по меню">
+  <input class="search" id="mq" name="mq" autocomplete="off" type="search" placeholder="Найти: метроном, vOL, кассета, Scatter…" aria-label="Поиск по меню">
   <p class="small muted" id="mCount" aria-live="polite"></p>
   <div id="menuList" style="display:grid;gap:14px"></div>
 </section>
@@ -2135,7 +2141,7 @@ let curMode="none", curCtrl=null, allModes=false;
 function renderModes(){
   const box=document.getElementById("modes");
   const all=allModes||modes.findIndex(m=>m[0]===curMode)>3;
-  box.innerHTML=(all?modes:modes.slice(0,4)).map(([id,l])=>`<button type="button" data-m="${id}" aria-pressed="${id===curMode}">${l}</button>`).join("")+(all?"":`<button type="button" class="more" data-more="1">Ещё: MFX, SAMPLING, при включении</button>`)+(curMode!=="none"?`<p class="small muted modehint">В бирюзовой рамке органы, у которых есть функция в этом режиме. Остальные притушены.</p>`:"");
+  box.innerHTML=(all?modes:modes.slice(0,4)).map(([id,l])=>`<button type="button" data-m="${id}" aria-pressed="${id===curMode}">${l}</button>`).join("")+(all?"":`<button type="button" class="more" data-more="1">Ещё: MFX, SAMPLING, при включении</button>`)+(curMode!=="none"?`<p class="small muted modehint">В оранжевой рамке органы, у которых есть функция в этом режиме. Остальные притушены.</p>`:"");
   box.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>{curMode=b.dataset.m;renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);const nb=box.querySelector(`[data-m="${curMode}"]`);if(nb)nb.focus()});
   const mb=box.querySelector("[data-more]");if(mb)mb.onclick=()=>{allModes=true;renderModes();const f=box.querySelector('[data-m="mfx"]');if(f)f.focus()};
 }
@@ -2298,15 +2304,16 @@ function gridHTML(g,id){const nb=nBars(g),cb=(g.curBar||0)%nb;
    return `<button type="button" class="cell${on&&!(v!=null&&v<1)?" on":""}${on&&p?" on prob":""}${q}" data-g="${id}" data-r="${ri}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(r.n)}, шаг ${i}${on&&p?", вероятность "+p+"%":""}${on&&sb?", дробь ×"+sb:""}${on&&mt?", сдвиг "+(mt>0?"позже":"раньше")+" на "+Math.round(Math.abs(mt)*100)+"% шага":""}">${inner}${tag}</button>`}).join("")).join("");
  return `<div class="seq-grid" style="--cols:${b-a+1}"><span></span>${nums}${rows}</div>`};
  const split=typeof PHONE!=="undefined"&&PHONE.matches;
- return `<div class="seq" id="${id}"><div class="seq-head"><h4>${esc(g.t)}</h4><span class="ctl"><span>${g.bpm} BPM${g.scale&&g.scale!=="1_16"?" · шаг "+g.scale:""}</span>${g.noplay?"":`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(g.t)}">▶ Слушать</button>`}${g.edited&&GRID_SRC[id]?`<button type="button" class="btn" data-greset="${id}">Вернуть пример</button>`:""}</span></div>
+ return `<div class="seq" id="${id}"><div class="seq-head"><h4>${esc(g.t)}</h4><span class="ctl"><span>${g.bpm} BPM${g.scale&&g.scale!=="1_16"?" · шаг "+g.scale:""}</span>${g.noplay?"":`<button type="button" class="btn" data-play="${id}" aria-pressed="false" aria-label="Слушать: ${esc(g.t)}">▶ Слушать</button>`}${g.edited&&GRID_SRC[id]?`<button type="button" class="btn" data-greset="${id}">Вернуть пример</button>`:""}${GRID_UNDO[id]?`<button type="button" class="btn" data-gundo="${id}">Вернуть мои правки</button>`:""}</span></div>
  ${nb>1?`<div class="earrow gbars" role="group" aria-label="Какой такт показать"><span class="small muted">${seqPlaying===id?"Сейчас звучит":"Показан"} такт ${cb+1} из ${nb}</span>${R(1,nb).map(k=>`<button type="button" class="btn" data-gbar="${id}" data-b="${k-1}" aria-pressed="${k-1===cb}">Такт ${k}</button>`).join("")}</div>`:""}<div class="seq-wrap${split||g.len>16?" split":""}">${g.len>16&&g.len%16===0?R(1,g.len/16).map(k=>[16*k-15,16*k]).map(([a,b],k)=>`<p class="small" style="margin:0">Такт ${k+1} · шаги ${a}–${b} · страница ${k+1}</p>`+(split?blk(a,a+7)+blk(a+8,b):blk(a,b))).join(""):split?(g.len===12?blk(1,6)+blk(7,12):blk(1,8)+blk(9,16)):blk(1,16)}</div><p class="seq-note">${esc(relabel(g.note||""))} Нажимай на клетки, чтобы менять бит.</p></div>`}
-const gridState={},GRID_SRC={};let GRID_SAVED=store.get("p6grid",{});
+const gridState={},GRID_SRC={},GRID_UNDO={};let GRID_SAVED=store.get("p6grid",{});
 function useGrid(id,src){GRID_SRC[id]=src;if(!gridState[id]){const g=JSON.parse(JSON.stringify(src));if(GRID_SAVED[id]){try{GRID_SAVED[id].forEach((r,ri)=>{if(g.rows[ri]){g.rows[ri].s=r.s;if(r.v)g.rows[ri].v=r.v;else delete g.rows[ri].v;if(r.p)g.rows[ri].p=r.p;else delete g.rows[ri].p;if(r.sub)g.rows[ri].sub=r.sub;else delete g.rows[ri].sub;if(r.t)g.rows[ri].t=r.t;else delete g.rows[ri].t}});g.edited=1}catch(e){}}gridState[id]=g}return gridState[id]}
-function saveGrid(id){if(!GRID_SRC[id])return;const g=gridState[id];GRID_SAVED[id]=g.rows.map(r=>({s:r.s,v:r.v,p:r.p,sub:r.sub,t:r.t}));g.edited=1;store.set("p6grid",GRID_SAVED)}
-function resetGrid(id){delete GRID_SAVED[id];store.set("p6grid",GRID_SAVED);const pl=seqPlaying===id;if(pl)stopSeq();gridState[id]=JSON.parse(JSON.stringify(GRID_SRC[id]));refreshGrid(id)}
+function saveGrid(id){if(!GRID_SRC[id])return;delete GRID_UNDO[id];const g=gridState[id];GRID_SAVED[id]=g.rows.map(r=>({s:r.s,v:r.v,p:r.p,sub:r.sub,t:r.t}));g.edited=1;store.set("p6grid",GRID_SAVED)}
+function undoGrid(id){const u=GRID_UNDO[id];if(!u)return;delete GRID_UNDO[id];gridState[id]=u;saveGrid(id);refreshGrid(id)}
+function resetGrid(id){if(gridState[id].edited)GRID_UNDO[id]=gridState[id];delete GRID_SAVED[id];store.set("p6grid",GRID_SAVED);const pl=seqPlaying===id;if(pl)stopSeq();gridState[id]=JSON.parse(JSON.stringify(GRID_SRC[id]));refreshGrid(id)}
 function gridsFor(n){return (GRIDS[n]||[]).map((g,gi)=>{const id=`g${n}_${gi}`;useGrid(id,g);return gridHTML(gridState[id],id)}).join("")}
 let seqNext=null;const MG={};
-function refreshGrid(id){const host=document.getElementById(id);if(!host||!gridState[id])return;const f=document.activeElement&&host.contains(document.activeElement)?document.activeElement.getAttribute("data-b"):null;host.outerHTML=gridHTML(gridState[id],id);if(seqPlaying===id){const pb=document.querySelector(`[data-play="${id}"]`);if(pb){pb.textContent="■ Стоп";pb.setAttribute("aria-pressed","true")}}if(f!=null){const b=document.querySelector(`[data-gbar="${id}"][data-b="${f}"]`);if(b)b.focus()}}
+function refreshGrid(id){const host=document.getElementById(id);if(!host||!gridState[id])return;const f=document.activeElement&&host.contains(document.activeElement)?document.activeElement.getAttribute("data-b"):null;{const h=gridHTML(gridState[id],id);host.outerHTML=host.closest(".recipe")?h.replace(/(<\/?)h4/g,"$1h3"):h}if(seqPlaying===id){const pb=document.querySelector(`[data-play="${id}"]`);if(pb){pb.textContent="■ Стоп";pb.setAttribute("aria-pressed","true")}}if(f!=null){const b=document.querySelector(`[data-gbar="${id}"][data-b="${f}"]`);if(b)b.focus()}}
 function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqNext=null;document.querySelectorAll(".cell.now").forEach(c=>c.classList.remove("now"));document.querySelectorAll("[data-play]").forEach(b=>{b.textContent="▶ Слушать";b.setAttribute("aria-pressed","false")});seqPlaying=null;earBtns()}
 function playSeq(id){const c=ac();if(!c)return;if(c.state==="suspended")c.resume();
  if(seqPlaying===id){stopSeq();return}stopSeq();seqPlaying=id;let g=gridState[id];let stepDur=60/g.bpm/spb(g);let step=0,next=c.currentTime+.05,bars=0;
@@ -2503,6 +2510,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{
  const ch=e.target.closest("[data-chord]");if(ch){const c=ac();if(c){if(c.state==="suspended")c.resume();ch.dataset.chord.split(",").map(Number).forEach(n=>tone(c.currentTime+.02,1.2,60+n,.8,"tone"))}return}
  const hb=e.target.closest("[data-hit]");if(hb){const c=ac();if(c){if(c.state==="suspended")c.resume();hit(hb.dataset.hit,c.currentTime+.02,1)}return}
+ const gu=e.target.closest("[data-gundo]");if(gu){const id=gu.dataset.gundo;undoGrid(id);const b=document.querySelector(`[data-greset="${id}"]`);if(b)b.focus();return}
  const gr=e.target.closest("[data-greset]");if(gr){const id=gr.dataset.greset;resetGrid(id);const pb=document.querySelector(`[data-play="${id}"]`);if(pb)pb.focus();return}
  const gb=e.target.closest("[data-gbar]");if(gb){const id=gb.dataset.gbar;gridState[id].curBar=+gb.dataset.b;refreshGrid(id);const b=document.querySelector(`[data-gbar="${id}"][data-b="${gb.dataset.b}"]`);if(b)b.focus();return}
  const pb=e.target.closest("[data-play]");if(pb){playSeq(pb.dataset.play);return}
@@ -2556,7 +2564,8 @@ function stepsHTML(l){const sp=PARTS[l.n]||[];const letters="абвг";let out="
  return out}
 function refLabel(l){const p=[];if(GRIDS[l.n]||TRACK.some(t=>t.n===l.n&&t.start))p.push("сетки");if(l.chords)p.push("аккорды");if(l.table)p.push("таблицу");return p.length?p.join(" и ").replace(/ и (?=.* и )/,", ")+" урока":""}
 function stepParts(st){if(typeof st!=="string")return null;const out=[];
- for(const se of st.split(/(?<=[.!?:])\s+(?=[А-ЯЁA-Z\[⟨])/)){const a=se.split(" → ");if(a.length>=3)a.forEach((x,k)=>out.push(k<a.length-1?x+" →":x));else out.push(se)}
+ if(st.includes("?"))return null;
+ for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}const a=se.split(" → ");if(a.length>=3)out.push(...a);else out.push(se)}
  const p=out.map(x=>x.trim()).filter(Boolean);return p.length>=3&&p.length<=9?p:null}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
 function lessonHTML0(l,open){autoStep(l);
@@ -2672,6 +2681,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  const sp=PARTS[n]||[];let part=0;sp.forEach(x=>{if(i>=x)part++});
  {const dn=a.filter(k=>done[n+"-"+k]).length;det.querySelector(".fpos").innerHTML=`<span class="leds" aria-hidden="true">${a.map(k=>`<i class="${k===i?"cur":done[n+"-"+k]?"on":""}"></i>`).join("")}</span><span>Шаг ${a.indexOf(i)+1} из ${a.length} · готово ${dn}${sp.length?` · занятие ${part+1}`:""}</span>`}{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
  {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const m=li?stepGrid(n,li.textContent):-1,gi=m===-1?-1:m[0];box.classList.toggle("autogrid",gi>=0);if(gi>=0)box.dataset.row=m[1];else delete box.dataset.row;box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
+ {const pv=det.querySelector("[data-fprev]");if(pv)pv.disabled=a.indexOf(i)<=0}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:"instant"})}}
 ["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
@@ -2689,7 +2699,7 @@ host.addEventListener("click",e=>{
   {const a0=act(l),rest=a0.filter(x=>x!==i&&!done[n+"-"+x]);const det=document.querySelector(`details[data-n="${n}"]`);
    if(!rest.length&&!nx.hasAttribute("data-verified")&&det&&det.classList.contains("focusmode")){const V=l.verify||{},bk=V.back??((PARTS[n]||[]).slice(-1)[0]??a0[0]);
     det.classList.add("verifying");const old=det.querySelector(".verify");if(old)old.remove();
-    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify" role="group" aria-labelledby="vh_${n}"><h3 id="vh_${n}" tabindex="-1">Проверь на приборе</h3><p>${fmt(V.q||l.check)}</p><p class="earrow"><button type="button" class="btn primary" data-fnext="${n}" data-verified="1">Получилось <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-vback="${n}" data-s="${bk}">${esc(V.backLabel||"Вернуться к шагу "+(a0.indexOf(bk)+1))}</button></p></div>`);
+    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify" role="group" aria-labelledby="vh_${n}"><h3 id="vh_${n}" tabindex="-1">Проверь на приборе</h3><p>${fmt(V.q||l.check)}</p><p class="earrow"><button type="button" class="btn primary" data-fnext="${n}" data-verified="1">Получилось <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-vback="${n}" data-s="${bk}">${esc(V.backLabel||"Вернуться к шагу "+(a0.indexOf(bk)+1))}</button></p><details class="refbox nogo"><summary>Не получается?</summary>${l.fixes?`<ul class="drill">${l.fixes.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`:""}${helpNowHTML()}<p class="small"><a href="#about">Другие неполадки в «О приборе»</a></p></details></div>`);
     const h=det.querySelector(".verify h3");if(h)h.focus();announce("Проверь результат на приборе");return}}
   setStep(k,true);
   const li=document.querySelector(`details[data-n="${n}"] li[data-si="${i}"]`);if(li){li.classList.add("on");li.querySelector("input").checked=true}
@@ -2705,7 +2715,9 @@ host.addEventListener("click",e=>{
  const ts=e.target.closest("[data-tosteps]");if(ts){const det=ts.closest("details.lesson"),ol=det&&det.querySelector("ol.steps"),i=ol&&ol.querySelector("li input");if(ol){ol.firstElementChild.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});if(i)i.focus({preventScroll:true})}return}
  const pt=e.target.closest(".parts .pt");if(pt){pt.setAttribute("aria-pressed",pt.getAttribute("aria-pressed")==="true"?"false":"true");return}
  const fr=e.target.closest("[data-fref]");if(fr){const det=fr.closest("details.lesson"),on=det.classList.toggle("showref");fr.setAttribute("aria-expanded",on);fr.innerHTML=(on?"Скрыть ":"Показать ")+refLabel(lessonByN(fr.dataset.fref))+` <span aria-hidden="true">${on?"▴":"▾"}</span>`;if(on){const r=det.querySelector(".lbody>.lref");if(r)r.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"})}return}
- const pv=e.target.closest("[data-fprev]");if(pv){const n=pv.dataset.fprev,a=act(lessonByN(n)),p=a.indexOf(focus[n]);if(p>0){focus[n]=a[p-1];saveFocus();placeFocus(n,true)}return}
+ const pv=e.target.closest("[data-fprev]");if(pv){const n=pv.dataset.fprev,a=act(lessonByN(n)),p=a.indexOf(focus[n]);
+  if(pv.closest("details").querySelector(".verify:not(.sesend)")){placeFocus(n,true);return}
+  if(p>0){focus[n]=a[p-1];saveFocus();placeFocus(n,true);if(pv.disabled)pv.closest("details").querySelector("[data-fnext]").focus({preventScroll:true})}return}
 });});
 function updateProgress(){
   const B=secStats(SECTIONS[0]),bOnly=B.dn<B.ls.length;
@@ -2726,6 +2738,8 @@ document.getElementById("resetYes").onclick=()=>{const n=Object.keys(done).lengt
 document.getElementById("undoReset").onclick=()=>{const u=store.get("p6undo",null);if(!u)return;done=Object.assign({},u.d,done);focus=u.f||{};store.set("p6done",done);saveFocus();if(u.last)store.set("p6last",u.last);
  store.set("p6undo",null);renderLessons();document.getElementById("undoText").textContent="Отметки возвращены.";document.getElementById("undoReset").hidden=true;uNote.hidden=false;announce("Отметки возвращены");rBtn.focus();
  setTimeout(()=>{if(document.getElementById("undoReset").hidden)uNote.hidden=true},6000)};
+
+if(store.get("p6undo",null)&&!Object.keys(done).length){document.getElementById("undoText").textContent="Отметки стёрты.";uNote.hidden=false}
 
 /* ---------------- CHALLENGES ---------------- */
 const challenges=[
@@ -2787,6 +2801,7 @@ const CH_GRIDS={
 function renderChallenges(){
   const tags=["Все",...new Set(challenges.map(c=>c.tag))];
   const f=document.getElementById("chFilters");
+  if(!tags.includes(chFilter))chFilter="Все";
   f.innerHTML=tags.map(t=>`<button type="button" class="btn" aria-pressed="${t===chFilter}" style="${t===chFilter?"background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)":""}">${t}</button>`).join("");
   f.querySelectorAll("button").forEach(b=>b.onclick=()=>{chFilter=b.textContent;store.set("p6chf",chFilter);renderChallenges();const nb=[...f.querySelectorAll("button")].find(x=>x.textContent===chFilter);if(nb)nb.focus()});
   const opened=c=>{const L=lessonByN(c.need);return !L||doneCnt(L)===act(L).length};const rank=c=>chDone[c.i]?2:opened(c)?0:1;
@@ -2846,6 +2861,8 @@ const cheats=[
  ["[SHIFT] + [OCT+ · MENU]","Системное меню: громкость паттерна ⟨vOL⟩, транспонирование ⟨trAn⟩, метроном ⟨Mtro⟩, отсчёт ⟨Cnt.I⟩, MIDI, синхронизация","05"],
  ["Меню → ⟨rL.Pd⟩ / ⟨rL.Pt⟩ / ⟨rL.Sq⟩ / ⟨rL.Gr⟩","Откат пэда / паттерна / нот / гранулярного пэда к последнему сохранению","02"],
  ["Меню → ⟨It.Pt⟩ / ⟨It.FX⟩ / ⟨It.Sy⟩","Очистить паттерн / сбросить эффекты / сбросить системные настройки","04"],
+ ["[▶]","Старт и стоп паттерна","01"],
+ ["[C · EXIT]","Выйти из меню, иногда нужно нажать дважды","02"],
  ["[TEMPO/VALUE]; с [SHIFT] — по 0,1","Темп 40–300","01"],
  ["[PATTERN] → держи [PATTERN] + шаг 1–4 → отпусти → шаг 1–16","Выбрать банк и номер паттерна","01"],
  ["[A/E]–[D/H] один / два раза","Банки A–D (горят) / E–H (мигают)","01"],
@@ -2906,12 +2923,19 @@ const cheats=[
  ["[SHIFT] + [G · VOICE] → ⟨MU.Gr⟩","Группа глушения: сэмплы одной группы обрывают друг друга","19"],
  ["MIDI-каналы 15 / 11 / 4 / 16","Нотами выбранного пэда / все 48 пэдов / гранулярный пэд / смена паттернов","20"]
 ];
+const NOSOUND=["У P-6 нет динамика: наушники или колонки должны быть в гнезде MIX OUT/HEADSET.","Прибавь [VOLUME]; громкость самого пэда — ручка [LEVEL].","Сними мьют: [SHIFT] + пэд; весь банк — [SHIFT] + кнопка банка; гранулярный пэд — [SHIFT] + [GRANULAR].","Пэд звучит рукой, но молчит в паттерне: держи [PATTERN] + пэд и проверь, горят ли шаги."];
+const UNDOIT=["Вернуть пэд к последнему сохранению: [SHIFT] + [OCT+ · MENU] → ⟨rL.Pd⟩ → [C♯ · ENTER]. Паттерн целиком — ⟨rL.Pt⟩.","Остановить все звучащие сэмплы: [SHIFT] + [C · EXIT].","При сохранении дисплей пишет ⟨StoP⟩: сначала останови паттерн кнопкой [▶]."];
+function helpNowHTML(){const ul=a=>`<ul class="drill">${a.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;return `<p><b>Нет звука</b></p>${ul(NOSOUND)}<p><b>Откатить или остановить</b></p>${ul(UNDOIT)}`}
+const EVERYDAY=["[▶]","[TEMPO/VALUE]; с [SHIFT] — по 0,1","[PATTERN] → держи [PATTERN] + шаг 1–4 → отпусти → шаг 1–16","[A/E]–[D/H] один / два раза","[SHIFT] + пэд / [GRANULAR] / банк","[SHIFT] + [C · EXIT]","[C · EXIT]","[▶] стоп → [SHIFT] + [TIE · WRITE] → выбор → [C♯ · ENTER]"];
 function renderCheats(q){
   const N=t=>t.toLowerCase().replace(/ё/g,"е");q=N(q||"").trim();
-  const SYN={свинг:["shuffle","шаффл"],шаффл:["shuffle","свинг"],shuffle:["свинг","шаффл"],копир:["copy"],copy:["копир"],сохран:["write"],write:["сохран"],удал:["delete","clear","стер"],стер:["clear","delete","удал"],метроном:["mtro","m.ply"],темп:["tempo","bpm"],эффект:["mfx","fx"],нарез:["chop"],chop:["нарез"],запис:["rec","●","sampl"],громк:["level","vol"],откат:["rl."],паттерн:["ptn","pattern"]};
+  const SYN={свинг:["shuffle","шаффл"],шаффл:["shuffle","свинг"],shuffle:["свинг","шаффл"],копир:["copy"],copy:["копир"],сохран:["write"],write:["сохран"],удал:["delete","clear","стер","очист"],стер:["clear","delete","удал"],метроном:["mtro","m.ply"],темп:["tempo","bpm"],эффект:["mfx","fx"],нарез:["chop"],chop:["нарез"],запис:["rec","●","sampl"],отмен:["откат"],выключ:["заглуш","останов"],очист:["удал"],громк:["level","vol"],откат:["rl."],паттерн:["ptn","pattern"]};
   const words=q.split(/\s+/).filter(Boolean).map(w=>{const st=w.length>5?w.slice(0,w.length-2):w;const k=Object.keys(SYN).find(x=>st.startsWith(x)||x.startsWith(st));return [st,...(k?SYN[k]:[])]});
   const rows=cheats.filter(r=>{if(!words.length)return true;const t=N(r.join(" "));return words.every(alts=>alts.some(a=>t.includes(a)))});
-  document.getElementById("cheatBody").innerHTML=rows.length?rows.map(r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`).join(""):`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект».</td></tr>`;
+  const row=r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`,grp=t=>`<tr class="grp"><th colspan="3" scope="colgroup">${t}</th></tr>`;
+  const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),"ru",{numeric:true}));
+  const silent=/нет звук|без звук|звука нет|не слышн|тишин|молч/.test(q),help=`<a href="#about">«О приборе»: нет звука и другие неполадки</a>`;
+  document.getElementById("cheatBody").innerHTML=(silent?`<tr><td colspan="3">${helpNowHTML()}<p>${help}</p></td></tr>`:"")+(!words.length?grp("Каждый день")+day.map(row).join("")+grp("Всё остальное, по урокам")+rest.map(row).join(""):rows.length?rows.map(row).join(""):silent?"":`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект». Если что-то идёт не так на приборе: ${help}.</td></tr>`);
   bindOpenLinks(document.getElementById("cheatBody"));
 }
 document.getElementById("q").addEventListener("input",e=>renderCheats(e.target.value));
@@ -2998,7 +3022,7 @@ function recipeHTML(r){const id="rc_"+r.id;useGrid(id,r.grid);
  ${gridHTML(gridState[id],id)}
  <div class="box"><h4>Какие пэды взять</h4><p class="small">${esc(relabel(r.pads))}</p></div>
  <div class="box"><h4>Приёмы</h4><ul class="small">${r.tips.map(t=>`<li>${fmt(t[0])} <a href="#lessons" data-open="${t[1]}">урок ${lbl(t[1])}</a></li>`).join("")}</ul></div>
- <div class="box task"><h4>Итоговое задание</h4><p>${esc(relabel(r.task))}</p></div></div>`)}
+ <div class="box task"><h4>Итоговое задание</h4><p>${esc(relabel(r.task))}</p></div></div>`).replace(/(<\/?)h4/g,"$1h3")}
 /* ---------------- PROGRESS CODE ---------------- */
 function makeCode(){const o={d:Object.keys(done),c:Object.keys(chDone)};return "P6:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function readCode(t){t=t.trim();if(!t.startsWith("P6:")||t.length>200000)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(3)))));if(!o||!Array.isArray(o.d)||o.d.length>5000||(o.c!=null&&(!Array.isArray(o.c)||o.c.length>500)))throw 0;
@@ -3035,9 +3059,9 @@ document.addEventListener("keydown",e=>{document.querySelectorAll("[data-progfoc
   const td=document.querySelector(".term[aria-expanded=\"true\"]");if(td){td.click();td.focus();e.preventDefault();return}
   if(!document.getElementById("v-panel").hidden&&curMode!=="none"){curMode="none";renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);e.preventDefault()}return}
  if(e.altKey||e.ctrlKey||e.metaKey)return;
- const t=e.target;if(t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;
+ const t=e.target;if(t.closest&&t.closest("input:not([type=checkbox]),textarea,select,[contenteditable]"))return;
  let det=t.closest&&t.closest("details.focusmode");
- if(!det){const v=[...document.querySelectorAll("details.focusmode")].filter(x=>x.offsetParent);if(v.length===1)det=v[0]}
+ if(!det){const v=[...document.querySelectorAll("details.focusmode[open]")].filter(x=>x.offsetParent);if(v.length===1)det=v[0]}
  if(!det)return;
  if(e.key==="Enter"&&!t.closest("button,a,summary")){const b=det.querySelector("[data-fnext]");if(b){b.click();e.preventDefault()}}
  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=det.dataset.n,a=act(lessonByN(n)),p=a.indexOf(focus[n]),q=p+(e.key==="ArrowRight"?1:-1);
@@ -3358,16 +3382,19 @@ const COMMUNITY=[
  ["Кассета «жуёт» на ударах","В Cassette Sim крути CATCH ([SHIFT] + [CTRL3]) от 0 до 20–30 и обратно в моменты удара баса или снейра.","https://www.elektronauts.com/t/roland-p6-aira-compact-sampler/219692/1771"],
  ["S-1 управляет гранулами","Ручки синтезатора Roland S-1 по MIDI уже управляют параметрами гранулярного пэда P-6 (это подтверждает и статья Roland).","https://articles.roland.com/getting-to-know-aira-compact-p-6-creative-sampler/"],
  ["Своя «пачка» на банке","Если путаешься в банках на выступлении, переставь нужные сэмплы в один банк: держи пэд и жми [SHIFT] + [▶ · COPY] → ⟨EXCG⟩.","https://www.elektronauts.com/t/roland-p6-aira-compact-sampler/219692/2028"]];
-document.getElementById("aboutMore").innerHTML=`<div class="card"><h2>Если что-то не так</h2><p class="muted small" style="margin:8px 0 10px">Ответы из справочного центра Roland и обзоров.</p><div class="facts">${TROUBLE.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>
+document.getElementById("aboutMore").innerHTML=`<div class="card" id="helpNow"><h2>Нет звука или всё пошло не так</h2>${helpNowHTML()}</div>
+<div class="card"><h2>Если что-то не так</h2><p class="muted small" style="margin:8px 0 10px">Ответы из справочного центра Roland и обзоров.</p><div class="facts">${TROUBLE.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>
 <div class="card"><h2>Советы сообщества</h2><p class="muted small" style="margin:8px 0 10px">Приёмы владельцев P-6 с форума Elektronauts. Это не руководство Roland: проверяй на своём приборе.</p><div class="facts">${COMMUNITY.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>`;
 /* ---------------- ROUTING ---------------- */
 const views=["start","panel","lessons","skills","tracks","challenges","cheats","menus","about","videos"];
+let lastPlace=null;
 function route(){
   let h=(location.hash||"#start").slice(1);let br=null,deep=null;if(h==="recipes")h="tracks";
   {const m=h.match(/^l-([0-9A-Za-z]+?)(?:-s(\d+)|-(full))?$/);if(m&&lessonByN(m[1])){deep={n:m[1],s:m[2]?+m[2]-1:null,full:!!m[3]};h=lessonHash(m[1])}}
   if(h.startsWith("branch-")&&SECTIONS.some(x=>"branch-"+x.id===h&&x.id!=="base")){br=h.slice(7);h="branch"}
   else if(!views.includes(h))h="start";
   document.getElementById("v-branch").hidden=h!=="branch";
+  if(lastPlace!==null&&lastPlace!==h+br){stopSeq();document.querySelectorAll("audio").forEach(a=>a.pause())}lastPlace=h+br;
   const HELP=["cheats","menus","about","videos"],help=HELP.includes(h);
   views.forEach(v=>{document.getElementById("v-"+v).hidden=v!==h});
   document.body.dataset.view=h;
@@ -3391,7 +3418,7 @@ function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${
  const sc=()=>tgt.scrollIntoView({block:d.s!=null?"center":"start",behavior:"instant"});sc();setTimeout(sc,150);const f=d.s!=null?tgt.querySelector("input"):det.querySelector("summary");if(f){f.dataset.progfocus="1";f.addEventListener("blur",()=>delete f.dataset.progfocus,{once:true});f.focus({preventScroll:true})}}
 ["lessons","skills","tracks","branch"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы уроков"><a href="#lessons">Путь</a><a href="#skills">Навыки</a><a href="#tracks">Собери трек</a></nav>`));
 ["cheats","menus","about","videos"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы справки"><a href="#cheats">Шпаргалка</a><a href="#menus">Меню</a><a href="#about">О приборе</a><a href="#videos">Видео</a></nav>`));
-if(window.ResizeObserver){const tb=document.querySelector("nav.tabs");new ResizeObserver(()=>{const r=document.documentElement.style;if(getComputedStyle(tb).position==="fixed")r.setProperty("--tabh",tb.offsetHeight+"px");else r.removeProperty("--tabh")}).observe(tb)}
+if(window.ResizeObserver){const tb=document.querySelector("nav.tabs");new ResizeObserver(()=>document.documentElement.classList.toggle("bigtext",parseFloat(getComputedStyle(document.documentElement).fontSize)>=24)).observe(document.body);new ResizeObserver(()=>{const r=document.documentElement.style;if(getComputedStyle(tb).position==="fixed")r.setProperty("--tabh",tb.offsetHeight+"px");else r.removeProperty("--tabh")}).observe(tb)}
 document.querySelector("[data-skip]").addEventListener("click",e=>{e.preventDefault();const v=document.querySelector("section.view:not([hidden]) h2")||document.getElementById("main");if(!v.hasAttribute("tabindex"))v.setAttribute("tabindex","-1");v.focus()});
 window.addEventListener("hashchange",()=>{const dl=/^#l-/.test(location.hash);route();if(!dl)window.scrollTo({top:0,behavior:"instant"})});
 renderModes();renderDevice();renderLessons();renderChallenges();roll();renderCheats("");route();

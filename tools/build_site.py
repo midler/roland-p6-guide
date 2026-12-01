@@ -15,7 +15,8 @@ html = '''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Интерактивный курс по сэмплеру Roland P-6: уроки с точными нажатиями, сетки битов, аккорды, жанровые рецепты.">
-<meta name="theme-color" content="#1c1e22">
+<meta name="theme-color" content="#1c1e22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
