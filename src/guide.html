@@ -141,8 +141,8 @@ ol.steps li.on label{color:var(--muted)}
 .box{background:var(--surface-2);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
 .box .btn{padding:3px 9px;font-size:var(--fs-xs);margin:0 2px 4px 0}
 .box h4,.box h3{margin:0;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:var(--f-mono)}
-.box.task h4{color:var(--accent)}
-.box.warn h4{color:var(--warn)}
+.box.task h4,.box.task h3{color:var(--accent)}
+.box.warn h4,.box.warn h3{color:var(--warn)}
 .levelhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:6px}
 .levelhead span{font-size:var(--fs-sm);color:var(--muted)}
 /* challenges */
@@ -226,8 +226,10 @@ ol.steps li.parthead{display:block;border-top:1px solid var(--line);margin-top:4
 .lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (max-width:560px){.lbody>.lrow{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.lbody>.lrow .goal{flex:1 1 100%!important}}
 .focusbar .btn:disabled{opacity:.45;cursor:default}
+html.bigtext .focusbar{position:static}
+#helpNow h2{margin-bottom:10px}
 #v-cheats tr.grp th{text-align:left;padding-top:18px}
-@media (max-width:560px){#v-cheats tr.grp th{display:block;width:100%}}
+@media (max-width:560px){#v-cheats tr.grp th{display:block;width:100%;border:0}}
 .focusbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3}
 .focusmode .focusbar{display:flex}
 .focusmode ol.steps li{display:none}
@@ -552,8 +554,6 @@ nav.tabs svg{display:none}
  details.lesson,.recipe,.seq{scroll-margin-top:12px}
  .focusbar{bottom:calc(var(--tabh,calc(72px + env(safe-area-inset-bottom,0px))) + 4px)}
  .focusbar [data-fnext]{flex:1;justify-content:center}
- nav.tabs a{font-size:min(var(--fs-xs),max(12px,3.4vw))}
- html.bigtext .focusbar{position:static}
  #detail.sheet{left:8px;right:8px;width:auto;transform:none;bottom:calc(var(--tabh,calc(72px + env(safe-area-inset-bottom,0px))) + 4px)}
 }
 /* onboard / layout / clarify / adapt / distill pass */
@@ -624,8 +624,8 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  #v-cheats tr{padding:10px 0;border-bottom:1px solid var(--line)}
  #v-cheats td{border:0;padding:2px 0;min-width:0}
  #v-cheats td:first-child{min-width:0}
- #v-cheats td:last-child{font-size:var(--fs-sm);color:var(--muted)}
- #v-cheats td:last-child a::before{content:"Урок "}
+ #v-cheats td:not([colspan]):last-child{font-size:var(--fs-sm);color:var(--muted)}
+ #v-cheats td:not([colspan]):last-child a::before{content:"Урок "}
 }
 /* touch targets: visual size stays, hit area reaches 44px */
 @media (min-width:561px){nav.tabs a{min-height:44px;display:inline-flex;align-items:center}}
@@ -2294,7 +2294,7 @@ function gridHTML(g,id){const nb=nBars(g),cb=(g.curBar||0)%nb;
 const gridState={},GRID_SRC={},GRID_UNDO={};let GRID_SAVED=store.get("p6grid",{});
 function useGrid(id,src){GRID_SRC[id]=src;if(!gridState[id]){const g=JSON.parse(JSON.stringify(src));if(GRID_SAVED[id]){try{GRID_SAVED[id].forEach((r,ri)=>{if(g.rows[ri]){g.rows[ri].s=r.s;if(r.v)g.rows[ri].v=r.v;else delete g.rows[ri].v;if(r.p)g.rows[ri].p=r.p;else delete g.rows[ri].p;if(r.sub)g.rows[ri].sub=r.sub;else delete g.rows[ri].sub;if(r.t)g.rows[ri].t=r.t;else delete g.rows[ri].t}});g.edited=1}catch(e){}}gridState[id]=g}return gridState[id]}
 function saveGrid(id){if(!GRID_SRC[id])return;delete GRID_UNDO[id];const g=gridState[id];GRID_SAVED[id]=g.rows.map(r=>({s:r.s,v:r.v,p:r.p,sub:r.sub,t:r.t}));g.edited=1;store.set("p6grid",GRID_SAVED)}
-function undoGrid(id){const u=GRID_UNDO[id];if(!u)return;delete GRID_UNDO[id];gridState[id]=u;saveGrid(id);refreshGrid(id)}
+function undoGrid(id){const u=GRID_UNDO[id];if(!u)return;delete GRID_UNDO[id];if(seqPlaying===id)stopSeq();gridState[id]=u;saveGrid(id);refreshGrid(id)}
 function resetGrid(id){if(gridState[id].edited)GRID_UNDO[id]=gridState[id];delete GRID_SAVED[id];store.set("p6grid",GRID_SAVED);const pl=seqPlaying===id;if(pl)stopSeq();gridState[id]=JSON.parse(JSON.stringify(GRID_SRC[id]));refreshGrid(id)}
 function gridsFor(n){return (GRIDS[n]||[]).map((g,gi)=>{const id=`g${n}_${gi}`;useGrid(id,g);return gridHTML(gridState[id],id)}).join("")}
 let seqNext=null;const MG={};
@@ -2496,12 +2496,12 @@ document.addEventListener("click",e=>{
  const ch=e.target.closest("[data-chord]");if(ch){const c=ac();if(c){if(c.state==="suspended")c.resume();ch.dataset.chord.split(",").map(Number).forEach(n=>tone(c.currentTime+.02,1.2,60+n,.8,"tone"))}return}
  const hb=e.target.closest("[data-hit]");if(hb){const c=ac();if(c){if(c.state==="suspended")c.resume();hit(hb.dataset.hit,c.currentTime+.02,1)}return}
  const gu=e.target.closest("[data-gundo]");if(gu){const id=gu.dataset.gundo;undoGrid(id);const b=document.querySelector(`[data-greset="${id}"]`);if(b)b.focus();return}
- const gr=e.target.closest("[data-greset]");if(gr){const id=gr.dataset.greset;resetGrid(id);const pb=document.querySelector(`[data-play="${id}"]`);if(pb)pb.focus();return}
+ const gr=e.target.closest("[data-greset]");if(gr){const id=gr.dataset.greset;resetGrid(id);const pb=document.querySelector(`[data-gundo="${id}"],[data-play="${id}"],.cell[data-g="${id}"]`);if(pb)pb.focus();return}
  const gb=e.target.closest("[data-gbar]");if(gb){const id=gb.dataset.gbar;gridState[id].curBar=+gb.dataset.b;refreshGrid(id);const b=document.querySelector(`[data-gbar="${id}"][data-b="${gb.dataset.b}"]`);if(b)b.focus();return}
  const pb=e.target.closest("[data-play]");if(pb){playSeq(pb.dataset.play);return}
  const cell=e.target.closest(".cell[data-g]");if(!cell||cell.disabled)return;const g=gridState[cell.dataset.g],r=g.rows[+cell.dataset.r],i=+cell.dataset.i;
  if(r.lvl){const v=r.v[i]??1;r.v[i]=v>=1?0:v<.28?.28:1}else{const at=r.s.indexOf(i);if(at>=0)r.s.splice(at,1);else{r.s.push(i);if(r.p)delete r.p[i];if(r.v)delete r.v[i];if(r.sub)delete r.sub[i];if(r.t)delete r.t[i]}if(!r.lvl&&r.k!=="bass"&&r.s.includes(i))hit(r.k,ac()?ac().currentTime:0,1)}
- saveGrid(cell.dataset.g);const host=document.getElementById(cell.dataset.g);host.outerHTML=gridHTML(g,cell.dataset.g);{const c2=document.querySelector(`#${cell.dataset.g} .cell[data-r="${cell.dataset.r}"][data-i="${cell.dataset.i}"]`);if(c2)c2.focus()}
+ saveGrid(cell.dataset.g);refreshGrid(cell.dataset.g);{const c2=document.querySelector(`#${cell.dataset.g} .cell[data-r="${cell.dataset.r}"][data-i="${cell.dataset.i}"]`);if(c2)c2.focus()}
 });
 /* ---------------- LESSON RENDER ---------------- */
 let done=store.get("p6done",{});
@@ -2550,8 +2550,8 @@ function stepsHTML(l){const sp=PARTS[l.n]||[];const letters="абвг";let out="
 function refLabel(l){const p=[];if(GRIDS[l.n]||TRACK.some(t=>t.n===l.n&&t.start))p.push("сетки");if(l.chords)p.push("аккорды");if(l.table)p.push("таблицу");return p.length?p.join(" и ").replace(/ и (?=.* и )/,", ")+" урока":""}
 function stepParts(st){if(typeof st!=="string")return null;const out=[];
  if(st.includes("?"))return null;
- for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}const a=se.split(" → ");if(a.length>=3)out.push(...a);else out.push(se)}
- const p=out.map(x=>x.trim()).filter(Boolean);return p.length>=3&&p.length<=9?p:null}
+ for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}const a=se.split(" → ");if(a.length>=3&&!/[(),:;]/.test(se))out.push(...a);else out.push(se)}
+ const p=out.map(x=>x.trim()).filter(Boolean);if(p.some(x=>x.split("(").length!==x.split(")").length))return null;return p.length>=3&&p.length<=9?p:null}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
 function lessonHTML0(l,open){autoStep(l);
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
@@ -2587,6 +2587,8 @@ function nextHTML(l){const sec=secOf(l.n);const nx=sec?sec.order[sec.order.index
  if(nx){const L=lessonByN(nx);return `<p class="nextles"><a class="btn" href="#${lessonHash(nx)}" data-open="${nx}">Следующий урок: ${lbl(nx)} · ${esc(L.t)} <span aria-hidden="true">→</span></a></p>`}
  return sec&&sec.id==="base"?`<p class="nextles"><a class="btn" href="#skills">База пройдена: выбери навык или собери трек <span aria-hidden="true">→</span></a></p>`:`<p class="nextles"><a class="btn" href="#branch-${sec?sec.id:""}" data-scroll="branchOther">Раздел пройден: что дальше <span aria-hidden="true">↓</span></a></p>`}
 function doneHTML(l){return `<div class="donecard"><span class="lcd" aria-hidden="true">donE</span><div><b>Урок ${lbl(l.n)} пройден</b><p>Все шаги отмечены в гайде. Паттерн на самом приборе сохраняй через ${fmt("[SHIFT] + [TIE · WRITE]")}.</p></div>${nextHTML(l).replace('class="btn"','class="btn primary"')}</div>`}
+function hasUndo(){const u=store.get("p6undo",null);return !!(u&&Object.keys(u.d||{}).length)}
+function dropUndo(){if(!hasUndo())return;store.set("p6undo",null);const n=document.getElementById("undoNote");if(n)n.hidden=true}
 function announce(t){const a=document.getElementById("announce");if(a){a.textContent="";setTimeout(()=>{a.textContent=t},60)}}
 function resumePoint(){const last=store.get("p6last",null);const first=l=>act(l).find(k=>!done[l.n+"-"+k]);
  const cands=[];if(last&&lessonByN(last)){cands.push(last);cands.push(...secOf(last).order)}SECTIONS.forEach(x=>cands.push(...x.order));
@@ -2650,7 +2652,7 @@ function renderBranch(id){const sec=SECTIONS.find(x=>x.id===id);if(!sec)return;c
  <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span></span></div>`;
  const box=document.getElementById("branchList");const rc=sec.recipe&&RECIPES.find(r=>r.id===sec.recipe);box.innerHTML=(rc?`<details class="refbox recipebox" open><summary>Рецепт жанра: темп, бит, пэды, приёмы</summary>${recipeHTML(rc)}</details>`:"")+st.ls.map(l=>lessonHTML(l,open.includes(l.n))).join("");bindDetails(box);if(rc)bindOpenLinks(box.querySelector(".recipebox"));
  document.getElementById("branchOther").innerHTML=`<div class="levelhead" style="margin:32px 0 12px"><h2>${sec.genre?"Другие треки":"Другие навыки"}</h2></div><div class="othergrid">${SECTIONS.slice(1).filter(x=>x.id!==id&&!!x.genre===!!sec.genre).map(x=>branchTile(x,false)).join("")}</div>`}
-function setStep(k,on){if(on)done[k]=1;else delete done[k];store.set("p6done",done);store.set("p6last",k.slice(0,k.lastIndexOf("-")))}
+function setStep(k,on){if(on){done[k]=1;dropUndo()}else delete done[k];store.set("p6done",done);store.set("p6last",k.slice(0,k.lastIndexOf("-")))}
 function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;const l=lessonByN(n);
  const cnt=doneCnt(l),tot=act(l).length,was=det.classList.contains("complete");det.querySelector(".lcount").textContent=cnt+" / "+tot;det.classList.toggle("complete",cnt===tot);
  if(cnt===tot&&!was){const nl=det.querySelector(".lbody > div > .nextles, .lbody .nextles");if(nl&&!nl.closest(".donecard"))nl.outerHTML=doneHTML(l);announce(`Урок ${lbl(n)} пройден. ${(det.querySelector(".donecard .nextles a")||{}).textContent||""}`.replace(/[→↓]/g,"").trim())}
@@ -2683,8 +2685,8 @@ host.addEventListener("click",e=>{
  const nx=e.target.closest("[data-fnext]");if(nx){const n=nx.dataset.fnext,l=lessonByN(n),i=focus[n];const k=n+"-"+i;
   {const a0=act(l),rest=a0.filter(x=>x!==i&&!done[n+"-"+x]);const det=document.querySelector(`details[data-n="${n}"]`);
    if(!rest.length&&!nx.hasAttribute("data-verified")&&det&&det.classList.contains("focusmode")){const V=l.verify||{},bk=V.back??((PARTS[n]||[]).slice(-1)[0]??a0[0]);
-    det.classList.add("verifying");const old=det.querySelector(".verify");if(old)old.remove();
-    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify" role="group" aria-labelledby="vh_${n}"><h3 id="vh_${n}" tabindex="-1">Проверь на приборе</h3><p>${fmt(V.q||l.check)}</p><p class="earrow"><button type="button" class="btn primary" data-fnext="${n}" data-verified="1">Получилось <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-vback="${n}" data-s="${bk}">${esc(V.backLabel||"Вернуться к шагу "+(a0.indexOf(bk)+1))}</button></p><details class="refbox nogo"><summary>Не получается?</summary>${l.fixes?`<ul class="drill">${l.fixes.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`:""}${helpNowHTML()}<p class="small"><a href="#about">Другие неполадки в «О приборе»</a></p></details></div>`);
+    det.classList.add("verifying");const old=det.querySelector(".verify");if(old)old.remove();det.querySelector("[data-fprev]").disabled=false;
+    det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify" role="group" aria-labelledby="vh_${n}"><h3 id="vh_${n}" tabindex="-1">Проверь на приборе</h3><p>${fmt(V.q||l.check)}</p><p class="earrow"><button type="button" class="btn primary" data-fnext="${n}" data-verified="1">Получилось <span aria-hidden="true">✓</span></button><button type="button" class="btn" data-vback="${n}" data-s="${bk}">${esc(V.backLabel||"Вернуться к шагу "+(a0.indexOf(bk)+1))}</button></p><details class="refbox nogo"><summary>Не получается?</summary>${l.fixes?`<ul class="drill">${l.fixes.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`:""}${helpNowHTML()}<p class="small"><a href="#about" data-scroll="helpNow">Другие неполадки в «О приборе»</a></p></details></div>`);
     const h=det.querySelector(".verify h3");if(h)h.focus();announce("Проверь результат на приборе");return}}
   setStep(k,true);
   const li=document.querySelector(`details[data-n="${n}"] li[data-si="${i}"]`);if(li){li.classList.add("on");li.querySelector("input").checked=true}
@@ -2717,14 +2719,14 @@ const rBtn=document.getElementById("resetProgress"),rBox=document.getElementById
 function closeReset(){rBox.hidden=true;rBtn.setAttribute("aria-expanded","false")}
 rBtn.onclick=()=>{if(!rBox.hidden){closeReset();return}rBox.hidden=false;rBtn.setAttribute("aria-expanded","true");uNote.hidden=true;document.getElementById("codeBox").hidden=true;document.getElementById("resetNo").focus()};
 document.getElementById("resetNo").onclick=()=>{closeReset();rBtn.focus()};
-document.getElementById("resetYes").onclick=()=>{const n=Object.keys(done).length;store.set("p6undo",{d:done,f:focus,last:store.get("p6last",null)});
+document.getElementById("resetYes").onclick=()=>{const n=Object.keys(done).length;if(n)store.set("p6undo",{d:done,f:focus,last:store.get("p6last",null)});
  done={};focus={};store.set("p6done",done);saveFocus();closeReset();renderLessons();
- document.getElementById("undoText").textContent=`Отметки стёрты (${n} ${plural(n,"шаг","шага","шагов")}).`;document.getElementById("undoReset").hidden=false;uNote.hidden=false;document.getElementById("undoReset").focus()};
+ const u=hasUndo();document.getElementById("undoText").textContent=n?`Отметки стёрты (${n} ${plural(n,"шаг","шага","шагов")}).`:u?"Новых отметок не было. Можно вернуть стёртые раньше.":"Отметок не было.";document.getElementById("undoReset").hidden=!u;uNote.hidden=false;(u?document.getElementById("undoReset"):rBtn).focus()};
 document.getElementById("undoReset").onclick=()=>{const u=store.get("p6undo",null);if(!u)return;done=Object.assign({},u.d,done);focus=u.f||{};store.set("p6done",done);saveFocus();if(u.last)store.set("p6last",u.last);
  store.set("p6undo",null);renderLessons();document.getElementById("undoText").textContent="Отметки возвращены.";document.getElementById("undoReset").hidden=true;uNote.hidden=false;announce("Отметки возвращены");rBtn.focus();
  setTimeout(()=>{if(document.getElementById("undoReset").hidden)uNote.hidden=true},6000)};
 
-if(store.get("p6undo",null)&&!Object.keys(done).length){document.getElementById("undoText").textContent="Отметки стёрты.";uNote.hidden=false}
+if(hasUndo()&&!Object.keys(done).length){document.getElementById("undoText").textContent="Отметки стёрты.";uNote.hidden=false}
 
 /* ---------------- CHALLENGES ---------------- */
 const challenges=[
@@ -2908,7 +2910,7 @@ const cheats=[
  ["[SHIFT] + [G · VOICE] → ⟨MU.Gr⟩","Группа глушения: сэмплы одной группы обрывают друг друга","19"],
  ["MIDI-каналы 15 / 11 / 4 / 16","Нотами выбранного пэда / все 48 пэдов / гранулярный пэд / смена паттернов","20"]
 ];
-const NOSOUND=["У P-6 нет динамика: наушники или колонки должны быть в гнезде MIX OUT/HEADSET.","Прибавь [VOLUME]; громкость самого пэда — ручка [LEVEL].","Сними мьют: [SHIFT] + пэд; весь банк — [SHIFT] + кнопка банка; гранулярный пэд — [SHIFT] + [GRANULAR].","Пэд звучит рукой, но молчит в паттерне: держи [PATTERN] + пэд и проверь, горят ли шаги."];
+const NOSOUND=["У P-6 нет динамика: наушники или колонки должны быть в гнезде MIX OUT/HEADSET.","Прибавь [VOLUME]; громкость самого пэда — ручка [LEVEL].","Сними мьют: [SHIFT] + пэд; весь банк — [SHIFT] + кнопка банка; гранулярный пэд — [SHIFT] + [GRANULAR].","Пэд звучит рукой, но молчит в паттерне: держи [PATTERN] + пэд и проверь, горят ли шаги ([KYBD] при этом не горит)."];
 const UNDOIT=["Вернуть пэд к последнему сохранению: [SHIFT] + [OCT+ · MENU] → ⟨rL.Pd⟩ → [C♯ · ENTER]. Паттерн целиком — ⟨rL.Pt⟩.","Остановить все звучащие сэмплы: [SHIFT] + [C · EXIT].","При сохранении дисплей пишет ⟨StoP⟩: сначала останови паттерн кнопкой [▶]."];
 function helpNowHTML(){const ul=a=>`<ul class="drill">${a.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;return `<p><b>Нет звука</b></p>${ul(NOSOUND)}<p><b>Откатить или остановить</b></p>${ul(UNDOIT)}`}
 const EVERYDAY=["[▶]","[TEMPO/VALUE]; с [SHIFT] — по 0,1","[PATTERN] → держи [PATTERN] + шаг 1–4 → отпусти → шаг 1–16","[A/E]–[D/H] один / два раза","[SHIFT] + пэд / [GRANULAR] / банк","[SHIFT] + [C · EXIT]","[C · EXIT]","[▶] стоп → [SHIFT] + [TIE · WRITE] → выбор → [C♯ · ENTER]"];
@@ -2917,10 +2919,10 @@ function renderCheats(q){
   const SYN={свинг:["shuffle","шаффл"],шаффл:["shuffle","свинг"],shuffle:["свинг","шаффл"],копир:["copy"],copy:["копир"],сохран:["write"],write:["сохран"],удал:["delete","clear","стер","очист"],стер:["clear","delete","удал"],метроном:["mtro","m.ply"],темп:["tempo","bpm"],эффект:["mfx","fx"],нарез:["chop"],chop:["нарез"],запис:["rec","●","sampl"],отмен:["откат"],выключ:["заглуш","останов"],очист:["удал"],громк:["level","vol"],откат:["rl."],паттерн:["ptn","pattern"]};
   const words=q.split(/\s+/).filter(Boolean).map(w=>{const st=w.length>5?w.slice(0,w.length-2):w;const k=Object.keys(SYN).find(x=>st.startsWith(x)||x.startsWith(st));return [st,...(k?SYN[k]:[])]});
   const rows=cheats.filter(r=>{if(!words.length)return true;const t=N(r.join(" "));return words.every(alts=>alts.some(a=>t.includes(a)))});
-  const row=r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`,grp=t=>`<tr class="grp"><th colspan="3" scope="colgroup">${t}</th></tr>`;
-  const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),"ru",{numeric:true}));
-  const silent=/нет звук|без звук|звука нет|не слышн|тишин|молч/.test(q),help=`<a href="#about">«О приборе»: нет звука и другие неполадки</a>`;
-  document.getElementById("cheatBody").innerHTML=(silent?`<tr><td colspan="3">${helpNowHTML()}<p>${help}</p></td></tr>`:"")+(!words.length?grp("Каждый день")+day.map(row).join("")+grp("Всё остальное, по урокам")+rest.map(row).join(""):rows.length?rows.map(row).join(""):silent?"":`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект». Если что-то идёт не так на приборе: ${help}.</td></tr>`);
+  const row=r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`,grp=t=>`<tr class="grp"><th colspan="3">${t}</th></tr>`;
+  const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)).filter(Boolean),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),"ru",{numeric:true}));
+  const silent=/нет звук|без звук|звука нет|не слышн|тишин|молч/.test(q),help=`<a href="#about" data-scroll="helpNow">«О приборе»: нет звука и другие неполадки</a>`;
+  document.getElementById("cheatBody").innerHTML=(silent?`<tr><td colspan="3">${helpNowHTML()}<p>${help}</p></td></tr>`:"")+(!words.length?grp("Каждый день")+day.map(row).join("")+grp("Всё остальное, по урокам")+rest.map(row).join(""):silent?"":rows.length?rows.map(row).join(""):`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект». Если что-то идёт не так на приборе: ${help}.</td></tr>`);
   bindOpenLinks(document.getElementById("cheatBody"));
 }
 document.getElementById("q").addEventListener("input",e=>renderCheats(e.target.value));
@@ -3024,7 +3026,7 @@ document.getElementById("copyCode").onclick=()=>{const c=makeCode();closeReset()
 document.getElementById("loadCodeBtn").onclick=()=>{closeReset();setCodeErr(false);cbx.hidden=false;document.getElementById("codeApply").hidden=false;ctx.value="";cmsg.textContent="";
  document.getElementById("codeHint").textContent="Вставь код с другого устройства. Отметки сложатся с теми, что уже есть здесь: ничего не сотрётся.";ctx.focus()};
 document.getElementById("codeClose").onclick=()=>{cbx.hidden=true};
-document.getElementById("codeApply").onclick=()=>{try{const o=readCode(ctx.value);let n=0;o.d.forEach(k=>{if(!done[k]){done[k]=1;n++}});o.c.forEach(k=>{chDone[k]=1});
+document.getElementById("codeApply").onclick=()=>{try{const o=readCode(ctx.value);let n=0;o.d.forEach(k=>{if(!done[k]){done[k]=1;n++}});if(n)dropUndo();o.c.forEach(k=>{chDone[k]=1});
  store.set("p6done",done);store.set("p6chd",chDone);renderLessons();renderChallenges();setCodeErr(false);cmsg.textContent="Загружено, новых отметок: "+n+"."}catch(e){setCodeErr(true);cmsg.textContent="Код не подошёл. Скопируй его целиком, он начинается с P6:";ctx.focus()}};
 function lessonHash(n){const sec=SECTIONS.find(x=>x.order.includes(n));return !sec||sec.id==="base"?"lessons":"branch-"+sec.id}
 function bindOpenLinks(root){root.querySelectorAll("[data-open]").forEach(a=>a.setAttribute("href","#l-"+a.dataset.open))}
@@ -3045,12 +3047,15 @@ document.addEventListener("keydown",e=>{document.querySelectorAll("[data-progfoc
   if(!document.getElementById("v-panel").hidden&&curMode!=="none"){curMode="none";renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);e.preventDefault()}return}
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  const t=e.target;if(t.closest&&t.closest("input:not([type=checkbox]),textarea,select,[contenteditable]"))return;
- let det=t.closest&&t.closest("details.focusmode");
+ let det=t.closest&&t.closest("details.focusmode[open]");
+ if(!det&&t.matches&&t.matches("input[type=checkbox]"))return;
  if(!det){const v=[...document.querySelectorAll("details.focusmode[open]")].filter(x=>x.offsetParent);if(v.length===1)det=v[0]}
  if(!det)return;
- if(e.key==="Enter"&&!t.closest("button,a,summary")){const b=det.querySelector("[data-fnext]");if(b){b.click();e.preventDefault()}}
+ if(det.querySelector(".verify"))return;
+ const onStep=!!(t.closest&&t.closest("li.cur")),n0=det.dataset.n,keep=()=>{const d=document.querySelector(`details[data-n="${n0}"]`);if(onStep&&d&&!d.querySelector(".verify")){const c=d.querySelector("li.cur input");if(c)c.focus({preventScroll:true})}};
+ if(e.key==="Enter"&&!t.closest("button,a,summary")){const b=det.querySelector(".focusbar [data-fnext]");if(b){b.click();keep();e.preventDefault()}}
  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=det.dataset.n,a=act(lessonByN(n)),p=a.indexOf(focus[n]),q=p+(e.key==="ArrowRight"?1:-1);
-  if(q>=0&&q<a.length){focus[n]=a[q];saveFocus();placeFocus(n,true)}e.preventDefault()}});
+  if(q>=0&&q<a.length){focus[n]=a[q];saveFocus();placeFocus(n,true);keep()}e.preventDefault()}});
 /* ---------------- DEVICE MENUS (from the Roland P-6 online manual, Ver. 1.02) ---------------- */
 // item: [display, name, values, description, knob]
 const MENUS=[
