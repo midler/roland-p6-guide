@@ -40,7 +40,7 @@ Every button press is checked against the official Roland P-6 online manual (sys
 - Button presses come only from the official Roland manual; anything else is marked with its source. Never invent a shortcut.
 - Works offline: the GitHub Pages build caches the page (service worker, manifest); external links (manual, YouTube) are the only things that need a connection.
 - No data on a server: progress lives in the browser and moves between devices only through a copy-paste progress code. No accounts, no analytics, no data collection.
-- Single static HTML page (`src/guide.html`), built into `index.html` + `sw.js` by `tools/build_site.py`; no framework, no build step beyond that script.
+- Static multi-page site built with Astro (one page per lesson and section), no UI framework; `npm run build` also writes the offline `sw.js`.
 - Sounds in grids and chord buttons are synthesized in the browser; Roland's factory samples are not redistributed.
 - Lesson ids are stable internal keys for saved progress; branch lessons show their own labels (Б1, С1, Ж1, К1) without changing the keys.
 - Open: whether to offer languages other than Russian (Russian was not made a binding constraint).

@@ -6,7 +6,7 @@
 |---|---|
 | [project.md](project.md) | Что это, для кого, правила и ограничения, ссылки |
 | [structure.md](structure.md) | Разделы курса, уроки, номера, ячейки паттернов |
-| [architecture.md](architecture.md) | Как устроен код `src/guide.html`: данные, компоненты, функции |
+| [architecture.md](architecture.md) | Как устроен код (Astro): страницы, данные, функции |
 | [workflow.md](workflow.md) | Как собирать, тестировать, коммитить и публиковать |
 | [decisions.md](decisions.md) | Принятые решения и почему (история) |
 | [status.md](status.md) | Открытые задачи, что проверено на приборе, что осталось |
