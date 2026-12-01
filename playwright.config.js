@@ -9,12 +9,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"]],
   use: {
-    baseURL: "http://127.0.0.1:4321/roland-p6-guide/",
+    baseURL: "http://127.0.0.1:4329/roland-p6-guide/",
     launchOptions: { executablePath },
   },
   webServer: {
-    command: "npm run preview",
-    url: "http://127.0.0.1:4321/roland-p6-guide/",
+    // Own port, so another project's dev server on 4321 cannot answer the tests.
+    command: "npx astro preview --host 127.0.0.1 --port 4329 --ignore-lock",
+    url: "http://127.0.0.1:4329/roland-p6-guide/",
     reuseExistingServer: false,
     timeout: 60_000,
   },

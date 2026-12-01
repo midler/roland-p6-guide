@@ -35,7 +35,7 @@ test("lesson page: title, display, breadcrumb and prev/next", async ({ page }) =
 });
 
 // Same as the old site: focus starts on the lesson title, arrows move between steps,
-// Enter on the title folds the lesson, Enter on the current step's checkbox marks the step.
+// Enter on the current step's checkbox marks the step. On its own page the lesson no longer folds (review finding).
 test("step mode keyboard: arrows move, Enter marks the step", async ({ page }) => {
   await freshPage(page);
   await page.goto("l/01/");
@@ -50,7 +50,7 @@ test("step mode keyboard: arrows move, Enter marks the step", async ({ page }) =
   await expect.poll(() => page.evaluate(() => localStorage.getItem("p6done"))).toBe('{"01-0":1}');
   await det.locator("summary").focus();
   await page.keyboard.press("Enter");
-  await expect(det).not.toHaveAttribute("open", "");
+  await expect(det).toHaveAttribute("open", "");
 });
 
 test("ticked steps survive a reload", async ({ page }) => {

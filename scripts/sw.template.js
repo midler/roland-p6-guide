@@ -60,7 +60,7 @@ self.addEventListener("fetch", e => {
       const hit = await cache.match(req, {ignoreSearch: sameOrigin, ignoreVary: sameOrigin});
       if (sameOrigin && req.headers.has("range")) return serveRange(cache, req, hit);
       const net = fetch(req).then(res => {
-        if (res && (res.status === 200 || res.type === "opaque")) cache.put(req, res.clone()).catch(() => {});
+        if (res && req.mode !== "navigate" && (res.status === 200 || res.type === "opaque")) cache.put(req, res.clone()).catch(() => {});
         return res;
       }).catch(() => hit || (req.mode === "navigate" ? cache.match("./") : undefined));
       return hit || net;

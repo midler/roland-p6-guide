@@ -395,7 +395,7 @@ function renderBranch(id){const sec=SECTIONS.find(x=>x.id===id);if(!sec)return;c
  <span class="bmeta"><span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span></span></div>`;
  const box=document.getElementById("branchList");const rc=sec.recipe&&RECIPES.find(r=>r.id===sec.recipe);box.innerHTML=(rc?`<details class="refbox recipebox" open><summary>Рецепт жанра: темп, бит, пэды, приёмы</summary>${recipeHTML(rc)}</details>`:"")+st.ls.map(lessonRowHTML).join("");bindDetails(box);if(rc)bindOpenLinks(box.querySelector(".recipebox"));
  document.getElementById("branchOther").innerHTML=`<div class="levelhead" style="margin:32px 0 12px"><h2>${sec.genre?"Другие треки":"Другие навыки"}</h2></div><div class="othergrid">${SECTIONS.slice(1).filter(x=>x.id!==id&&!!x.genre===!!sec.genre).map(x=>branchTile(x,false)).join("")}</div>`}
-function setStep(k,on){if(on){done[k]=1;dropUndo()}else delete done[k];store.set("p6done",done);store.set("p6last",k.slice(0,k.lastIndexOf("-")))}
+function setStep(k,on){done=store.get("p6done",{});if(on){done[k]=1;dropUndo()}else delete done[k];store.set("p6done",done);store.set("p6last",k.slice(0,k.lastIndexOf("-")))}
 function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;const l=lessonByN(n);
  const cnt=doneCnt(l),tot=act(l).length,was=det.classList.contains("complete");det.querySelector(".lcount").textContent=cnt+" / "+tot;det.classList.toggle("complete",cnt===tot);
  if(cnt===tot&&!was){const nl=det.querySelector(".lbody > div > .nextles, .lbody .nextles");if(nl&&!nl.closest(".donecard"))nl.outerHTML=doneHTML(l);announce(`Урок ${lbl(n)} пройден. ${(det.querySelector(".donecard .nextles a")||{}).textContent||""}`.replace(/[→↓]/g,"").trim())}
@@ -483,7 +483,7 @@ function renderChallenges(){
   const list=challenges.map((c,i)=>({...c,i})).filter(c=>chFilter==="Все"||c.tag===chFilter).sort((a,b)=>rank(a)-rank(b)||a.i-b.i);
   document.getElementById("chList").innerHTML=list.map(c=>terms(`<div class="card ch"><div class="tags"><span>${c.tag}</span>${chDone[c.i]?"":opened(c)?`<span class="ok">доступно сейчас</span>`:`<span>после урока ${lbl(c.need)}</span>`}</div><h3>${esc(c.t)}</h3><p class="small">${fmt(c.d)}</p>${CH_GRIDS[c.t]?(()=>{const id="ch_"+c.i;useGrid(id,CH_GRIDS[c.t]);return `<details class="refbox chgrid"><summary>Показать сетку</summary>${gridHTML(gridState[id],id)}</details>`})():""}<label><input type="checkbox" data-i="${c.i}"${chDone[c.i]?" checked":""}> Сделано</label></div>`)).join("");
   const cnt=()=>{const n=Object.keys(chDone).filter(k=>challenges[k]).length,fn=list.filter(c=>chDone[c.i]).length;document.getElementById("chCount").textContent=chFilter==="Все"?`Сделано заданий: ${n} из ${challenges.length}`:`В этом фильтре сделано ${fn} из ${list.length} · всего ${n} из ${challenges.length}`};cnt();
-  document.querySelectorAll("#chList input").forEach(cb=>{const card=cb.closest(".ch");card.classList.toggle("done",cb.checked);cb.onchange=()=>{if(cb.checked)chDone[cb.dataset.i]=1;else delete chDone[cb.dataset.i];store.set("p6chd",chDone);card.classList.toggle("done",cb.checked);cnt();announce(cb.checked?"Задание отмечено":"Отметка снята")}});
+  document.querySelectorAll("#chList input").forEach(cb=>{const card=cb.closest(".ch");card.classList.toggle("done",cb.checked);cb.onchange=()=>{chDone=store.get("p6chd",{});if(cb.checked)chDone[cb.dataset.i]=1;else delete chDone[cb.dataset.i];store.set("p6chd",chDone);card.classList.toggle("done",cb.checked);cnt();announce(cb.checked?"Задание отмечено":"Отметка снята")}});
 }
 function terms(html){const used=new Set();const stack=[];
  return html.split(/(<[^>]+>)/).map(part=>{
@@ -538,10 +538,10 @@ document.getElementById("copyCode").onclick=()=>{const c=makeCode(done,chDone);c
 document.getElementById("loadCodeBtn").onclick=()=>{closeReset();setCodeErr(false);cbx.hidden=false;document.getElementById("codeApply").hidden=false;ctx.value="";cmsg.textContent="";
  document.getElementById("codeHint").textContent="Вставь код с другого устройства. Отметки сложатся с теми, что уже есть здесь: ничего не сотрётся.";ctx.focus()};
 document.getElementById("codeClose").onclick=()=>{cbx.hidden=true};
-document.getElementById("codeApply").onclick=()=>{try{const o=readCode(ctx.value);let n=0;o.d.forEach(k=>{if(!done[k]){done[k]=1;n++}});if(n)dropUndo();o.c.forEach(k=>{chDone[k]=1});
+document.getElementById("codeApply").onclick=()=>{try{const o=readCode(ctx.value);let n=0;done=store.get("p6done",{});chDone=store.get("p6chd",{});o.d.forEach(k=>{if(!done[k]){done[k]=1;n++}});if(n)dropUndo();o.c.forEach(k=>{chDone[k]=1});
  store.set("p6done",done);store.set("p6chd",chDone);renderLessons();renderChallenges();setCodeErr(false);cmsg.textContent="Загружено, новых отметок: "+n+"."}catch(e){setCodeErr(true);cmsg.textContent="Код не подошёл. Скопируй его целиком, он начинается с P6:";ctx.focus()}}}
 function lessonHash(n){const sec=SECTIONS.find(x=>x.order.includes(n));return !sec||sec.id==="base"?"lessons":"branch-"+sec.id}
-function bindOpenLinks(root){root.querySelectorAll("[data-open]").forEach(a=>a.setAttribute("href",lessonUrl(a.dataset.open)))}
+function bindOpenLinks(root){root.querySelectorAll("a[data-open]").forEach(a=>a.setAttribute("href",lessonUrl(a.dataset.open,{step:a.dataset.step!=null?+a.dataset.step:null})))}
 function openLesson(n,step){location.href=lessonUrl(n,{step})}
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(a){e.preventDefault();openLesson(a.dataset.open,a.dataset.step!=null?+a.dataset.step:null);return}
  const sc=e.target.closest("a[data-scroll]");if(sc){e.preventDefault();const go=()=>{const t=document.getElementById(sc.dataset.scroll);if(!t)return;t.scrollIntoView({block:"start",behavior:"instant"});const to=t.querySelector("h2")||t;if(!to.hasAttribute("tabindex"))to.setAttribute("tabindex","-1");to.focus({preventScroll:true})};if(document.getElementById(sc.dataset.scroll))go();else location.href=sc.href.split("#")[0]+"#"+sc.dataset.scroll}});
@@ -598,7 +598,7 @@ const views=["start","panel","lessons","skills","tracks","challenges","cheats","
 function pageHref(h){const v=h.slice(1);if(v==="recipes")return pageUrl("tracks");if(views.includes(v))return pageUrl(v);
  if(v.startsWith("branch-")&&SECTIONS.some(x=>"branch-"+x.id===v&&x.id!=="base"))return sectionUrl(v.slice(7));
  const m=v.match(/^l-([0-9A-Za-z]+?)(?:-s(\d+)|-(full))?$/);if(m&&lessonByN(m[1]))return lessonUrl(m[1],{step:m[2]?+m[2]-1:null,full:!!m[3]});return null}
-function fixLinks(root){if(root.querySelectorAll)root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)})}
+function fixLinks(root){if(!root.querySelectorAll)return;root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)});bindOpenLinks(root)}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fixLinks(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
 function initPage(){
   const h=document.querySelector("main").dataset.page,br=(document.getElementById("v-branch")||{dataset:{}}).dataset.sec||null;
@@ -610,7 +610,9 @@ function initPage(){
    if(m&&m[1]==="ctl"&&document.getElementById("device")&&findCtrl(v)){curCtrl=v;renderDevice();showCtrl(v)}
    const q=document.getElementById("mq");if(m&&m[1]==="mq"&&q){q.value=v;renderMenus(v)}}
   const lh=document.getElementById("lessonHost");
-  if(lh){const go=()=>openDeep(Object.assign({n:lh.dataset.n},parseLessonHash(location.hash)));go();addEventListener("hashchange",go)}
+  if(lh){const go=()=>openDeep(Object.assign({n:lh.dataset.n},parseLessonHash(location.hash)));if(location.hash)go();addEventListener("hashchange",go);
+   // The lesson is the whole page: its title does not fold it away.
+   lh.addEventListener("click",e=>{if(e.target.closest("#lessonHost > details.lesson > summary"))e.preventDefault()})}
   else if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:"start",behavior:"instant"})}
 }
 function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${d.n}"]`)].find(x=>x.offsetParent!==null||!x.closest("[hidden]"));if(!det)return;
@@ -628,4 +630,4 @@ roll();
 renderCheats("");
 initPage();
 // A page restored from the back/forward cache holds old progress in memory and would overwrite newer marks.
-addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+addEventListener("pageshow",e=>{if(!e.persisted)return;done=store.get("p6done",{});focus=store.get("p6focus",{});fullPref=store.get("p6full",{});chDone=store.get("p6chd",{});renderLessons();renderChallenges()});
