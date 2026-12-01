@@ -409,7 +409,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  det.querySelectorAll("li.cur,li.curtip").forEach(x=>x.classList.remove("cur","curtip"));const li=det.querySelector(`li[data-si="${i}"]`);if(li)li.classList.add("cur");
  for(let k=i+1;isTip(n,k);k++){const t=det.querySelector(`li[data-si="${k}"]`);if(t)t.classList.add("curtip")}
  const sp=PARTS[n]||[];let part=0;sp.forEach(x=>{if(i>=x)part++});
- {const dn=a.filter(k=>done[n+"-"+k]).length;det.querySelector(".fpos").innerHTML=`<span class="leds" aria-hidden="true">${a.map(k=>`<i class="${k===i?"cur":done[n+"-"+k]?"on":""}"></i>`).join("")}</span><span>Шаг ${a.indexOf(i)+1} из ${a.length} · готово ${dn}${sp.length?` · занятие ${part+1}`:""}</span>`}{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",`#l-${n}-s${i+1}`)}
+ {const dn=a.filter(k=>done[n+"-"+k]).length;det.querySelector(".fpos").innerHTML=`<span class="leds" aria-hidden="true">${a.map(k=>`<i class="${k===i?"cur":done[n+"-"+k]?"on":""}"></i>`).join("")}</span><span>Шаг ${a.indexOf(i)+1} из ${a.length} · готово ${dn}${sp.length?` · занятие ${part+1}`:""}</span>`}{const fl=det.querySelector(".flink");if(fl)fl.setAttribute("href",lessonUrl(n,{step:i}))}
  {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const m=li?stepGrid(n,li.textContent):-1,gi=m===-1?-1:m[0];box.classList.toggle("autogrid",gi>=0);if(gi>=0)box.dataset.row=m[1];else delete box.dataset.row;box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
  {const pv=det.querySelector("[data-fprev]");if(pv){const had=pv===document.activeElement;pv.disabled=a.indexOf(i)<=0;if(had&&pv.disabled)det.querySelector(".focusbar [data-fnext]").focus({preventScroll:true})}}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:"instant"})}}
@@ -577,8 +577,8 @@ document.addEventListener("click",e=>{
  if(k&&!k.closest("#v-panel,#v-menus,.dev2,.keystrip,#helpSheet")){e.preventDefault();k.setAttribute("tabindex","-1");window._helpFrom=k;
   if(k.dataset.ctl){const id=k.dataset.ctl;openHelp(ctrlBody(id,"none")+`<p class="small"><a href="#panel" data-ctlopen="${id}">Показать на панели <span aria-hidden="true">→</span></a></p>`)}
   else openHelp(menuBody(k.dataset.menu));return}
- const po=e.target.closest("a[data-ctlopen]");if(po){closeHelp();curCtrl=po.dataset.ctlopen;setTimeout(()=>{renderDevice();showCtrl(curCtrl)},60)}
- const mq=e.target.closest("a[data-mq]");if(mq){closeHelp();setTimeout(()=>{const i=document.getElementById("mq");i.value=mq.dataset.mq;renderMenus(i.value)},60)}
+ const po=e.target.closest("a[data-ctlopen]");if(po&&!document.getElementById("device")){e.preventDefault();location.href=pageUrl("panel")+"#ctl-"+encodeURIComponent(po.dataset.ctlopen);return}if(po){closeHelp();curCtrl=po.dataset.ctlopen;setTimeout(()=>{renderDevice();showCtrl(curCtrl)},60)}
+ const mq=e.target.closest("a[data-mq]");if(mq&&!document.getElementById("mq")){e.preventDefault();location.href=pageUrl("menus")+"#mq-"+encodeURIComponent(mq.dataset.mq);return}if(mq){closeHelp();setTimeout(()=>{const i=document.getElementById("mq");i.value=mq.dataset.mq;renderMenus(i.value)},60)}
  if(e.target.closest("#helpSheet .sheetx"))closeHelp()});
 function menusHTML(q){const N=t=>t.toLowerCase().replace(/ё/g,"е");q=N(q||"").trim();let shown=0;
  const html=MENUS.map(m=>{const ws=q.split(/\s+/).filter(Boolean).map(w=>w.length>5?w.slice(0,w.length-2):w);const its=m.items.filter(it=>{if(!ws.length)return true;const t=N(it.join(" ")+" "+m.t+" "+m.note);return ws.every(w=>t.includes(w))});if(!its.length)return "";shown+=its.length;
@@ -606,6 +606,9 @@ function initPage(){
   if(br)renderBranch(br);
   const cur=document.querySelector('nav.tabs a[aria-current="page"]');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
   fixLinks(document);
+  {const m=location.hash.match(/^#(ctl|mq)-(.+)$/);const v=m&&decodeURIComponent(m[2]);
+   if(m&&m[1]==="ctl"&&document.getElementById("device")&&findCtrl(v)){curCtrl=v;renderDevice();showCtrl(v)}
+   const q=document.getElementById("mq");if(m&&m[1]==="mq"&&q){q.value=v;renderMenus(v)}}
   const lh=document.getElementById("lessonHost");
   if(lh){const go=()=>openDeep(Object.assign({n:lh.dataset.n},parseLessonHash(location.hash)));go();addEventListener("hashchange",go)}
   else if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:"start",behavior:"instant"})}
@@ -624,3 +627,5 @@ renderChallenges();
 roll();
 renderCheats("");
 initPage();
+// A page restored from the back/forward cache holds old progress in memory and would overwrite newer marks.
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});

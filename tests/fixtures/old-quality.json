@@ -1,0 +1,23 @@
+{
+ "source": "http://127.0.0.1:8766",
+ "lowContrast": [],
+ "smallText": [
+  "button.el",
+  "button.el.key",
+  "button.el.round",
+  "button.el.sm",
+  "span.lab",
+  "span.lab.sec"
+ ],
+ "smallTargets": [
+  "a.",
+  "a.crumb",
+  "button.cell",
+  "button.cell.lvlcell",
+  "button.cell.on",
+  "button.cell.q",
+  "button.term",
+  "input."
+ ],
+ "overflow": []
+}
