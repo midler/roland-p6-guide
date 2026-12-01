@@ -1,4 +1,4 @@
-"""Generate the PWA icons (icon-192.png, icon-512.png, apple-touch-icon.png)."""
+"""Generate the PWA icons in public/ (run from the repo root: python3 scripts/make_icons.py; needs Pillow)."""
 from PIL import Image, ImageDraw, ImageFont
 
 def icon(size, path, pad=0.0):
@@ -15,6 +15,6 @@ def icon(size, path, pad=0.0):
         d.rectangle([x0 + 1, size * 0.78, x0 + (size - 2 * m) / 16 - 2, size * 0.86], fill=(233, 235, 238))
     img.save(path)
 
-icon(192, "icon-192.png")
-icon(512, "icon-512.png")
-icon(180, "apple-touch-icon.png")
+icon(192, "public/icon-192.png")
+icon(512, "public/icon-512.png")
+icon(180, "public/apple-touch-icon.png")
