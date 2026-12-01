@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import Subnav from "../components/Subnav.astro";
+---
+<Base title="Шпаргалка · Тренажёр Roland P-6" lcd="HELP" tab="cheats" view="cheats">
+<section class="view" id="v-cheats"><Subnav group="help" current="cheats" />
+  <h2 class="vh">Шпаргалка</h2>
+  <input class="search" id="q" name="q" autocomplete="off" type="search" placeholder="Поиск: копировать, свинг, chop…" aria-label="Поиск по шпаргалке">
+  <div class="card tablewrap"><table><thead><tr><th>Нажатие</th><th>Что делает</th><th>Урок</th></tr></thead><tbody id="cheatBody"></tbody></table></div>
+</section>
+</Base>

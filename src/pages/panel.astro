@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Панель · Тренажёр Roland P-6" lcd="PAnL" tab="panel" view="panel">
+<section class="view" id="v-panel">
+  <div class="card">
+    <h2>Интерактивная панель</h2>
+    <p class="muted small" style="margin-top:8px">Схема повторяет раскладку настоящего P-6. Выбери, какую кнопку держишь, — подсветятся органы, у которых есть функция в этом сочетании. Нажми на любой орган, чтобы увидеть всё, что он умеет. USB и MIDI находятся на задней стороне, они под схемой.</p>
+  </div>
+  <div class="modes" role="group" aria-label="Что удерживаешь" id="modes"></div>
+  <div class="panelgrid">
+  <div class="device" id="device"></div>
+  <div class="card detail" id="detail" aria-live="polite"><p class="muted">Нажми на кнопку, ручку или пэд на схеме, и здесь появится, что он делает.</p></div>
+  </div>
+</section>
+</Base>

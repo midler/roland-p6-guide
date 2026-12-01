@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Subnav from "../components/Subnav.astro";
+---
+<Base title="Видео · Тренажёр Roland P-6" lcd="vid" tab="cheats" view="videos">
+<section class="view" id="v-videos"><Subnav group="help" current="videos" />
+  <p class="offnote" id="offNote" role="status" hidden>Сейчас нет сети. Ролики откроются, когда она появится, а уроки, панель и шпаргалка работают и без неё.</p>
+  <div class="card">
+    <h2>Видео и источники</h2>
+    <p class="muted small" style="margin-top:8px">Ссылки на подходящие ролики есть и внизу каждого урока. Ролики привязаны к урокам по расшифровкам их субтитров. Внутри уроков есть ссылки сразу на нужную минуту. Нажатия в старых видео могут отличаться, если прошивка старше 1.02. Сверяй со шпаргалкой.</p>
+  </div>
+  <div class="grid2" id="vidList"></div>
+</section>
+</Base>

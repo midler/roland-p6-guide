@@ -1,3 +1,4 @@
+import { pageUrl, sectionUrl, lessonUrl } from "../lib/urls.js";
 import { runMigrations } from "../lib/migrate.js";
 import { makeCode, readCode } from "../lib/progress-code.js";
 import { searchCheats } from "../lib/search.js";
@@ -34,7 +35,7 @@ function chipId(a,b){if(!window._CTL){try{KEYS}catch(e){return null}const m={};c
  return (b&&window._CTL[a+" "+b])||window._CTL[a]||null}
 let curMode="none", curCtrl=null, allModes=false;
 function renderModes(){
-  const box=document.getElementById("modes");
+  const box=document.getElementById("modes");if(!box)return;
   const all=allModes||modes.findIndex(m=>m[0]===curMode)>3;
   box.innerHTML=(all?modes:modes.slice(0,4)).map(([id,l])=>`<button type="button" data-m="${id}" aria-pressed="${id===curMode}">${l}</button>`).join("")+(all?"":`<button type="button" class="more" data-more="1">Ещё: MFX, SAMPLING, при включении</button>`)+(curMode!=="none"?`<p class="small muted modehint">В оранжевой рамке органы, у которых есть функция в этом режиме. Остальные притушены.</p>`:"");
   box.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>{curMode=b.dataset.m;renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);const nb=box.querySelector(`[data-m="${curMode}"]`);if(nb)nb.focus()});
@@ -62,7 +63,7 @@ function devLayout(){const E=[];const add=(id,l,x,y,w,h,cls,sec,big)=>E.push({id
  return E}
 const PHONE=matchMedia("(max-width:560px)"),WIDE=matchMedia("(min-width:1200px)");
 function renderDevice(){
-  const dev=document.getElementById("device");const L=devLayout();
+  const dev=document.getElementById("device");if(!dev)return;const L=devLayout();
   const half=(x0,W,cls,lbl,H=1080)=>{const px=x=>((x-x0)/W*100).toFixed(3),py=y=>(y/H*100).toFixed(3);
    const html=L.filter(e=>e.x>=x0&&e.x<x0+W&&e.y<H).map(e=>{
    if(e.lab)return `<span class="lab${e.sec?" sec":""}" style="left:${px(e.x)}%;top:${py(e.y)}%">${esc(e.lab)}</span>`;
@@ -97,7 +98,7 @@ function showCtrl(id,keep){
    if(r.bottom>limit)window.scrollBy({top:r.bottom-limit,behavior:"instant"});else if(r.top<8)window.scrollBy({top:r.top-16,behavior:"instant"})});
 
 }
-const DETAIL0=document.getElementById("detail").innerHTML;
+const DETAIL0=(document.getElementById("detail")||{}).innerHTML;
 PHONE.addEventListener("change",()=>{stopSeq();renderLessons();if(curBranch)renderBranch(curBranch);renderChallenges()});
 [PHONE,WIDE].forEach(m=>m.addEventListener("change",()=>{renderDevice();const d=document.getElementById("detail");if(curCtrl)showCtrl(curCtrl);else d.classList.remove("sheet")}));
 function RM(){return matchMedia("(prefers-reduced-motion:reduce)").matches}
@@ -379,11 +380,11 @@ function renderLessons(){
   const box=document.getElementById("lessonList");
   const open=store.get("p6open",[]);
   const base=SECTIONS[0],st=secStats(base);
-  let html=pathHTML();
+  if(box){let html=pathHTML();
   html+=`<div class="levelhead"><h2>${base.name}</h2><span id="baseStat">${base.span} · пройдено уроков ${st.dn} из ${st.ls.length}</span></div><p class="secdesc">${esc(base.desc)}</p>`;
   st.ls.forEach(l=>{html+=lessonHTML(l,open.includes(l.n))});
-  box.innerHTML=html;bindDetails(box);
-  document.getElementById("skillsBox").innerHTML=skillsHTML();document.getElementById("tracksBox").innerHTML=tracksHTML();
+  box.innerHTML=html;bindDetails(box)}
+  const sb=document.getElementById("skillsBox");if(sb)sb.innerHTML=skillsHTML();const tb=document.getElementById("tracksBox");if(tb)tb.innerHTML=tracksHTML();
   if(curBranch)renderBranch(curBranch);
   updateProgress();
 }
@@ -401,7 +402,7 @@ function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}
  updateProgress();refreshTiles()}
 function refreshTiles(){const bs=document.getElementById("baseStat");if(bs){const b=SECTIONS[0],t=secStats(b);bs.textContent=`${b.span} · пройдено уроков ${t.dn} из ${t.ls.length}`}
  const bo=document.querySelector("#branchOther .othergrid");if(bo&&curBranch){const cs=SECTIONS.find(x=>x.id===curBranch);bo.innerHTML=SECTIONS.slice(1).filter(x=>x.id!==curBranch&&!!x.genre===!!(cs&&cs.genre)).map(x=>branchTile(x,false)).join("")}const fb=document.getElementById("forkMain");if(fb)fb.innerHTML=SECTIONS.slice(1).filter(x=>!x.genre).map(skillTile).join("");const fg=document.getElementById("forkGenre");if(fg&&!(seqPlaying||"").startsWith("prev_"))fg.innerHTML=SECTIONS.filter(x=>x.genre).map(trackTile).join("");const pc=document.querySelector("#lessonList .pathcard");if(pc)pc.outerHTML=pathHTML();const tr=document.querySelector("#tracksBox .troot");if(tr){const t=document.createElement("div");t.innerHTML=tracksHTML();const nt=t.querySelector(".troot");if(nt)tr.replaceWith(nt)}
- if(curBranch&&!document.getElementById("v-branch").hidden){const sec=SECTIONS.find(x=>x.id===curBranch),st=secStats(sec);const m=document.querySelector("#branchHead .bmeta");if(m)m.innerHTML=`<span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span>`}}
+ if(curBranch&&document.getElementById("v-branch")){const sec=SECTIONS.find(x=>x.id===curBranch),st=secStats(sec);const m=document.querySelector("#branchHead .bmeta");if(m)m.innerHTML=`<span>${st.ls.length} ${plural(st.ls.length,"урок","урока","уроков")} · ≈ ${st.ses} ${plural(st.ses,"занятие","занятия","занятий")}</span><span class="bar" role="progressbar" aria-label="Шаги раздела" aria-valuemin="0" aria-valuemax="${st.steps}" aria-valuenow="${st.sd}"><i style="transform:scaleX(${st.steps?st.sd/st.steps:0})"></i></span><span>пройдено ${st.dn} из ${st.ls.length}</span>`}}
 function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;if(det.classList.contains("verifying")){det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove()}const l=lessonByN(n);const a=act(l);let i=focus[n];
  if(!a.includes(i)){i=a.find(k=>k>=i);if(i==null)i=a[0];focus[n]=i;saveFocus()}
  det.querySelectorAll("li.cur,li.curtip").forEach(x=>x.classList.remove("cur","curtip"));const li=det.querySelector(`li[data-si="${i}"]`);if(li)li.classList.add("cur");
@@ -411,7 +412,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
  {const gl=det.querySelector(`#g${n}_0`),box=gl&&gl.closest(".lref");if(box){const m=li?stepGrid(n,li.textContent):-1,gi=m===-1?-1:m[0];box.classList.toggle("autogrid",gi>=0);if(gi>=0)box.dataset.row=m[1];else delete box.dataset.row;box.querySelectorAll(":scope>.seq").forEach((q,k)=>q.classList.toggle("pick",k===gi))}}
  {const pv=det.querySelector("[data-fprev]");if(pv){const had=pv===document.activeElement;pv.disabled=a.indexOf(i)<=0;if(had&&pv.disabled)det.querySelector(".focusbar [data-fnext]").focus({preventScroll:true})}}
  if(scroll&&li){const r=li.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)li.scrollIntoView({block:"center",behavior:"instant"})}}
-["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);
+["lessonList","branchList"].forEach(hid=>{const host=document.getElementById(hid);if(!host)return;
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
  {const fd0=cb.closest("details.focusmode"),n0=cb.closest("details").dataset.n;if(cb.checked&&fd0&&cb.closest("li.cur")){const l0=lessonByN(n0),si=+cb.closest("li").dataset.si,rest=act(l0).filter(x=>x!==si&&!done[n0+"-"+x]);if(!rest.length){cb.checked=false;const nb=fd0.querySelector(".focusbar [data-fnext]");if(nb)nb.click();return}}}
  setStep(cb.dataset.k,cb.checked);cb.closest("li").classList.toggle("on",cb.checked);refreshLesson(cb.closest("details").dataset.n);
@@ -451,14 +452,15 @@ function updateProgress(){
   const B=secStats(SECTIONS[0]),bOnly=B.dn<B.ls.length;
   const total=bOnly?B.steps:lessons.reduce((a,l)=>a+act(l).length,0);
   const n=bOnly?B.sd:lessons.reduce((a,l)=>a+doneCnt(l),0);
+  if(!document.getElementById("pbar")){renderResume();return}
   document.getElementById("pbar").style.transform="scaleX("+(total?n/total:0)+")";
   const pw=document.getElementById("pbarWrap");pw.setAttribute("aria-valuemax",total);pw.setAttribute("aria-valuenow",n);
   document.getElementById("ptext").textContent=progressLine();
   renderResume();
 }
 const rBtn=document.getElementById("resetProgress"),rBox=document.getElementById("resetConfirm"),uNote=document.getElementById("undoNote");
-function closeReset(){rBox.hidden=true;rBtn.setAttribute("aria-expanded","false")}
-rBtn.onclick=()=>{if(!rBox.hidden){closeReset();return}rBox.hidden=false;rBtn.setAttribute("aria-expanded","true");uNote.hidden=true;document.getElementById("codeBox").hidden=true;document.getElementById("resetNo").focus()};
+function closeReset(){if(!rBox)return;rBox.hidden=true;rBtn.setAttribute("aria-expanded","false")}
+if(rBtn){rBtn.onclick=()=>{if(!rBox.hidden){closeReset();return}rBox.hidden=false;rBtn.setAttribute("aria-expanded","true");uNote.hidden=true;document.getElementById("codeBox").hidden=true;document.getElementById("resetNo").focus()};
 document.getElementById("resetNo").onclick=()=>{closeReset();rBtn.focus()};
 document.getElementById("resetYes").onclick=()=>{const n=Object.keys(done).length;if(n)store.set("p6undo",{d:done,f:focus,last:store.get("p6last",null)});
  done={};focus={};store.set("p6done",done);saveFocus();closeReset();renderLessons();
@@ -466,10 +468,11 @@ document.getElementById("resetYes").onclick=()=>{const n=Object.keys(done).lengt
 document.getElementById("undoReset").onclick=()=>{const u=store.get("p6undo",null);if(!u)return;done=Object.assign({},u.d,done);focus=u.f||{};store.set("p6done",done);saveFocus();if(u.last)store.set("p6last",u.last);
  store.set("p6undo",null);renderLessons();document.getElementById("undoText").textContent="Отметки возвращены.";document.getElementById("undoReset").hidden=true;uNote.hidden=false;announce("Отметки возвращены");rBtn.focus();
  setTimeout(()=>{if(document.getElementById("undoReset").hidden)uNote.hidden=true},6000)};
-if(hasUndo()&&!Object.keys(done).length){document.getElementById("undoText").textContent="Отметки стёрты.";uNote.hidden=false}
+if(hasUndo()&&!Object.keys(done).length){document.getElementById("undoText").textContent="Отметки стёрты.";uNote.hidden=false}}
 let chFilter=store.get("p6chf","Все");
 let chDone=store.get("p6chd",{});
 function renderChallenges(){
+  if(!document.getElementById("chList"))return;
   const tags=["Все",...new Set(challenges.map(c=>c.tag))];
   const f=document.getElementById("chFilters");
   if(!tags.includes(chFilter))chFilter="Все";
@@ -499,12 +502,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("button.term");if
  else if(blk)blk.insertAdjacentHTML("afterend",html);else t.insertAdjacentHTML("afterend",html);
  t.setAttribute("aria-controls",id);t.setAttribute("aria-expanded","true")});
 function roll(){
-  const out=document.getElementById("diceOut");
+  const out=document.getElementById("diceOut");if(!out)return;
   out.innerHTML=terms(Object.entries(dice).map(([k,v])=>`<div class="slot"><b>${k}</b>${esc(v[Math.floor(Math.random()*v.length)])}</div>`).join(""));
 }
-document.getElementById("roll").onclick=roll;
+if(document.getElementById("roll"))document.getElementById("roll").onclick=roll;
 function helpNowHTML(){const ul=a=>`<ul class="drill">${a.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;return `<p><b>Нет звука</b></p>${ul(NOSOUND)}<p><b>Откатить или остановить</b></p>${ul(UNDOIT)}`}
 function renderCheats(q){
+  if(!document.getElementById("cheatBody"))return;
   const found=searchCheats(q),{words,rows}=found;q=found.q;
   const row=r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`,grp=t=>`<tr class="grp"><th colspan="3">${t}</th></tr>`;
   const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)).filter(Boolean),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),"ru",{numeric:true}));
@@ -512,9 +516,9 @@ function renderCheats(q){
   document.getElementById("cheatBody").innerHTML=(silent?`<tr><td colspan="3">${helpNowHTML()}<p>${help}</p></td></tr>`:"")+(!words.length?grp("Каждый день")+day.map(row).join("")+grp("Всё остальное, по урокам")+rest.map(row).join(""):silent?"":rows.length?rows.map(row).join(""):`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект». Если что-то идёт не так на приборе: ${help}.</td></tr>`);
   bindOpenLinks(document.getElementById("cheatBody"));
 }
-document.getElementById("q").addEventListener("input",e=>renderCheats(e.target.value));
-document.getElementById("vidList").innerHTML=vidGroups.map(g=>`<h2 style="grid-column:1/-1;margin-top:6px">${esc(g.name)}</h2>`+g.items.map(v=>`<div class="card vid"><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])} <span aria-hidden="true">↗</span></a><p class="small muted">${esc(relabel(v[2]))}${v[3].length?" К урокам: "+v[3].map(n=>`<a href="#${lessonHash(n)}" data-open="${n}">${lbl(n)}</a>`).join(", ")+".":""}</p></div>`).join("")).join("")+`<h2 style="grid-column:1/-1;margin-top:6px">Сайты и программы</h2>`+Object.values(LINKS).map(L=>`<div class="card vid"><a href="${L[1]}" target="_blank" rel="noopener">${esc(L[0])} <span aria-hidden="true">↗</span></a><p class="small muted">${esc(relabel(L[2]))}</p></div>`).join("");
-document.getElementById("plan").innerHTML=plan.map(p=>`<div class="wk"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
+if(document.getElementById("q"))document.getElementById("q").addEventListener("input",e=>renderCheats(e.target.value));
+if(document.getElementById("vidList"))document.getElementById("vidList").innerHTML=vidGroups.map(g=>`<h2 style="grid-column:1/-1;margin-top:6px">${esc(g.name)}</h2>`+g.items.map(v=>`<div class="card vid"><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])} <span aria-hidden="true">↗</span></a><p class="small muted">${esc(relabel(v[2]))}${v[3].length?" К урокам: "+v[3].map(n=>`<a href="#${lessonHash(n)}" data-open="${n}">${lbl(n)}</a>`).join(", ")+".":""}</p></div>`).join("")).join("")+`<h2 style="grid-column:1/-1;margin-top:6px">Сайты и программы</h2>`+Object.values(LINKS).map(L=>`<div class="card vid"><a href="${L[1]}" target="_blank" rel="noopener">${esc(L[0])} <span aria-hidden="true">↗</span></a><p class="small muted">${esc(relabel(L[2]))}</p></div>`).join("");
+if(document.getElementById("plan"))document.getElementById("plan").innerHTML=plan.map(p=>`<div class="wk"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
 function recipeHTML(r){const id="rc_"+r.id;useGrid(id,r.grid);
  return terms(`<div class="recipe" id="recipe-${r.id}"><div class="meta"><span>${esc(r.bpm)} в жанре</span></div>
  <p>${esc(relabel(r.mood))}</p><p class="small"><b>Послушать на приборе:</b> ${esc(relabel(r.ex))}</p>
@@ -525,7 +529,7 @@ function recipeHTML(r){const id="rc_"+r.id;useGrid(id,r.grid);
 /* ---------------- PROGRESS CODE ---------------- */
 const cbx=document.getElementById("codeBox"),ctx=document.getElementById("codeText"),cmsg=document.getElementById("codeMsg");
 function setCodeErr(on){cmsg.classList.toggle("err",on);if(on)ctx.setAttribute("aria-invalid","true");else ctx.removeAttribute("aria-invalid")}
-ctx.setAttribute("aria-describedby","codeHint codeMsg");
+if(ctx){ctx.setAttribute("aria-describedby","codeHint codeMsg");
 document.getElementById("copyCode").onclick=()=>{const c=makeCode(done,chDone);closeReset();setCodeErr(false);cbx.hidden=false;document.getElementById("codeApply").hidden=true;
  document.getElementById("codeHint").textContent="Это твой прогресс. Скопируй код и вставь его на другом устройстве через «Загрузить код». Нигде на сервере он не хранится.";
  ctx.value=c;cmsg.textContent="";const sel=()=>{ctx.focus();ctx.select();cmsg.textContent="Автоматически скопировать не вышло. Код выделен: скопируй его вручную."};
@@ -534,14 +538,12 @@ document.getElementById("loadCodeBtn").onclick=()=>{closeReset();setCodeErr(fals
  document.getElementById("codeHint").textContent="Вставь код с другого устройства. Отметки сложатся с теми, что уже есть здесь: ничего не сотрётся.";ctx.focus()};
 document.getElementById("codeClose").onclick=()=>{cbx.hidden=true};
 document.getElementById("codeApply").onclick=()=>{try{const o=readCode(ctx.value);let n=0;o.d.forEach(k=>{if(!done[k]){done[k]=1;n++}});if(n)dropUndo();o.c.forEach(k=>{chDone[k]=1});
- store.set("p6done",done);store.set("p6chd",chDone);renderLessons();renderChallenges();setCodeErr(false);cmsg.textContent="Загружено, новых отметок: "+n+"."}catch(e){setCodeErr(true);cmsg.textContent="Код не подошёл. Скопируй его целиком, он начинается с P6:";ctx.focus()}};
+ store.set("p6done",done);store.set("p6chd",chDone);renderLessons();renderChallenges();setCodeErr(false);cmsg.textContent="Загружено, новых отметок: "+n+"."}catch(e){setCodeErr(true);cmsg.textContent="Код не подошёл. Скопируй его целиком, он начинается с P6:";ctx.focus()}}}
 function lessonHash(n){const sec=SECTIONS.find(x=>x.order.includes(n));return !sec||sec.id==="base"?"lessons":"branch-"+sec.id}
-function bindOpenLinks(root){root.querySelectorAll("[data-open]").forEach(a=>a.setAttribute("href","#l-"+a.dataset.open))}
-function openLesson(n,step){const o=store.get("p6open",[]);if(!o.includes(n))o.push(n);store.set("p6open",o);
- const h="#l-"+n+(step!=null?"-s"+(step+1):"");if(location.hash!==h)location.hash=h;else route()}
+function bindOpenLinks(root){root.querySelectorAll("[data-open]").forEach(a=>a.setAttribute("href",lessonUrl(a.dataset.open)))}
+function openLesson(n,step){location.href=lessonUrl(n,{step})}
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(a){e.preventDefault();openLesson(a.dataset.open,a.dataset.step!=null?+a.dataset.step:null);return}
- const sc=e.target.closest("a[data-scroll]");if(sc){e.preventDefault();const h=sc.getAttribute("href");const go=()=>{const t=document.getElementById(sc.dataset.scroll);if(!t)return;t.scrollIntoView({block:"start",behavior:"instant"});const to=t.querySelector("h2")||t;if(!to.hasAttribute("tabindex"))to.setAttribute("tabindex","-1");to.focus({preventScroll:true})};if(location.hash!==h){afterRoute=go;location.hash=h}else go()}});
-let afterRoute=null;
+ const sc=e.target.closest("a[data-scroll]");if(sc){e.preventDefault();const go=()=>{const t=document.getElementById(sc.dataset.scroll);if(!t)return;t.scrollIntoView({block:"start",behavior:"instant"});const to=t.querySelector("h2")||t;if(!to.hasAttribute("tabindex"))to.setAttribute("tabindex","-1");to.focus({preventScroll:true})};if(document.getElementById(sc.dataset.scroll))go();else location.href=sc.href.split("#")[0]+"#"+sc.dataset.scroll}});
 function netNote(){const n=document.getElementById("offNote");if(n)n.hidden=navigator.onLine!==false}
 addEventListener("online",netNote);
 addEventListener("offline",netNote);
@@ -549,11 +551,11 @@ netNote();
 /* keyboard: step mode and Escape */
 document.addEventListener("keydown",e=>{document.querySelectorAll("[data-progfocus]").forEach(x=>delete x.dataset.progfocus);
  if(e.key==="Escape"){if(closeHelp()){e.preventDefault();return}const d=document.getElementById("detail");
-  if(d&&d.classList.contains("sheet")&&!document.getElementById("v-panel").hidden){d.querySelector(".sheetx").click();e.preventDefault();return}
+  if(d&&d.classList.contains("sheet")&&document.getElementById("v-panel")){d.querySelector(".sheetx").click();e.preventDefault();return}
   const cb=document.getElementById("codeBox");if(cb&&!cb.hidden){cb.hidden=true;document.getElementById("copyCode").focus();e.preventDefault();return}
   const rc=document.getElementById("resetConfirm");if(rc&&!rc.hidden){document.getElementById("resetNo").click();e.preventDefault();return}
   const td=document.querySelector(".term[aria-expanded=\"true\"]");if(td){td.click();td.focus();e.preventDefault();return}
-  if(!document.getElementById("v-panel").hidden&&curMode!=="none"){curMode="none";renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);e.preventDefault()}return}
+  if(document.getElementById("v-panel")&&curMode!=="none"){curMode="none";renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);e.preventDefault()}return}
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  const t=e.target;if(t.closest&&t.closest("input:not([type=checkbox]),textarea,select,[contenteditable],audio,#helpSheet"))return;
  let det=t.closest&&t.closest("details.focusmode[open]");
@@ -584,52 +586,38 @@ function menusHTML(q){const N=t=>t.toLowerCase().replace(/ё/g,"е");q=N(q||"").
   <dl class="mlist">${its.map(it=>`<div class="mrow"><dt>${it[0]?`<span class="lcd">${esc(it[0])}</span>`:""}</dt><dd><b>${esc(it[1])}</b>${/ Паттерн\.$/.test(it[3])?` <span class="ptag">в паттерне</span>`:""}${it[4]?` <span class="mknob">ручка ${fmt(it[4].split(", ")[0].split("+").map(x=>"["+x+"]").join(" + "))}${it[4].includes(",")?" "+esc(it[4].split(", ").slice(1).join(", ")):""}</span>`:""}<br>${fmt(it[3].replace(/ Паттерн\.$/,""))}<span class="mval">${fmt(it[2])}</span></dd></div>`).join("")}</dl>
   <p class="small"><a href="${M}${m.page}.html" target="_blank" rel="noopener">Этот раздел в руководстве Roland <span aria-hidden="true">↗</span></a></p></details>`}).join("");
  return shown?html:`<p class="muted">Ничего не нашлось. Попробуй ⟨vOL⟩ или слово по-русски: «метроном», «реверб», «гранул».</p>`.replace(/⟨([^⟩]+)⟩/g,'<span class="lcd">$1</span>')}
-function renderMenus(q){document.getElementById("menuList").innerHTML=menusHTML(q);const n=document.querySelectorAll("#menuList .mrow").length;document.getElementById("mCount").textContent=q&&q.trim()?`Найдено пунктов: ${n}`:""}
-document.getElementById("mq").addEventListener("input",e=>renderMenus(e.target.value));
+function renderMenus(q){if(!document.getElementById("menuList"))return;document.getElementById("menuList").innerHTML=menusHTML(q);const n=document.querySelectorAll("#menuList .mrow").length;document.getElementById("mCount").textContent=q&&q.trim()?`Найдено пунктов: ${n}`:""}
+if(document.getElementById("mq"))document.getElementById("mq").addEventListener("input",e=>renderMenus(e.target.value));
 renderMenus("");
-document.getElementById("aboutMore").innerHTML=`<div class="card" id="helpNow"><h2>Нет звука или всё пошло не так</h2>${helpNowHTML()}</div>
+if(document.getElementById("aboutMore"))document.getElementById("aboutMore").innerHTML=`<div class="card" id="helpNow"><h2>Нет звука или всё пошло не так</h2>${helpNowHTML()}</div>
 <div class="card"><h2>Если что-то не так</h2><p class="muted small" style="margin:8px 0 10px">Ответы из справочного центра Roland и обзоров.</p><div class="facts">${TROUBLE.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>
 <div class="card"><h2>Советы сообщества</h2><p class="muted small" style="margin:8px 0 10px">Приёмы владельцев P-6 с форума Elektronauts. Это не руководство Roland: проверяй на своём приборе.</p><div class="facts">${COMMUNITY.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>`;
-/* ---------------- ROUTING ---------------- */
+/* ---------------- PAGES ---------------- */
 const views=["start","panel","lessons","skills","tracks","challenges","cheats","menus","about","videos"];
-let lastPlace=null;
-function route(){
-  let h=(location.hash||"#start").slice(1);let br=null,deep=null;if(h==="recipes")h="tracks";
-  {const m=h.match(/^l-([0-9A-Za-z]+?)(?:-s(\d+)|-(full))?$/);if(m&&lessonByN(m[1])){deep={n:m[1],s:m[2]?+m[2]-1:null,full:!!m[3]};h=lessonHash(m[1])}}
-  if(h.startsWith("branch-")&&SECTIONS.some(x=>"branch-"+x.id===h&&x.id!=="base")){br=h.slice(7);h="branch"}
-  else if(!views.includes(h))h="start";
-  document.getElementById("v-branch").hidden=h!=="branch";
-  if(lastPlace!==null&&lastPlace!==h+br){stopSeq();document.querySelectorAll("audio").forEach(a=>a.pause())}lastPlace=h+br;
-  const HELP=["cheats","menus","about","videos"],help=HELP.includes(h);
-  views.forEach(v=>{document.getElementById("v-"+v).hidden=v!==h});
-  document.body.dataset.view=h;
+function pageHref(h){const v=h.slice(1);if(v==="recipes")return pageUrl("tracks");if(views.includes(v))return pageUrl(v);
+ if(v.startsWith("branch-")&&SECTIONS.some(x=>"branch-"+x.id===v&&x.id!=="base"))return sectionUrl(v.slice(7));
+ const m=v.match(/^l-([0-9A-Za-z]+?)(?:-s(\d+)|-(full))?$/);if(m&&lessonByN(m[1]))return lessonUrl(m[1],{step:m[2]?+m[2]-1:null,full:!!m[3]});return null}
+function fixLinks(root){if(root.querySelectorAll)root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)})}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fixLinks(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
+function initPage(){
+  const h=document.querySelector("main").dataset.page,br=(document.getElementById("v-branch")||{dataset:{}}).dataset.sec||null;
   if(h==="tracks"){const lcd=document.querySelector("#tracksBox .troot.complete .lcd");if(lcd&&!store.get("p6blink",0)){store.set("p6blink",1);lcd.classList.remove("blink");void lcd.offsetWidth;lcd.classList.add("blink");lcd.addEventListener("animationend",()=>lcd.classList.remove("blink"),{once:true})}}
-  {const sv=h==="branch"?((SECTIONS.find(x=>x.id===br)||{}).genre?"tracks":"skills"):h;document.querySelectorAll(".subnav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+sv?"true":"false"))}
-  if(br)renderBranch(br);else curBranch=null;
-  if(h==="challenges")renderChallenges();
-  const tab=["branch","skills","tracks"].includes(h)?"lessons":help?"cheats":h;
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+tab?"page":"false"));
+  if(br)renderBranch(br);
   const cur=document.querySelector('nav.tabs a[aria-current="page"]');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
-  const lcd={start:"P-6",panel:"PAnL",lessons:"LESn",skills:"SKiL",tracks:"trAc",branch:{theory:"tEOr",beats:"bEAt",sound:"Snd",live:"LivE",comp:"PC"}[br]||((SECTIONS.find(x=>x.id===br)||{}).genre?"trAc":"LESn"),recipes:"GEnr",challenges:"PLAY",cheats:"HELP",about:"inFo",menus:"MEnU",videos:"vid"}[h];
-  document.getElementById("lcdHero").textContent=lcd;
-  const TT={start:"Старт",panel:"Панель",lessons:"Уроки",skills:"Навыки",tracks:"Собери трек",branch:"Раздел",recipes:"Рецепты",challenges:"Задания",cheats:"Шпаргалка",menus:"Меню прибора",about:"О приборе",videos:"Видео"}[h];
-  document.title=(h==="start"?"":(h==="branch"&&br?(SECTIONS.find(x=>x.id===br)||{}).name||TT:TT)+" · ")+"Тренажёр Roland P-6";
-  if(deep)setTimeout(()=>openDeep(deep),0);
+  fixLinks(document);
+  if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:"start",behavior:"instant"})}
 }
 function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${d.n}"]`)].find(x=>x.offsetParent!==null||!x.closest("[hidden]"));if(!det)return;
  if(!det.open){det.open=true;saveOpen()}document.querySelectorAll("li.linked").forEach(x=>x.classList.remove("linked"));
  if(d.s!=null&&det.classList.contains("focusmode")&&act(lessonByN(d.n)).includes(d.s)){det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();focus[d.n]=d.s;saveFocus();placeFocus(d.n)}
  let tgt=det;if(d.full){const fb=det.querySelector(`#full_${d.n}`);if(fb){det.classList.remove("focusmode");tgt=fb;const sc=()=>fb.scrollIntoView({block:"start",behavior:"instant"});sc();setTimeout(sc,150);fb.focus({preventScroll:true});return}}if(d.s!=null){const li=det.querySelector(`li[data-si="${d.s}"]`);if(li){li.classList.add("linked");tgt=li}}
  const sc=()=>tgt.scrollIntoView({block:d.s!=null?"center":"start",behavior:"instant"});sc();setTimeout(sc,150);const f=d.s!=null?tgt.querySelector("input"):det.querySelector("summary");if(f){f.dataset.progfocus="1";f.addEventListener("blur",()=>delete f.dataset.progfocus,{once:true});f.focus({preventScroll:true})}}
-["lessons","skills","tracks","branch"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы уроков"><a href="#lessons">Путь</a><a href="#skills">Навыки</a><a href="#tracks">Собери трек</a></nav>`));
-["cheats","menus","about","videos"].forEach(v=>document.getElementById("v-"+v).insertAdjacentHTML("afterbegin",`<nav class="subnav" aria-label="Разделы справки"><a href="#cheats">Шпаргалка</a><a href="#menus">Меню</a><a href="#about">О приборе</a><a href="#videos">Видео</a></nav>`));
 if(window.ResizeObserver){const tb=document.querySelector("nav.tabs");new ResizeObserver(()=>document.documentElement.classList.toggle("bigtext",parseFloat(getComputedStyle(document.documentElement).fontSize)>=24)).observe(document.body);new ResizeObserver(()=>{const r=document.documentElement.style;if(getComputedStyle(tb).position==="fixed")r.setProperty("--tabh",tb.offsetHeight+"px");else r.removeProperty("--tabh")}).observe(tb)}
 document.querySelector("[data-skip]").addEventListener("click",e=>{e.preventDefault();const v=document.querySelector("section.view:not([hidden]) h2")||document.getElementById("main");if(!v.hasAttribute("tabindex"))v.setAttribute("tabindex","-1");v.focus()});
-window.addEventListener("hashchange",()=>{const dl=/^#l-/.test(location.hash),then=afterRoute;afterRoute=null;route();if(then)then();else if(!dl)window.scrollTo({top:0,behavior:"instant"})});
 renderModes();
 renderDevice();
 renderLessons();
 renderChallenges();
 roll();
 renderCheats("");
-route();
+initPage();

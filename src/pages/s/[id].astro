@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import Subnav from "../../components/Subnav.astro";
+import { SECTIONS } from "../../data/sections.js";
+export function getStaticPaths() { return SECTIONS.filter(s => s.id !== "base").map(s => ({ params: { id: s.id }, props: { sec: s } })); }
+const { sec } = Astro.props;
+const LCD: Record<string, string> = { theory: "tEOr", beats: "bEAt", sound: "Snd", live: "LivE", comp: "PC" };
+const lcd = LCD[sec.id] || (sec.genre ? "trAc" : "LESn");
+---
+<Base title={sec.name + " · Тренажёр Roland P-6"} lcd={lcd} tab="lessons" view="branch">
+<section class="view" id="v-branch" data-sec={sec.id}><Subnav group="lessons" current={sec.genre ? "tracks" : "skills"} />
+  <div id="branchHead"></div>
+  <div id="branchList" style="display:grid;gap:10px"></div>
+  <div id="branchOther"></div>
+</section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import Subnav from "../components/Subnav.astro";
+---
+<Base title="Уроки · Тренажёр Roland P-6" lcd="LESn" tab="lessons" view="lessons">
+<section class="view" id="v-lessons"><Subnav group="lessons" current="lessons" />
+  <div class="resume" id="resumeLessons"></div>
+  <div class="card progress"><div class="bar" role="progressbar" aria-label="Пройдено шагов" id="pbarWrap" aria-valuemin="0"><i id="pbar"></i></div><span class="lcount" id="ptext">0 / 0</span></div>
+  <details class="ptools"><summary>Перенести прогресс на другое устройство</summary><div>
+  <div class="lrow"><button class="btn" id="copyCode" type="button">Скопировать код</button><button class="btn" id="loadCodeBtn" type="button">Загрузить код</button></div>
+  <div class="card codebox" id="codeBox" hidden><p class="small" id="codeHint"></p><textarea id="codeText" name="progress-code" autocomplete="off" aria-label="Код прогресса" spellcheck="false"></textarea><div class="lrow"><button class="btn primary" id="codeApply" type="button" hidden>Загрузить</button><button class="btn" id="codeClose" type="button">Закрыть</button><span class="small codemsg" id="codeMsg" role="status" aria-live="polite"></span></div></div>
+  </div></details>
+  <div id="lessonList" style="display:grid;gap:10px"></div>
+  <div class="resetzone">
+   <button class="btn quiet" id="resetProgress" type="button" aria-expanded="false" aria-controls="resetConfirm">Сбросить прогресс…</button>
+   <div class="warnnote" id="resetConfirm" hidden>
+    <p><b>Стереть все отметки уроков в этом браузере?</b> Пока не отмечены новые шаги, их можно вернуть кнопкой «Вернуть». Чтобы перенести их на другое устройство, сначала скопируй код прогресса.</p>
+    <div class="lrow"><button class="btn danger" id="resetYes" type="button">Стереть отметки</button><button class="btn" id="resetNo" type="button">Оставить</button></div>
+   </div>
+   <div class="donenote" id="undoNote" role="status" hidden><span id="undoText">Отметки стёрты.</span><button class="btn primary" id="undoReset" type="button">Вернуть</button></div>
+  </div>
+</section>
+</Base>

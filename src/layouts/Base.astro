@@ -1,0 +1,53 @@
+---
+import "../styles/guide.css";
+import { pageUrl } from "../lib/urls.js";
+interface Props { title: string; lcd: string; tab: string; view: string }
+const { title, lcd, tab, view } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Интерактивный курс по сэмплеру Roland P-6: уроки с точными нажатиями, сетки битов, аккорды, жанровые рецепты.">
+<meta name="theme-color" content="#1c1e22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href={base + "manifest.webmanifest"}>
+<link rel="icon" href={base + "icon-192.png"}>
+<link rel="apple-touch-icon" href={base + "apple-touch-icon.png"}>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="P-6">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+</head>
+<body data-view={view}>
+<header class="wrap hero">
+  <div class="knobs" aria-hidden="true"><i></i><i></i><i></i><span class="gap"></span><i class="w"></i><i class="w"></i></div>
+  <div class="lcdline"><span class="lcd big" id="lcdHero">{lcd}</span><span class="meta">По официальному руководству Roland, система Ver.&nbsp;1.02</span></div>
+  <h1>Тренажёр Roland P-6</h1>
+  <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах.<span class="ldx"> Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</span></p>
+</header>
+
+<a class="skip" href="#" data-skip>К содержимому</a>
+<nav class="tabs" aria-label="Разделы">
+  <div class="wrap">
+    <a href={pageUrl("start")} aria-current={tab === "start" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Старт</span></a>
+    <a href={pageUrl("lessons")} aria-current={tab === "lessons" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 10 2 2 4-4"/></svg><span>Уроки</span></a>
+    <a href={pageUrl("panel")} aria-current={tab === "panel" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 14h1M9 14h1M12 14h1M15 14h1M18 14h1"/><rect x="5.5" y="8.5" width="5" height="2.5" rx=".5"/></svg><span>Панель</span></a>
+    <a href={pageUrl("challenges")} aria-current={tab === "challenges" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Задания</span></a>
+    <a href={pageUrl("cheats")} aria-current={tab === "cheats" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg><span>Справка</span></a>
+  </div>
+</nav>
+
+<div id="announce" class="vh" aria-live="polite"></div>
+<div class="helpsheet" id="helpSheet" role="dialog" aria-label="Подсказка" hidden><button type="button" class="btn sheetx" aria-label="Закрыть подсказку"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="hbody" aria-live="polite"></div></div>
+<main class="wrap" id="main" tabindex="-1" data-page={view}>
+<slot />
+</main>
+<footer class="wrap">Источник нажатий: <a href="https://static.roland.com/manuals/p-6/en-US/index.html" target="_blank" rel="noopener">официальное онлайн-руководство Roland P-6 <span aria-hidden="true">↗</span></a>, версия системы 1.02. Если что-то на твоём приборе ведёт себя иначе, проверь версию прошивки на странице поддержки Roland.</footer>
+<script>import "../client/guide.js";</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Subnav from "../components/Subnav.astro";
+---
+<Base title="Меню прибора · Тренажёр Roland P-6" lcd="MEnU" tab="cheats" view="menus">
+<section class="view" id="v-menus"><Subnav group="help" current="menus" />
+  <div class="card">
+    <h2>Меню прибора</h2>
+    <p class="muted small" style="margin-top:8px">Все пункты меню P-6 и 20 эффектов MFX по официальному руководству Roland, версия 1.02. Как ходить по меню: крути <kbd>TEMPO/VALUE</kbd>, выбери пункт, нажми <kbd>C♯ <span class="fn">ENTER</span></kbd>; меняй значение <kbd>TEMPO/VALUE</kbd>; <kbd>C <span class="fn">EXIT</span></kbd> возвращает к списку, ещё раз <kbd>C <span class="fn">EXIT</span></kbd> — выход. Красным показано, как пункт выглядит на дисплее.</p>
+  </div>
+  <input class="search" id="mq" name="mq" autocomplete="off" type="search" placeholder="Найти: метроном, vOL, кассета, Scatter…" aria-label="Поиск по меню">
+  <p class="small muted" id="mCount" aria-live="polite"></p>
+  <div id="menuList" style="display:grid;gap:14px"></div>
+</section>
+</Base>
