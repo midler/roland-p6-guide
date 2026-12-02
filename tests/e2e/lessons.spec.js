@@ -24,13 +24,13 @@ test("lesson page: title, display, breadcrumb and prev/next", async ({ page }) =
   await page.goto("l/31/");
   await expect(page).toHaveTitle(`ЛФ2 · ${lessons.find(l => l.n === "31").t} · Тренажёр Roland P-6`);
   await expect(page.locator("#lcdHero")).toHaveText("trAc");
-  await expect(page.locator('nav.tabs a[aria-current="page"]')).toHaveText("Уроки");
+  await expect(page.locator('nav.tabs a[aria-current]:not([aria-current="false"])')).toHaveText("Уроки");
   await expect(page.locator("a.crumb")).toHaveAttribute("href", "/roland-p6-guide/s/g-lofi/");
   await expect(page.locator("nav.lessonnav a")).toHaveCount(2);
   await expect(page.locator("nav.lessonnav a").first()).toHaveAttribute("href", "/roland-p6-guide/l/30/");
   await expect(page.locator("nav.lessonnav a").last()).toHaveAttribute("href", "/roland-p6-guide/l/32/");
   await page.goto("l/01/");
-  await expect(page.locator("a.crumb")).toHaveAttribute("href", "/roland-p6-guide/lessons/");
+  await expect(page.locator("a.crumb")).toHaveCount(0); // base lessons: the active «Путь» pill above already leads there
   await expect(page.locator("nav.lessonnav a")).toHaveCount(1);
 });
 

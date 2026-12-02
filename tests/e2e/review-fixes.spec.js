@@ -24,7 +24,10 @@ test("a lesson page opens at the top, focus not moved, nothing to fold", async (
   await page.goto("l/04/");
   await expect(page.locator("#lessonHost details[data-n='04']")).toHaveAttribute("open", "");
   expect(await page.evaluate(() => [scrollY, document.activeElement.tagName])).toEqual([0, "BODY"]);
+  await expect(page.locator("nav.subnav")).toBeInViewport();
+  await page.goto("l/31/");
   await expect(page.locator("a.crumb")).toBeInViewport();
+  await page.goto("l/04/");
   await page.locator("#lessonHost details[data-n='04'] > summary").click();
   await expect(page.locator("#lessonHost details[data-n='04']")).toHaveAttribute("open", "");
   await page.locator("#lessonHost details[data-n='04'] > summary").focus();
@@ -53,7 +56,7 @@ test("prev/next buttons keep a gap between arrow and text on a phone", async ({ 
 });
 
 test("the breadcrumb is only as wide as its text", async ({ page }) => {
-  await page.goto("l/04/");
+  await page.goto("l/31/");
   const w = await page.locator("a.crumb").evaluate(a => a.getBoundingClientRect().width);
   expect(w).toBeLessThan(200);
 });

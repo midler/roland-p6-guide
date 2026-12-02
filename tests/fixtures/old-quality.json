@@ -9,15 +9,10 @@
   "span.lab",
   "span.lab.sec"
  ],
- "smallTargets": [
-  "a.",
+ "smallTargets": [],
+ "overflow": [],
+ "oldSmallTargets": [
   "a.crumb",
-  "button.cell",
-  "button.cell.lvlcell",
-  "button.cell.on",
-  "button.cell.q",
-  "button.term",
   "input."
- ],
- "overflow": []
+ ]
 }

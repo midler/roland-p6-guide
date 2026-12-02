@@ -4,6 +4,8 @@ import { pageUrl } from "../lib/urls.js";
 interface Props { title: string; lcd: string; tab: string; view: string }
 const { title, lcd, tab, view } = Astro.props;
 const base = import.meta.env.BASE_URL;
+// "page" only on the page itself; "true" on the tab of the section it belongs to.
+const cur = (t: string) => (Astro.url.pathname === pageUrl(t) ? "page" : tab === t ? "true" : "false");
 ---
 <!doctype html>
 <html lang="ru">
@@ -34,11 +36,11 @@ const base = import.meta.env.BASE_URL;
 <a class="skip" href="#" data-skip>К содержимому</a>
 <nav class="tabs" aria-label="Разделы">
   <div class="wrap">
-    <a href={pageUrl("start")} aria-current={tab === "start" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Старт</span></a>
-    <a href={pageUrl("lessons")} aria-current={tab === "lessons" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 10 2 2 4-4"/></svg><span>Уроки</span></a>
-    <a href={pageUrl("panel")} aria-current={tab === "panel" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 14h1M9 14h1M12 14h1M15 14h1M18 14h1"/><rect x="5.5" y="8.5" width="5" height="2.5" rx=".5"/></svg><span>Панель</span></a>
-    <a href={pageUrl("challenges")} aria-current={tab === "challenges" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Задания</span></a>
-    <a href={pageUrl("cheats")} aria-current={tab === "cheats" ? "page" : "false"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg><span>Справка</span></a>
+    <a href={pageUrl("start")} aria-current={cur("start")}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Старт</span></a>
+    <a href={pageUrl("lessons")} aria-current={cur("lessons")}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 10 2 2 4-4"/></svg><span>Уроки</span></a>
+    <a href={pageUrl("panel")} aria-current={cur("panel")}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 14h1M9 14h1M12 14h1M15 14h1M18 14h1"/><rect x="5.5" y="8.5" width="5" height="2.5" rx=".5"/></svg><span>Панель</span></a>
+    <a href={pageUrl("challenges")} aria-current={cur("challenges")}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Задания</span></a>
+    <a href={pageUrl("cheats")} aria-current={cur("cheats")}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg><span>Справка</span></a>
   </div>
 </nav>
 

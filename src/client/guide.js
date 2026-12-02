@@ -78,7 +78,7 @@ function renderDevice(){
     return `<button type="button" class="${cls}" data-id="${k[1]}" aria-pressed="${curCtrl===k[1]}" aria-label="Шаг ${i+1}: ${esc(k[0])}, ${esc(k[2])}"><i aria-hidden="true">${i+1}</i><b>${esc(k[0])}</b><small>${esc(k[2])}</small></button>`}).join("")}</div>`;
   const draw=PHONE.matches?`<div class="devwrap split">${half(0,1155,"half-a","Левая часть панели",900)}${half(1155,845,"half-b","Правая часть панели",900)}${strip()}</div>`:`<div class="devwrap">${half(0,2040,"","Панель P-6")}</div>`;
   const rear=zones.flatMap(z=>z.items).filter(c=>["usb","midi"].includes(c.id)).map(c=>`<button type="button" class="ctrl${curMode!=="none"?(c[curMode]?" hot":" dim"):""}" data-id="${c.id}" aria-pressed="${curCtrl===c.id}">${esc(c.l)} <small>сзади</small></button>`).join("");
-  dev.innerHTML=`${draw}<div class="rearrow">${rear}<span class="small" style="color:#8f98a5;align-self:center">Сзади ещё выключатель POWER.</span></div>`;
+  dev.innerHTML=`${draw}<div class="rearrow">${rear}<span class="small" style="color:#9aa3b2;align-self:center">Сзади ещё выключатель POWER.</span></div>`;
   dev.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const inStrip=!!b.closest(".keystrip");curCtrl=b.dataset.id;renderDevice();showCtrl(curCtrl);const nb=dev.querySelector(`${inStrip?".keystrip ":".dev2 "}[data-id="${curCtrl}"][aria-pressed="true"]`)||dev.querySelector(`[data-id="${curCtrl}"]`);if(nb)nb.focus({preventScroll:true})});
 }
 function findCtrl(id){for(const z of zones)for(const c of z.items)if(c.id===id)return c}
@@ -299,7 +299,7 @@ function stepParts(st){if(typeof st!=="string")return null;const out=[];
  const p=out.map(x=>x.trim()).filter(Boolean);if(p.some(x=>x.split("(").length!==x.split(")").length))return null;return p.length>=3&&p.length<=9?p:null}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
 function lessonRowHTML(l){autoStep(l);const tot=act(l).length,cnt=doneCnt(l);
- return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
+ return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" aria-label="Урок ${lbl(l.n)} · ${esc(l.t)}, ${sesLabel(l)}, пройдено ${cnt} из ${tot} ${plural(tot,"шага","шагов","шагов")}" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
 function lessonHTML0(l,open){autoStep(l);
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
  return `<details class="lesson${complete?" complete":""}${focus[l.n]!=null?" focusmode":""}" data-n="${l.n}"${open?" open":""}>
@@ -399,7 +399,7 @@ function setStep(k,on){done=store.get("p6done",{});if(on){done[k]=1;dropUndo()}e
 function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;const l=lessonByN(n);
  const cnt=doneCnt(l),tot=act(l).length,was=det.classList.contains("complete");det.querySelector(".lcount").textContent=cnt+" / "+tot;det.classList.toggle("complete",cnt===tot);
  if(cnt===tot&&!was){const nl=det.querySelector(".lbody > div > .nextles, .lbody .nextles");if(nl&&!nl.closest(".donecard"))nl.outerHTML=doneHTML(l);announce(`Урок ${lbl(n)} пройден. ${(det.querySelector(".donecard .nextles a")||{}).textContent||""}`.replace(/[→↓]/g,"").trim())}
- else if(cnt<tot&&was){const dc=det.querySelector(".donecard");if(dc)dc.outerHTML=nextHTML(l)}
+ else if(cnt<tot&&was){const dc=det.querySelector(".donecard");if(dc){dc.remove();det.querySelector(".lbody").insertAdjacentHTML("beforeend",nextHTML(l))}}
  updateProgress();refreshTiles()}
 function refreshTiles(){const bs=document.getElementById("baseStat");if(bs){const b=SECTIONS[0],t=secStats(b);bs.textContent=`${b.span} · пройдено уроков ${t.dn} из ${t.ls.length}`}
  const bo=document.querySelector("#branchOther .othergrid");if(bo&&curBranch){const cs=SECTIONS.find(x=>x.id===curBranch);bo.innerHTML=SECTIONS.slice(1).filter(x=>x.id!==curBranch&&!!x.genre===!!(cs&&cs.genre)).map(x=>branchTile(x,false)).join("")}const fb=document.getElementById("forkMain");if(fb)fb.innerHTML=SECTIONS.slice(1).filter(x=>!x.genre).map(skillTile).join("");const fg=document.getElementById("forkGenre");if(fg&&!(seqPlaying||"").startsWith("prev_"))fg.innerHTML=SECTIONS.filter(x=>x.genre).map(trackTile).join("");const pc=document.querySelector("#lessonList .pathcard");if(pc)pc.outerHTML=pathHTML();const tr=document.querySelector("#tracksBox .troot");if(tr){const t=document.createElement("div");t.innerHTML=tracksHTML();const nt=t.querySelector(".troot");if(nt)tr.replaceWith(nt)}
@@ -417,7 +417,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
  {const fd0=cb.closest("details.focusmode"),n0=cb.closest("details").dataset.n;if(cb.checked&&fd0&&cb.closest("li.cur")){const l0=lessonByN(n0),si=+cb.closest("li").dataset.si,rest=act(l0).filter(x=>x!==si&&!done[n0+"-"+x]);if(!rest.length){cb.checked=false;const nb=fd0.querySelector(".focusbar [data-fnext]");if(nb)nb.click();return}}}
  setStep(cb.dataset.k,cb.checked);cb.closest("li").classList.toggle("on",cb.checked);refreshLesson(cb.closest("details").dataset.n);
- const fd=cb.closest("details.focusmode");if(cb.checked&&fd&&cb.closest("li.cur")){const nb=fd.querySelector("[data-fnext]");if(nb){nb.click();const nf=document.querySelector(`details[data-n="${fd.dataset.n}"] [data-fnext]`)||document.querySelector(`details[data-n="${fd.dataset.n}"] .nextles a`);if(nf)nf.focus({preventScroll:true})}}});
+ const fd=cb.closest("details.focusmode");if(cb.checked&&fd&&cb.closest("li.cur")){const nb=fd.querySelector("[data-fnext]");if(nb){nb.click();const nf=document.querySelector(`details[data-n="${fd.dataset.n}"] [data-fnext]`)||document.querySelector(".lessonnav a[rel=next]")||document.querySelector(`details[data-n="${fd.dataset.n}"] .nextles a`);if(nf)nf.focus({preventScroll:true})}}});
 host.addEventListener("click",e=>{
  const f=e.target.closest("[data-focus]");if(f){const n=f.dataset.focus,l=lessonByN(n);
   if(focus[n]!=null){delete focus[n];fullPref[n]=1}else{delete fullPref[n];const a=act(l);const i=a.find(k=>!done[n+"-"+k]);focus[n]=i==null?a[0]:i}saveFocus();store.set("p6full",fullPref);
@@ -439,7 +439,7 @@ host.addEventListener("click",e=>{
     det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify sesend" role="group" aria-labelledby="vh_${n}"><span class="lcd" aria-hidden="true">PAUS</span><h3 id="vh_${n}" tabindex="-1">Занятие ${pn} из ${sp.length+1} готово</h3><p>Можно остановиться: отметки сохранены, в следующий раз урок откроется на занятии ${pn+1}. Паттерн на приборе сохраняй сам: ${fmt("[SHIFT] + [TIE · WRITE]")}.</p><p class="earrow"><button type="button" class="btn primary" data-sesnext="${n}">Начать занятие ${pn+1} <span aria-hidden="true">→</span></button></p></div>`);
     const h=det.querySelector(".verify h3");if(h)h.focus();announce(`Занятие ${pn} готово`);return}
    placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
-   const nd=document.querySelector(`details[data-n="${n}"]`);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
+   const nd=document.querySelector(`details[data-n="${n}"]`);const nl=document.querySelector(".lessonnav a[rel=next]")||nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
  const sn=e.target.closest("[data-sesnext]");if(sn){const n=sn.dataset.sesnext,det=document.querySelector(`details[data-n="${n}"]`);det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();placeFocus(n,true);const g=det.querySelector("[data-fnext]");if(g)g.focus({preventScroll:true});return}
  const ts=e.target.closest("[data-tosteps]");if(ts){const det=ts.closest("details.lesson"),ol=det&&det.querySelector("ol.steps"),i=ol&&ol.querySelector("li input");if(ol){ol.firstElementChild.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});if(i)i.focus({preventScroll:true})}return}
@@ -598,15 +598,15 @@ const views=["start","panel","lessons","skills","tracks","challenges","cheats","
 function pageHref(h){const v=h.slice(1);if(v==="recipes")return pageUrl("tracks");if(views.includes(v))return pageUrl(v);
  if(v.startsWith("branch-")&&SECTIONS.some(x=>"branch-"+x.id===v&&x.id!=="base"))return sectionUrl(v.slice(7));
  const m=v.match(/^l-([0-9A-Za-z]+?)(?:-s(\d+)|-(full))?$/);if(m&&lessonByN(m[1]))return lessonUrl(m[1],{step:m[2]?+m[2]-1:null,full:!!m[3]});return null}
-function fixLinks(root){if(!root.querySelectorAll)return;root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)});bindOpenLinks(root)}
+function fixLinks(root){if(!root.querySelectorAll)return;root.querySelectorAll("kbd,.lcd").forEach(e=>e.setAttribute("translate","no"));root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)});bindOpenLinks(root)}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fixLinks(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
 function initPage(){
   const h=document.querySelector("main").dataset.page,br=(document.getElementById("v-branch")||{dataset:{}}).dataset.sec||null;
   if(h==="tracks"){const lcd=document.querySelector("#tracksBox .troot.complete .lcd");if(lcd&&!store.get("p6blink",0)){store.set("p6blink",1);lcd.classList.remove("blink");void lcd.offsetWidth;lcd.classList.add("blink");lcd.addEventListener("animationend",()=>lcd.classList.remove("blink"),{once:true})}}
   if(br)renderBranch(br);
-  const cur=document.querySelector('nav.tabs a[aria-current="page"]');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
+  const cur=document.querySelector('nav.tabs a[aria-current]:not([aria-current="false"])');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
   fixLinks(document);
-  {const m=location.hash.match(/^#(ctl|mq)-(.+)$/);const v=m&&decodeURIComponent(m[2]);
+  {const m=location.hash.match(/^#(ctl|mq)-(.+)$/);let v=null;try{v=m&&decodeURIComponent(m[2])}catch(e){}
    if(m&&m[1]==="ctl"&&document.getElementById("device")&&findCtrl(v)){curCtrl=v;renderDevice();showCtrl(v)}
    const q=document.getElementById("mq");if(m&&m[1]==="mq"&&q){q.value=v;renderMenus(v)}}
   const lh=document.getElementById("lessonHost");

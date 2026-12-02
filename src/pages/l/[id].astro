@@ -19,7 +19,7 @@ const link = (n: string) => `${lbl(n)} · ${lessonByN(n)!.t}`;
 ---
 <Base title={`${lbl(id)} · ${l.t} · Тренажёр Roland P-6`} lcd={lcd} tab="lessons" view={base ? "lessons" : "branch"}>
 <section class="view" id="v-lesson"><Subnav group="lessons" current={sub} />
-  <div class="bhead"><a class="crumb" href={sectionUrl(sec ? sec.id : "base")}><span aria-hidden="true">←</span> {base ? "Путь" : sec.name}</a></div>
+  {!base && <div class="bhead"><a class="crumb" href={sectionUrl(sec ? sec.id : "base")}><span aria-hidden="true">←</span> {sec.name}</a></div>}
   <h2 class="vh">{lbl(id) + " · " + l.t}</h2>
   <div id="lessonHost" data-n={id} style="display:grid;gap:10px"></div>
   <nav class="lessonnav" aria-label="Соседние уроки">

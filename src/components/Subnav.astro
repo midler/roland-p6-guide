@@ -8,4 +8,4 @@ const LINKS = group === "lessons"
   : [["cheats", "Шпаргалка"], ["menus", "Меню"], ["about", "О приборе"], ["videos", "Видео"]];
 const label = group === "lessons" ? "Разделы уроков" : "Разделы справки";
 ---
-<nav class="subnav" aria-label={label}>{LINKS.map(([v, t]) => <a href={pageUrl(v)} aria-current={v === current ? "true" : "false"}>{t}</a>)}</nav>
+<nav class="subnav" aria-label={label}>{LINKS.map(([v, t]) => <a href={pageUrl(v)} aria-current={Astro.url.pathname === pageUrl(v) ? "page" : v === current ? "true" : "false"}>{t}</a>)}</nav>
