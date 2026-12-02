@@ -10,7 +10,8 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 const notFound = res => { const f = path.join(ROOT, "404.html"); const body = fs.existsSync(f) ? fs.readFileSync(f) : "404"; res.writeHead(404, { "Content-Type": TYPES[".html"] }); res.end(body); };
 
 http.createServer((req, res) => {
-  const url = new URL(req.url, "http://x");
+  let url;
+  try { url = new URL(req.url, "http://x"); } catch { res.writeHead(400); return res.end("bad request"); }
   let p;
   try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end("bad request"); }
   if (p === BASE.slice(0, -1)) { res.writeHead(301, { Location: BASE }); return res.end(); }

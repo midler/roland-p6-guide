@@ -124,3 +124,42 @@ test("opened challenge grids keep touch-sized cells", async ({ page }) => {
     expect(small, `${width}px`).toBe(0);
   }
 });
+
+// Antigravity re-review of PR #61.
+test("finishing a lesson in step mode moves focus to the next-lesson link that is on the page", async ({ page }) => {
+  const n = lessons.find(l => l.n === "04").steps.length; const steps = {};
+  for (let i = 0; i < n - 1; i++) steps[`04-${i}`] = 1;
+  await freshPage(page, { p6done: steps, p6focus: { "04": n - 1 } });
+  await page.goto("l/04/");
+  await page.locator("#lessonHost [data-fnext]").click();
+  const verify = page.locator("#lessonHost .verify [data-fnext], #lessonHost [data-vok]");
+  if (await verify.count()) await verify.first().click();
+  await expect(page.locator("#lessonHost .donecard")).toBeVisible();
+  const where = await page.evaluate(() => { const a = document.activeElement; return a && a.tagName === "A" ? a.getAttribute("href") + "|" + !!a.offsetParent : String(a && a.tagName); });
+  expect(where).toBe("/roland-p6-guide/l/05/|true");
+});
+
+test("a broken #ctl-/#mq- fragment does not stop the page from starting", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.goto("panel/#ctl-%");
+  await page.goto("menus/#mq-%");
+  await expect(page.locator("#menuList .menu").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the section-end note is the last thing of the lesson, not missing", async ({ page }) => {
+  const n = lessons.find(l => l.n === "08").steps.length; const steps = {};
+  for (let i = 0; i < n; i++) steps[`08-${i}`] = 1;
+  await freshPage(page, { p6full: { "08": 1 }, p6done: steps });
+  await page.goto("l/08/");
+  await page.locator('#lessonHost li[data-si="0"] input').uncheck();
+  const last = await page.evaluate(() => document.querySelector("#lessonHost .lbody").lastElementChild.className);
+  expect(last).toContain("nextles");
+});
+
+test("the label under the panel is drawn, in the palette colour", async ({ page }) => {
+  await page.goto("panel/");
+  const c = await page.locator("#device ~ span.small, .devwrap ~ * span.small, span.small", { hasText: "Сзади ещё выключатель POWER" }).first().evaluate(e => getComputedStyle(e).color);
+  expect(c).toBe("rgb(154, 163, 178)");
+});

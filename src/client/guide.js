@@ -417,7 +417,7 @@ function placeFocus(n,scroll){const det=document.querySelector(`details[data-n="
 host.addEventListener("change",e=>{const cb=e.target.closest("input[type=checkbox][data-k]");if(!cb)return;
  {const fd0=cb.closest("details.focusmode"),n0=cb.closest("details").dataset.n;if(cb.checked&&fd0&&cb.closest("li.cur")){const l0=lessonByN(n0),si=+cb.closest("li").dataset.si,rest=act(l0).filter(x=>x!==si&&!done[n0+"-"+x]);if(!rest.length){cb.checked=false;const nb=fd0.querySelector(".focusbar [data-fnext]");if(nb)nb.click();return}}}
  setStep(cb.dataset.k,cb.checked);cb.closest("li").classList.toggle("on",cb.checked);refreshLesson(cb.closest("details").dataset.n);
- const fd=cb.closest("details.focusmode");if(cb.checked&&fd&&cb.closest("li.cur")){const nb=fd.querySelector("[data-fnext]");if(nb){nb.click();const nf=document.querySelector(`details[data-n="${fd.dataset.n}"] [data-fnext]`)||document.querySelector(`details[data-n="${fd.dataset.n}"] .nextles a`);if(nf)nf.focus({preventScroll:true})}}});
+ const fd=cb.closest("details.focusmode");if(cb.checked&&fd&&cb.closest("li.cur")){const nb=fd.querySelector("[data-fnext]");if(nb){nb.click();const nf=document.querySelector(`details[data-n="${fd.dataset.n}"] [data-fnext]`)||document.querySelector(".lessonnav a[rel=next]")||document.querySelector(`details[data-n="${fd.dataset.n}"] .nextles a`);if(nf)nf.focus({preventScroll:true})}}});
 host.addEventListener("click",e=>{
  const f=e.target.closest("[data-focus]");if(f){const n=f.dataset.focus,l=lessonByN(n);
   if(focus[n]!=null){delete focus[n];fullPref[n]=1}else{delete fullPref[n];const a=act(l);const i=a.find(k=>!done[n+"-"+k]);focus[n]=i==null?a[0]:i}saveFocus();store.set("p6full",fullPref);
@@ -439,7 +439,7 @@ host.addEventListener("click",e=>{
     det.querySelector("ol.steps").insertAdjacentHTML("afterend",`<div class="verify sesend" role="group" aria-labelledby="vh_${n}"><span class="lcd" aria-hidden="true">PAUS</span><h3 id="vh_${n}" tabindex="-1">Занятие ${pn} из ${sp.length+1} готово</h3><p>Можно остановиться: отметки сохранены, в следующий раз урок откроется на занятии ${pn+1}. Паттерн на приборе сохраняй сам: ${fmt("[SHIFT] + [TIE · WRITE]")}.</p><p class="earrow"><button type="button" class="btn primary" data-sesnext="${n}">Начать занятие ${pn+1} <span aria-hidden="true">→</span></button></p></div>`);
     const h=det.querySelector(".verify h3");if(h)h.focus();announce(`Занятие ${pn} готово`);return}
    placeFocus(n,true)}else{delete focus[n];saveFocus();const det=document.querySelector(`details[data-n="${n}"]`);det.outerHTML=lessonHTML(l,true);
-   const nd=document.querySelector(`details[data-n="${n}"]`);const nl=nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
+   const nd=document.querySelector(`details[data-n="${n}"]`);const nl=document.querySelector(".lessonnav a[rel=next]")||nd.querySelector(".nextles a");if(nl){nl.scrollIntoView({block:"center",behavior:RM()?"auto":"smooth"});nl.focus({preventScroll:true})}
    const lcd=document.getElementById("lcdHero"),was=lcd.textContent;lcd.textContent="donE";setTimeout(()=>{if(lcd.textContent==="donE")lcd.textContent=was},2600)}return}
  const sn=e.target.closest("[data-sesnext]");if(sn){const n=sn.dataset.sesnext,det=document.querySelector(`details[data-n="${n}"]`);det.classList.remove("verifying");const v=det.querySelector(".verify");if(v)v.remove();placeFocus(n,true);const g=det.querySelector("[data-fnext]");if(g)g.focus({preventScroll:true});return}
  const ts=e.target.closest("[data-tosteps]");if(ts){const det=ts.closest("details.lesson"),ol=det&&det.querySelector("ol.steps"),i=ol&&ol.querySelector("li input");if(ol){ol.firstElementChild.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});if(i)i.focus({preventScroll:true})}return}
@@ -606,7 +606,7 @@ function initPage(){
   if(br)renderBranch(br);
   const cur=document.querySelector('nav.tabs a[aria-current]:not([aria-current="false"])');if(cur){const w=cur.parentElement;w.scrollLeft=Math.max(0,cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2)}
   fixLinks(document);
-  {const m=location.hash.match(/^#(ctl|mq)-(.+)$/);const v=m&&decodeURIComponent(m[2]);
+  {const m=location.hash.match(/^#(ctl|mq)-(.+)$/);let v=null;try{v=m&&decodeURIComponent(m[2])}catch(e){}
    if(m&&m[1]==="ctl"&&document.getElementById("device")&&findCtrl(v)){curCtrl=v;renderDevice();showCtrl(v)}
    const q=document.getElementById("mq");if(m&&m[1]==="mq"&&q){q.value=v;renderMenus(v)}}
   const lh=document.getElementById("lessonHost");
