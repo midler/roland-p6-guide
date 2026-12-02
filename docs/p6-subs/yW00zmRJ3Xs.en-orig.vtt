@@ -1,0 +1,1712 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.240 --> 00:00:02.230 align:start position:0%
+ 
+What's<00:00:00.480><c> up</c><00:00:00.719><c> y'all?</c><00:00:01.199><c> In</c><00:00:01.439><c> this</c><00:00:01.600><c> video,</c><00:00:01.920><c> I'll</c><00:00:02.159><c> go</c>
+
+00:00:02.230 --> 00:00:02.240 align:start position:0%
+What's up y'all? In this video, I'll go
+ 
+
+00:00:02.240 --> 00:00:04.470 align:start position:0%
+What's up y'all? In this video, I'll go
+over<00:00:02.480><c> an</c><00:00:02.800><c> interesting</c><00:00:03.280><c> looper</c><00:00:03.760><c> workflow</c><00:00:04.240><c> that</c>
+
+00:00:04.470 --> 00:00:04.480 align:start position:0%
+over an interesting looper workflow that
+ 
+
+00:00:04.480 --> 00:00:07.349 align:start position:0%
+over an interesting looper workflow that
+you<00:00:04.640><c> can</c><00:00:04.720><c> use</c><00:00:04.880><c> on</c><00:00:05.040><c> the</c><00:00:05.120><c> Roland</c><00:00:05.600><c> P6.</c><00:00:06.480><c> So,</c><00:00:06.640><c> the</c><00:00:06.799><c> P6</c>
+
+00:00:07.349 --> 00:00:07.359 align:start position:0%
+you can use on the Roland P6. So, the P6
+ 
+
+00:00:07.359 --> 00:00:09.030 align:start position:0%
+you can use on the Roland P6. So, the P6
+doesn't<00:00:07.600><c> have</c><00:00:07.680><c> a</c><00:00:07.839><c> dedicated</c><00:00:08.320><c> looper</c><00:00:08.720><c> like</c><00:00:08.880><c> on</c>
+
+00:00:09.030 --> 00:00:09.040 align:start position:0%
+doesn't have a dedicated looper like on
+ 
+
+00:00:09.040 --> 00:00:11.749 align:start position:0%
+doesn't have a dedicated looper like on
+the<00:00:09.120><c> SP</c><00:00:09.519><c> 404</c><00:00:10.000><c> Mark</c><00:00:10.160><c> II,</c><00:00:10.880><c> but</c><00:00:11.040><c> you</c><00:00:11.200><c> can</c><00:00:11.360><c> use</c><00:00:11.519><c> the</c>
+
+00:00:11.749 --> 00:00:11.759 align:start position:0%
+the SP 404 Mark II, but you can use the
+ 
+
+00:00:11.759 --> 00:00:14.390 align:start position:0%
+the SP 404 Mark II, but you can use the
+delay<00:00:12.080><c> effect</c><00:00:12.639><c> to</c><00:00:12.960><c> create</c><00:00:13.200><c> a</c><00:00:13.519><c> loop</c><00:00:13.840><c> buffer,</c>
+
+00:00:14.390 --> 00:00:14.400 align:start position:0%
+delay effect to create a loop buffer,
+ 
+
+00:00:14.400 --> 00:00:16.790 align:start position:0%
+delay effect to create a loop buffer,
+which<00:00:14.639><c> you</c><00:00:14.799><c> can</c><00:00:14.960><c> then</c><00:00:15.200><c> sample</c><00:00:15.920><c> or</c><00:00:16.240><c> add</c><00:00:16.480><c> more</c>
+
+00:00:16.790 --> 00:00:16.800 align:start position:0%
+which you can then sample or add more
+ 
+
+00:00:16.800 --> 00:00:19.830 align:start position:0%
+which you can then sample or add more
+layers<00:00:17.039><c> to.</c><00:00:17.920><c> So,</c><00:00:18.160><c> let's</c><00:00:18.400><c> check</c><00:00:18.560><c> it</c><00:00:18.720><c> out.</c><00:00:19.600><c> The</c>
+
+00:00:19.830 --> 00:00:19.840 align:start position:0%
+layers to. So, let's check it out. The
+ 
+
+00:00:19.840 --> 00:00:21.429 align:start position:0%
+layers to. So, let's check it out. The
+way<00:00:19.920><c> this</c><00:00:20.160><c> works</c><00:00:20.320><c> is</c><00:00:20.560><c> by</c><00:00:20.720><c> using</c><00:00:20.880><c> the</c><00:00:21.119><c> delay</c>
+
+00:00:21.429 --> 00:00:21.439 align:start position:0%
+way this works is by using the delay
+ 
+
+00:00:21.439 --> 00:00:23.990 align:start position:0%
+way this works is by using the delay
+effect<00:00:22.000><c> and</c><00:00:22.320><c> maxing</c><00:00:22.640><c> out</c><00:00:22.800><c> the</c><00:00:23.039><c> feedback</c><00:00:23.760><c> and</c>
+
+00:00:23.990 --> 00:00:24.000 align:start position:0%
+effect and maxing out the feedback and
+ 
+
+00:00:24.000 --> 00:00:25.990 align:start position:0%
+effect and maxing out the feedback and
+the<00:00:24.160><c> level</c><00:00:24.480><c> parameters</c>
+
+00:00:25.990 --> 00:00:26.000 align:start position:0%
+the level parameters
+ 
+
+00:00:26.000 --> 00:00:27.830 align:start position:0%
+the level parameters
+and<00:00:26.240><c> then</c><00:00:26.400><c> setting</c><00:00:26.720><c> the</c><00:00:26.880><c> sync</c><00:00:27.119><c> parameter</c><00:00:27.599><c> to</c>
+
+00:00:27.830 --> 00:00:27.840 align:start position:0%
+and then setting the sync parameter to
+ 
+
+00:00:27.840 --> 00:00:29.669 align:start position:0%
+and then setting the sync parameter to
+one<00:00:28.000><c> over</c><00:00:28.240><c> one.</c><00:00:28.960><c> Now,</c><00:00:29.119><c> when</c><00:00:29.359><c> you</c><00:00:29.439><c> have</c><00:00:29.519><c> the</c>
+
+00:00:29.669 --> 00:00:29.679 align:start position:0%
+one over one. Now, when you have the
+ 
+
+00:00:29.679 --> 00:00:31.669 align:start position:0%
+one over one. Now, when you have the
+effect<00:00:30.000><c> active,</c><00:00:30.560><c> any</c><00:00:30.800><c> sounds</c><00:00:31.119><c> you</c><00:00:31.279><c> play</c><00:00:31.519><c> will</c>
+
+00:00:31.669 --> 00:00:31.679 align:start position:0%
+effect active, any sounds you play will
+ 
+
+00:00:31.679 --> 00:00:33.670 align:start position:0%
+effect active, any sounds you play will
+be<00:00:31.840><c> recorded</c><00:00:32.239><c> into</c><00:00:32.480><c> the</c><00:00:32.640><c> delay</c><00:00:32.960><c> buffer</c><00:00:33.440><c> and</c>
+
+00:00:33.670 --> 00:00:33.680 align:start position:0%
+be recorded into the delay buffer and
+ 
+
+00:00:33.680 --> 00:00:35.670 align:start position:0%
+be recorded into the delay buffer and
+will<00:00:33.920><c> play</c><00:00:34.079><c> back</c><00:00:34.320><c> in</c><00:00:34.480><c> an</c><00:00:34.640><c> endless</c><00:00:35.200><c> one</c><00:00:35.440><c> bar</c>
+
+00:00:35.670 --> 00:00:35.680 align:start position:0%
+will play back in an endless one bar
+ 
+
+00:00:35.680 --> 00:00:37.110 align:start position:0%
+will play back in an endless one bar
+loop.<00:00:36.079><c> So,</c><00:00:36.239><c> let's</c><00:00:36.399><c> go</c><00:00:36.559><c> through</c><00:00:36.719><c> building</c><00:00:36.960><c> a</c>
+
+00:00:37.110 --> 00:00:37.120 align:start position:0%
+loop. So, let's go through building a
+ 
+
+00:00:37.120 --> 00:00:38.630 align:start position:0%
+loop. So, let's go through building a
+beat<00:00:37.360><c> with</c><00:00:37.520><c> this</c><00:00:37.680><c> technique,</c><00:00:38.239><c> starting</c><00:00:38.480><c> with</c>
+
+00:00:38.630 --> 00:00:38.640 align:start position:0%
+beat with this technique, starting with
+ 
+
+00:00:38.640 --> 00:00:40.389 align:start position:0%
+beat with this technique, starting with
+the<00:00:38.800><c> rhythm</c><00:00:39.120><c> section.</c><00:00:39.840><c> When</c><00:00:40.000><c> you're</c><00:00:40.160><c> starting</c>
+
+00:00:40.389 --> 00:00:40.399 align:start position:0%
+the rhythm section. When you're starting
+ 
+
+00:00:40.399 --> 00:00:42.069 align:start position:0%
+the rhythm section. When you're starting
+with<00:00:40.480><c> a</c><00:00:40.640><c> blank</c><00:00:40.960><c> slate,</c><00:00:41.360><c> it</c><00:00:41.520><c> helps</c><00:00:41.680><c> to</c><00:00:41.840><c> turn</c><00:00:41.920><c> the</c>
+
+00:00:42.069 --> 00:00:42.079 align:start position:0%
+with a blank slate, it helps to turn the
+ 
+
+00:00:42.079 --> 00:00:43.750 align:start position:0%
+with a blank slate, it helps to turn the
+metronome<00:00:42.559><c> on</c><00:00:42.800><c> so</c><00:00:42.960><c> you</c><00:00:43.120><c> know</c><00:00:43.200><c> where</c><00:00:43.440><c> you're</c><00:00:43.600><c> at</c>
+
+00:00:43.750 --> 00:00:43.760 align:start position:0%
+metronome on so you know where you're at
+ 
+
+00:00:43.760 --> 00:00:45.590 align:start position:0%
+metronome on so you know where you're at
+in<00:00:43.920><c> the</c><00:00:44.079><c> loop.</c><00:00:44.480><c> The</c><00:00:44.640><c> shortcut</c><00:00:45.040><c> to</c><00:00:45.200><c> turn</c><00:00:45.280><c> on</c><00:00:45.440><c> the</c>
+
+00:00:45.590 --> 00:00:45.600 align:start position:0%
+in the loop. The shortcut to turn on the
+ 
+
+00:00:45.600 --> 00:00:47.510 align:start position:0%
+in the loop. The shortcut to turn on the
+metronome<00:00:46.079><c> is</c><00:00:46.320><c> holding</c><00:00:46.640><c> pattern</c><00:00:47.039><c> and</c><00:00:47.280><c> then</c>
+
+00:00:47.510 --> 00:00:47.520 align:start position:0%
+metronome is holding pattern and then
+ 
+
+00:00:47.520 --> 00:00:49.750 align:start position:0%
+metronome is holding pattern and then
+pressing<00:00:47.840><c> record.</c><00:00:48.879><c> So,</c><00:00:49.120><c> let's</c><00:00:49.280><c> add</c><00:00:49.440><c> in</c><00:00:49.600><c> some</c>
+
+00:00:49.750 --> 00:00:49.760 align:start position:0%
+pressing record. So, let's add in some
+ 
+
+00:00:49.760 --> 00:00:51.670 align:start position:0%
+pressing record. So, let's add in some
+drums.<00:00:50.399><c> I</c><00:00:50.559><c> just</c><00:00:50.719><c> need</c><00:00:50.800><c> to</c><00:00:50.960><c> press</c><00:00:51.120><c> the</c><00:00:51.280><c> delay</c>
+
+00:00:51.670 --> 00:00:51.680 align:start position:0%
+drums. I just need to press the delay
+ 
+
+00:00:51.680 --> 00:00:53.430 align:start position:0%
+drums. I just need to press the delay
+button.<00:00:52.239><c> And</c><00:00:52.399><c> now</c><00:00:52.559><c> what</c><00:00:52.719><c> I</c><00:00:52.879><c> play</c><00:00:53.039><c> will</c><00:00:53.280><c> get</c>
+
+00:00:53.430 --> 00:00:53.440 align:start position:0%
+button. And now what I play will get
+ 
+
+00:00:53.440 --> 00:01:01.029 align:start position:0%
+button. And now what I play will get
+recorded<00:00:53.760><c> into</c><00:00:54.000><c> the</c><00:00:54.160><c> buffer.</c>
+
+00:01:01.029 --> 00:01:01.039 align:start position:0%
+ 
+ 
+
+00:01:01.039 --> 00:01:02.790 align:start position:0%
+ 
+An<00:01:01.359><c> important</c><00:01:01.600><c> part</c><00:01:01.760><c> of</c><00:01:01.920><c> this</c><00:01:02.079><c> workflow</c><00:01:02.559><c> is</c>
+
+00:01:02.790 --> 00:01:02.800 align:start position:0%
+An important part of this workflow is
+ 
+
+00:01:02.800 --> 00:01:04.789 align:start position:0%
+An important part of this workflow is
+disabling<00:01:03.359><c> the</c><00:01:03.520><c> delay</c><00:01:03.920><c> effect,</c><00:01:04.400><c> which</c><00:01:04.559><c> will</c>
+
+00:01:04.789 --> 00:01:04.799 align:start position:0%
+disabling the delay effect, which will
+ 
+
+00:01:04.799 --> 00:01:06.230 align:start position:0%
+disabling the delay effect, which will
+make<00:01:04.879><c> it</c><00:01:05.040><c> so</c><00:01:05.119><c> your</c><00:01:05.280><c> notes</c><00:01:05.600><c> don't</c><00:01:05.760><c> get</c><00:01:05.920><c> added</c><00:01:06.159><c> to</c>
+
+00:01:06.230 --> 00:01:06.240 align:start position:0%
+make it so your notes don't get added to
+ 
+
+00:01:06.240 --> 00:01:07.910 align:start position:0%
+make it so your notes don't get added to
+the<00:01:06.400><c> delay</c><00:01:06.720><c> buffer.</c><00:01:07.200><c> So,</c><00:01:07.360><c> it's</c><00:01:07.520><c> a</c><00:01:07.680><c> way</c><00:01:07.760><c> to</c>
+
+00:01:07.910 --> 00:01:07.920 align:start position:0%
+the delay buffer. So, it's a way to
+ 
+
+00:01:07.920 --> 00:01:10.149 align:start position:0%
+the delay buffer. So, it's a way to
+audition<00:01:08.400><c> sounds</c><00:01:08.799><c> or</c><00:01:09.040><c> rehearse</c><00:01:09.439><c> your</c><00:01:09.600><c> groove</c>
+
+00:01:10.149 --> 00:01:10.159 align:start position:0%
+audition sounds or rehearse your groove
+ 
+
+00:01:10.159 --> 00:01:12.070 align:start position:0%
+audition sounds or rehearse your groove
+without<00:01:10.560><c> overwriting</c><00:01:11.040><c> the</c><00:01:11.200><c> delay</c><00:01:11.520><c> buffer.</c>
+
+00:01:12.070 --> 00:01:12.080 align:start position:0%
+without overwriting the delay buffer.
+ 
+
+00:01:12.080 --> 00:01:13.190 align:start position:0%
+without overwriting the delay buffer.
+Then,<00:01:12.320><c> when</c><00:01:12.479><c> you're</c><00:01:12.560><c> ready</c><00:01:12.720><c> to</c><00:01:12.880><c> add</c><00:01:13.040><c> your</c>
+
+00:01:13.190 --> 00:01:13.200 align:start position:0%
+Then, when you're ready to add your
+ 
+
+00:01:13.200 --> 00:01:14.950 align:start position:0%
+Then, when you're ready to add your
+notes<00:01:13.439><c> to</c><00:01:13.600><c> the</c><00:01:13.680><c> buffer,</c><00:01:14.159><c> you</c><00:01:14.320><c> press</c><00:01:14.479><c> the</c><00:01:14.640><c> delay</c>
+
+00:01:14.950 --> 00:01:14.960 align:start position:0%
+notes to the buffer, you press the delay
+ 
+
+00:01:14.960 --> 00:01:22.710 align:start position:0%
+notes to the buffer, you press the delay
+button<00:01:15.280><c> and</c><00:01:15.520><c> jam</c><00:01:15.760><c> along.</c>
+
+00:01:22.710 --> 00:01:22.720 align:start position:0%
+ 
+ 
+
+00:01:22.720 --> 00:01:24.230 align:start position:0%
+ 
+Although,<00:01:23.040><c> I</c><00:01:23.200><c> messed</c><00:01:23.439><c> up</c><00:01:23.520><c> with</c><00:01:23.680><c> this</c><00:01:23.840><c> take.</c>
+
+00:01:24.230 --> 00:01:24.240 align:start position:0%
+Although, I messed up with this take.
+ 
+
+00:01:24.240 --> 00:01:25.749 align:start position:0%
+Although, I messed up with this take.
+And<00:01:24.400><c> unfortunately,</c><00:01:24.960><c> there's</c><00:01:25.200><c> no</c><00:01:25.360><c> undo</c>
+
+00:01:25.749 --> 00:01:25.759 align:start position:0%
+And unfortunately, there's no undo
+ 
+
+00:01:25.759 --> 00:01:27.270 align:start position:0%
+And unfortunately, there's no undo
+button.<00:01:26.240><c> You</c><00:01:26.400><c> just</c><00:01:26.560><c> have</c><00:01:26.640><c> to</c><00:01:26.799><c> start</c><00:01:26.960><c> over</c><00:01:27.119><c> with</c>
+
+00:01:27.270 --> 00:01:27.280 align:start position:0%
+button. You just have to start over with
+ 
+
+00:01:27.280 --> 00:01:28.950 align:start position:0%
+button. You just have to start over with
+an<00:01:27.520><c> empty</c><00:01:27.759><c> delay</c><00:01:28.000><c> buffer.</c><00:01:28.560><c> And</c><00:01:28.720><c> you</c><00:01:28.880><c> can</c>
+
+00:01:28.950 --> 00:01:28.960 align:start position:0%
+an empty delay buffer. And you can
+ 
+
+00:01:28.960 --> 00:01:30.550 align:start position:0%
+an empty delay buffer. And you can
+quickly<00:01:29.360><c> erase</c><00:01:29.600><c> the</c><00:01:29.759><c> delay</c><00:01:30.000><c> buffer</c><00:01:30.400><c> by</c>
+
+00:01:30.550 --> 00:01:30.560 align:start position:0%
+quickly erase the delay buffer by
+ 
+
+00:01:30.560 --> 00:01:32.469 align:start position:0%
+quickly erase the delay buffer by
+enabling<00:01:31.040><c> and</c><00:01:31.200><c> then</c><00:01:31.439><c> disabling</c><00:01:32.000><c> any</c><00:01:32.240><c> other</c>
+
+00:01:32.469 --> 00:01:32.479 align:start position:0%
+enabling and then disabling any other
+ 
+
+00:01:32.479 --> 00:01:57.360 align:start position:0%
+enabling and then disabling any other
+effect.<00:01:33.520><c> Okay,</c><00:01:33.840><c> let's</c><00:01:34.079><c> try</c><00:01:34.240><c> that</c><00:01:34.479><c> again.</c>
+
+00:01:57.360 --> 00:01:57.370 align:start position:0%
+ 
+ 
+
+00:01:57.370 --> 00:02:03.749 align:start position:0%
+ 
+[Music]
+
+00:02:03.749 --> 00:02:03.759 align:start position:0%
+[Music]
+ 
+
+00:02:03.759 --> 00:02:05.510 align:start position:0%
+[Music]
+The<00:02:04.000><c> P6</c><00:02:04.479><c> doesn't</c><00:02:04.640><c> have</c><00:02:04.799><c> any</c><00:02:04.960><c> velocity</c>
+
+00:02:05.510 --> 00:02:05.520 align:start position:0%
+The P6 doesn't have any velocity
+ 
+
+00:02:05.520 --> 00:02:07.109 align:start position:0%
+The P6 doesn't have any velocity
+sensitive<00:02:05.920><c> buttons,</c><00:02:06.399><c> but</c><00:02:06.560><c> you</c><00:02:06.719><c> can</c><00:02:06.880><c> reduce</c>
+
+00:02:07.109 --> 00:02:07.119 align:start position:0%
+sensitive buttons, but you can reduce
+ 
+
+00:02:07.119 --> 00:02:08.630 align:start position:0%
+sensitive buttons, but you can reduce
+the<00:02:07.280><c> volume</c><00:02:07.520><c> of</c><00:02:07.680><c> the</c><00:02:07.840><c> sounds</c><00:02:08.080><c> you</c><00:02:08.239><c> add</c><00:02:08.399><c> to</c><00:02:08.560><c> the</c>
+
+00:02:08.630 --> 00:02:08.640 align:start position:0%
+the volume of the sounds you add to the
+ 
+
+00:02:08.640 --> 00:02:10.710 align:start position:0%
+the volume of the sounds you add to the
+buffer<00:02:09.119><c> by</c><00:02:09.440><c> adjusting</c><00:02:09.840><c> the</c><00:02:10.000><c> level</c><00:02:10.319><c> knob</c><00:02:10.560><c> of</c>
+
+00:02:10.710 --> 00:02:10.720 align:start position:0%
+buffer by adjusting the level knob of
+ 
+
+00:02:10.720 --> 00:02:12.790 align:start position:0%
+buffer by adjusting the level knob of
+the<00:02:10.879><c> pads</c><00:02:11.200><c> you're</c><00:02:11.440><c> playing,</c><00:02:12.239><c> which</c><00:02:12.400><c> is</c><00:02:12.480><c> a</c><00:02:12.640><c> good</c>
+
+00:02:12.790 --> 00:02:12.800 align:start position:0%
+the pads you're playing, which is a good
+ 
+
+00:02:12.800 --> 00:02:15.490 align:start position:0%
+the pads you're playing, which is a good
+tactic<00:02:13.120><c> for</c><00:02:13.280><c> adding</c><00:02:13.520><c> ghost</c><00:02:13.840><c> notes.</c>
+
+00:02:15.490 --> 00:02:15.500 align:start position:0%
+tactic for adding ghost notes.
+ 
+
+00:02:15.500 --> 00:02:26.150 align:start position:0%
+tactic for adding ghost notes.
+[Music]
+
+00:02:26.150 --> 00:02:26.160 align:start position:0%
+[Music]
+ 
+
+00:02:26.160 --> 00:02:27.670 align:start position:0%
+[Music]
+When<00:02:26.319><c> you're</c><00:02:26.480><c> ready</c><00:02:26.640><c> to</c><00:02:26.800><c> capture</c><00:02:27.040><c> the</c><00:02:27.200><c> loop,</c>
+
+00:02:27.670 --> 00:02:27.680 align:start position:0%
+When you're ready to capture the loop,
+ 
+
+00:02:27.680 --> 00:02:29.670 align:start position:0%
+When you're ready to capture the loop,
+press<00:02:27.920><c> the</c><00:02:28.080><c> sampling</c><00:02:28.480><c> button,</c><00:02:29.040><c> then</c><00:02:29.280><c> select</c><00:02:29.520><c> a</c>
+
+00:02:29.670 --> 00:02:29.680 align:start position:0%
+press the sampling button, then select a
+ 
+
+00:02:29.680 --> 00:02:31.830 align:start position:0%
+press the sampling button, then select a
+blank<00:02:30.000><c> pad.</c><00:02:30.879><c> There's</c><00:02:31.040><c> not</c><00:02:31.200><c> a</c><00:02:31.360><c> simple</c><00:02:31.599><c> way</c><00:02:31.680><c> to</c>
+
+00:02:31.830 --> 00:02:31.840 align:start position:0%
+blank pad. There's not a simple way to
+ 
+
+00:02:31.840 --> 00:02:33.430 align:start position:0%
+blank pad. There's not a simple way to
+capture<00:02:32.160><c> the</c><00:02:32.319><c> loop</c><00:02:32.480><c> at</c><00:02:32.720><c> the</c><00:02:32.800><c> exact</c><00:02:33.120><c> start</c><00:02:33.280><c> of</c>
+
+00:02:33.430 --> 00:02:33.440 align:start position:0%
+capture the loop at the exact start of
+ 
+
+00:02:33.440 --> 00:02:35.030 align:start position:0%
+capture the loop at the exact start of
+the<00:02:33.599><c> pattern,</c><00:02:34.239><c> but</c><00:02:34.480><c> there</c><00:02:34.640><c> are</c><00:02:34.720><c> a</c><00:02:34.879><c> few</c>
+
+00:02:35.030 --> 00:02:35.040 align:start position:0%
+the pattern, but there are a few
+ 
+
+00:02:35.040 --> 00:02:37.110 align:start position:0%
+the pattern, but there are a few
+somewhat<00:02:35.360><c> reliable</c><00:02:35.840><c> methods.</c><00:02:36.720><c> The</c><00:02:36.879><c> first</c>
+
+00:02:37.110 --> 00:02:37.120 align:start position:0%
+somewhat reliable methods. The first
+ 
+
+00:02:37.120 --> 00:02:38.710 align:start position:0%
+somewhat reliable methods. The first
+method<00:02:37.360><c> is</c><00:02:37.599><c> recording</c><00:02:37.920><c> your</c><00:02:38.160><c> loop</c><00:02:38.400><c> playing</c>
+
+00:02:38.710 --> 00:02:38.720 align:start position:0%
+method is recording your loop playing
+ 
+
+00:02:38.720 --> 00:02:40.710 align:start position:0%
+method is recording your loop playing
+twice,<00:02:39.360><c> so</c><00:02:39.599><c> I'll</c><00:02:39.760><c> turn</c><00:02:39.920><c> the</c><00:02:40.080><c> start</c><00:02:40.239><c> knob</c><00:02:40.560><c> and</c>
+
+00:02:40.710 --> 00:02:40.720 align:start position:0%
+twice, so I'll turn the start knob and
+ 
+
+00:02:40.720 --> 00:02:42.790 align:start position:0%
+twice, so I'll turn the start knob and
+set<00:02:40.879><c> this</c><00:02:41.040><c> to</c><00:02:41.200><c> two</c><00:02:41.440><c> bars.</c><00:02:42.160><c> If</c><00:02:42.400><c> it</c><00:02:42.560><c> doesn't</c><00:02:42.640><c> let</c>
+
+00:02:42.790 --> 00:02:42.800 align:start position:0%
+set this to two bars. If it doesn't let
+ 
+
+00:02:42.800 --> 00:02:44.229 align:start position:0%
+set this to two bars. If it doesn't let
+you<00:02:42.959><c> set</c><00:02:43.040><c> it</c><00:02:43.200><c> to</c><00:02:43.360><c> two,</c><00:02:43.680><c> you</c><00:02:43.840><c> might</c><00:02:44.000><c> need</c><00:02:44.080><c> to</c>
+
+00:02:44.229 --> 00:02:44.239 align:start position:0%
+you set it to two, you might need to
+ 
+
+00:02:44.239 --> 00:02:45.990 align:start position:0%
+you set it to two, you might need to
+change<00:02:44.400><c> the</c><00:02:44.640><c> recording</c><00:02:44.959><c> to</c><00:02:45.200><c> mono</c><00:02:45.519><c> by</c><00:02:45.760><c> turning</c>
+
+00:02:45.990 --> 00:02:46.000 align:start position:0%
+change the recording to mono by turning
+ 
+
+00:02:46.000 --> 00:02:48.390 align:start position:0%
+change the recording to mono by turning
+the<00:02:46.160><c> pitch</c><00:02:46.400><c> knob</c>
+
+00:02:48.390 --> 00:02:48.400 align:start position:0%
+the pitch knob
+ 
+
+00:02:48.400 --> 00:02:50.070 align:start position:0%
+the pitch knob
+or<00:02:48.640><c> reduce</c><00:02:48.959><c> the</c><00:02:49.120><c> sample</c><00:02:49.440><c> rate</c><00:02:49.599><c> by</c><00:02:49.840><c> pressing</c>
+
+00:02:50.070 --> 00:02:50.080 align:start position:0%
+or reduce the sample rate by pressing
+ 
+
+00:02:50.080 --> 00:02:52.229 align:start position:0%
+or reduce the sample rate by pressing
+the<00:02:50.160><c> lowfi</c><00:02:50.720><c> button</c><00:02:51.120><c> to</c><00:02:51.440><c> have</c><00:02:51.599><c> more</c><00:02:51.840><c> recording</c>
+
+00:02:52.229 --> 00:02:52.239 align:start position:0%
+the lowfi button to have more recording
+ 
+
+00:02:52.239 --> 00:02:54.470 align:start position:0%
+the lowfi button to have more recording
+time.<00:02:53.120><c> And</c><00:02:53.360><c> I'll</c><00:02:53.519><c> turn</c><00:02:53.680><c> the</c><00:02:53.840><c> end</c><00:02:54.080><c> knob</c><00:02:54.319><c> to</c>
+
+00:02:54.470 --> 00:02:54.480 align:start position:0%
+time. And I'll turn the end knob to
+ 
+
+00:02:54.480 --> 00:02:56.390 align:start position:0%
+time. And I'll turn the end knob to
+change<00:02:54.640><c> the</c><00:02:54.879><c> recording</c><00:02:55.200><c> type</c><00:02:55.519><c> to</c><00:02:55.840><c> trigger</c>
+
+00:02:56.390 --> 00:02:56.400 align:start position:0%
+change the recording type to trigger
+ 
+
+00:02:56.400 --> 00:02:58.630 align:start position:0%
+change the recording type to trigger
+off.
+
+00:02:58.630 --> 00:02:58.640 align:start position:0%
+off.
+ 
+
+00:02:58.640 --> 00:03:00.150 align:start position:0%
+off.
+Since<00:02:58.879><c> it</c><00:02:59.120><c> doesn't</c><00:02:59.280><c> matter</c><00:02:59.440><c> when</c><00:02:59.680><c> I</c><00:02:59.840><c> start</c><00:03:00.000><c> the</c>
+
+00:03:00.150 --> 00:03:00.160 align:start position:0%
+Since it doesn't matter when I start the
+ 
+
+00:03:00.160 --> 00:03:01.509 align:start position:0%
+Since it doesn't matter when I start the
+recording<00:03:00.560><c> because</c><00:03:00.800><c> the</c><00:03:00.959><c> loop</c><00:03:01.200><c> will</c><00:03:01.360><c> play</c>
+
+00:03:01.509 --> 00:03:01.519 align:start position:0%
+recording because the loop will play
+ 
+
+00:03:01.519 --> 00:03:03.190 align:start position:0%
+recording because the loop will play
+twice,<00:03:02.000><c> I'll</c><00:03:02.239><c> just</c><00:03:02.400><c> press</c><00:03:02.560><c> the</c><00:03:02.720><c> sampling</c>
+
+00:03:03.190 --> 00:03:03.200 align:start position:0%
+twice, I'll just press the sampling
+ 
+
+00:03:03.200 --> 00:03:11.589 align:start position:0%
+twice, I'll just press the sampling
+button<00:03:03.440><c> and</c><00:03:03.680><c> start</c><00:03:03.840><c> the</c><00:03:04.080><c> recording.</c>
+
+00:03:11.589 --> 00:03:11.599 align:start position:0%
+ 
+ 
+
+00:03:11.599 --> 00:03:13.509 align:start position:0%
+ 
+Once<00:03:11.920><c> the</c><00:03:12.080><c> recording</c><00:03:12.480><c> finishes,</c><00:03:13.040><c> the</c><00:03:13.200><c> buffer</c>
+
+00:03:13.509 --> 00:03:13.519 align:start position:0%
+Once the recording finishes, the buffer
+ 
+
+00:03:13.519 --> 00:03:15.030 align:start position:0%
+Once the recording finishes, the buffer
+will<00:03:13.680><c> still</c><00:03:13.840><c> be</c><00:03:14.000><c> playing,</c><00:03:14.400><c> so</c><00:03:14.560><c> you</c><00:03:14.720><c> have</c><00:03:14.879><c> to</c>
+
+00:03:15.030 --> 00:03:15.040 align:start position:0%
+will still be playing, so you have to
+ 
+
+00:03:15.040 --> 00:03:16.949 align:start position:0%
+will still be playing, so you have to
+enable<00:03:15.360><c> and</c><00:03:15.599><c> then</c><00:03:15.760><c> disable</c><00:03:16.239><c> any</c><00:03:16.480><c> other</c><00:03:16.720><c> effect</c>
+
+00:03:16.949 --> 00:03:16.959 align:start position:0%
+enable and then disable any other effect
+ 
+
+00:03:16.959 --> 00:03:20.149 align:start position:0%
+enable and then disable any other effect
+to<00:03:17.200><c> clear</c><00:03:17.360><c> the</c><00:03:17.519><c> buffer.</c>
+
+00:03:20.149 --> 00:03:20.159 align:start position:0%
+to clear the buffer.
+ 
+
+00:03:20.159 --> 00:03:21.750 align:start position:0%
+to clear the buffer.
+And<00:03:20.319><c> now</c><00:03:20.480><c> that</c><00:03:20.640><c> the</c><00:03:20.800><c> recording</c><00:03:21.120><c> is</c><00:03:21.280><c> saved,</c><00:03:21.599><c> I</c>
+
+00:03:21.750 --> 00:03:21.760 align:start position:0%
+And now that the recording is saved, I
+ 
+
+00:03:21.760 --> 00:03:23.110 align:start position:0%
+And now that the recording is saved, I
+can<00:03:21.840><c> adjust</c><00:03:22.080><c> the</c><00:03:22.239><c> start</c><00:03:22.480><c> point</c><00:03:22.640><c> to</c><00:03:22.879><c> where</c><00:03:22.959><c> the</c>
+
+00:03:23.110 --> 00:03:23.120 align:start position:0%
+can adjust the start point to where the
+ 
+
+00:03:23.120 --> 00:03:32.470 align:start position:0%
+can adjust the start point to where the
+loop<00:03:23.360><c> starts</c><00:03:23.680><c> by</c><00:03:23.840><c> turning</c><00:03:24.080><c> the</c><00:03:24.319><c> start</c><00:03:24.560><c> knob.</c>
+
+00:03:32.470 --> 00:03:32.480 align:start position:0%
+ 
+ 
+
+00:03:32.480 --> 00:03:33.990 align:start position:0%
+ 
+And<00:03:32.640><c> it's</c><00:03:32.799><c> a</c><00:03:32.959><c> good</c><00:03:33.040><c> idea</c><00:03:33.200><c> to</c><00:03:33.360><c> try</c><00:03:33.519><c> to</c><00:03:33.599><c> dial</c><00:03:33.840><c> in</c>
+
+00:03:33.990 --> 00:03:34.000 align:start position:0%
+And it's a good idea to try to dial in
+ 
+
+00:03:34.000 --> 00:03:35.350 align:start position:0%
+And it's a good idea to try to dial in
+the<00:03:34.080><c> end</c><00:03:34.319><c> point,</c><00:03:34.560><c> too,</c><00:03:34.720><c> in</c><00:03:34.879><c> case</c><00:03:35.040><c> you</c><00:03:35.200><c> want</c><00:03:35.280><c> to</c>
+
+00:03:35.350 --> 00:03:35.360 align:start position:0%
+the end point, too, in case you want to
+ 
+
+00:03:35.360 --> 00:03:37.670 align:start position:0%
+the end point, too, in case you want to
+slice<00:03:35.680><c> the</c><00:03:35.840><c> sample.</c><00:03:36.640><c> So,</c><00:03:36.879><c> I'll</c><00:03:37.040><c> enable</c><00:03:37.360><c> loop</c>
+
+00:03:37.670 --> 00:03:37.680 align:start position:0%
+slice the sample. So, I'll enable loop
+ 
+
+00:03:37.680 --> 00:03:39.589 align:start position:0%
+slice the sample. So, I'll enable loop
+mode<00:03:37.920><c> by</c><00:03:38.159><c> pressing</c><00:03:38.400><c> the</c><00:03:38.560><c> loop</c><00:03:38.799><c> button.</c><00:03:39.440><c> And</c>
+
+00:03:39.589 --> 00:03:39.599 align:start position:0%
+mode by pressing the loop button. And
+ 
+
+00:03:39.599 --> 00:03:41.270 align:start position:0%
+mode by pressing the loop button. And
+now,<00:03:39.760><c> as</c><00:03:40.000><c> the</c><00:03:40.080><c> loop</c><00:03:40.319><c> plays,</c><00:03:40.640><c> I'll</c><00:03:40.879><c> adjust</c><00:03:41.120><c> the</c>
+
+00:03:41.270 --> 00:03:41.280 align:start position:0%
+now, as the loop plays, I'll adjust the
+ 
+
+00:03:41.280 --> 00:03:43.030 align:start position:0%
+now, as the loop plays, I'll adjust the
+end<00:03:41.440><c> point</c><00:03:41.680><c> using</c><00:03:41.840><c> the</c><00:03:42.080><c> end</c><00:03:42.239><c> knob</c><00:03:42.560><c> until</c><00:03:42.799><c> it</c>
+
+00:03:43.030 --> 00:03:43.040 align:start position:0%
+end point using the end knob until it
+ 
+
+00:03:43.040 --> 00:03:59.750 align:start position:0%
+end point using the end knob until it
+sounds<00:03:43.280><c> right.</c>
+
+00:03:59.750 --> 00:03:59.760 align:start position:0%
+ 
+ 
+
+00:03:59.760 --> 00:04:01.030 align:start position:0%
+ 
+Once<00:04:00.000><c> I've</c><00:04:00.159><c> got</c><00:04:00.239><c> the</c><00:04:00.400><c> start</c><00:04:00.560><c> and</c><00:04:00.720><c> the</c><00:04:00.879><c> end</c>
+
+00:04:01.030 --> 00:04:01.040 align:start position:0%
+Once I've got the start and the end
+ 
+
+00:04:01.040 --> 00:04:02.949 align:start position:0%
+Once I've got the start and the end
+point<00:04:01.200><c> dialed</c><00:04:01.519><c> in,</c><00:04:01.760><c> I'll</c><00:04:01.920><c> disable</c><00:04:02.319><c> loop</c><00:04:02.560><c> mode</c>
+
+00:04:02.949 --> 00:04:02.959 align:start position:0%
+point dialed in, I'll disable loop mode
+ 
+
+00:04:02.959 --> 00:04:04.789 align:start position:0%
+point dialed in, I'll disable loop mode
+and<00:04:03.120><c> then</c><00:04:03.360><c> add</c><00:04:03.519><c> a</c><00:04:03.680><c> note</c><00:04:03.920><c> for</c><00:04:04.080><c> this</c><00:04:04.239><c> pad</c><00:04:04.480><c> to</c><00:04:04.640><c> the</c>
+
+00:04:04.789 --> 00:04:04.799 align:start position:0%
+and then add a note for this pad to the
+ 
+
+00:04:04.799 --> 00:04:06.550 align:start position:0%
+and then add a note for this pad to the
+first<00:04:04.959><c> step</c><00:04:05.120><c> of</c><00:04:05.280><c> this</c><00:04:05.439><c> pattern.</c><00:04:06.080><c> And</c><00:04:06.239><c> now</c><00:04:06.400><c> the</c>
+
+00:04:06.550 --> 00:04:06.560 align:start position:0%
+first step of this pattern. And now the
+ 
+
+00:04:06.560 --> 00:04:08.149 align:start position:0%
+first step of this pattern. And now the
+loop<00:04:06.799><c> will</c><00:04:06.959><c> play</c><00:04:07.120><c> in</c><00:04:07.360><c> time</c><00:04:07.519><c> with</c><00:04:07.680><c> the</c><00:04:07.840><c> pattern</c>
+
+00:04:08.149 --> 00:04:08.159 align:start position:0%
+loop will play in time with the pattern
+ 
+
+00:04:08.159 --> 00:04:16.710 align:start position:0%
+loop will play in time with the pattern
+when<00:04:08.400><c> I</c><00:04:08.560><c> press</c><00:04:08.720><c> the</c><00:04:08.879><c> play</c><00:04:09.040><c> button.</c>
+
+00:04:16.710 --> 00:04:16.720 align:start position:0%
+ 
+ 
+
+00:04:16.720 --> 00:04:18.069 align:start position:0%
+ 
+One<00:04:16.959><c> thing</c><00:04:17.040><c> you</c><00:04:17.280><c> need</c><00:04:17.359><c> to</c><00:04:17.519><c> do</c><00:04:17.600><c> after</c><00:04:17.840><c> every</c>
+
+00:04:18.069 --> 00:04:18.079 align:start position:0%
+One thing you need to do after every
+ 
+
+00:04:18.079 --> 00:04:20.310 align:start position:0%
+One thing you need to do after every
+loop<00:04:18.400><c> you</c><00:04:18.560><c> sample</c><00:04:18.959><c> is</c><00:04:19.199><c> disable</c><00:04:19.600><c> the</c><00:04:19.840><c> pad</c><00:04:20.160><c> from</c>
+
+00:04:20.310 --> 00:04:20.320 align:start position:0%
+loop you sample is disable the pad from
+ 
+
+00:04:20.320 --> 00:04:22.390 align:start position:0%
+loop you sample is disable the pad from
+going<00:04:20.479><c> to</c><00:04:20.639><c> the</c><00:04:20.799><c> effect</c><00:04:21.120><c> bus.</c><00:04:21.919><c> So</c><00:04:22.079><c> you</c><00:04:22.240><c> have</c><00:04:22.320><c> to</c>
+
+00:04:22.390 --> 00:04:22.400 align:start position:0%
+going to the effect bus. So you have to
+ 
+
+00:04:22.400 --> 00:04:24.469 align:start position:0%
+going to the effect bus. So you have to
+hold<00:04:22.560><c> the</c><00:04:22.720><c> MFX</c><00:04:23.360><c> button</c><00:04:23.680><c> and</c><00:04:23.919><c> then</c><00:04:24.160><c> press</c><00:04:24.320><c> the</c>
+
+00:04:24.469 --> 00:04:24.479 align:start position:0%
+hold the MFX button and then press the
+ 
+
+00:04:24.479 --> 00:04:26.710 align:start position:0%
+hold the MFX button and then press the
+pad<00:04:24.800><c> where</c><00:04:24.960><c> you</c><00:04:25.040><c> save</c><00:04:25.280><c> the</c><00:04:25.440><c> loop</c><00:04:25.680><c> to.</c><00:04:26.240><c> Now</c><00:04:26.479><c> that</c>
+
+00:04:26.710 --> 00:04:26.720 align:start position:0%
+pad where you save the loop to. Now that
+ 
+
+00:04:26.720 --> 00:04:28.550 align:start position:0%
+pad where you save the loop to. Now that
+sample<00:04:27.120><c> won't</c><00:04:27.440><c> get</c><00:04:27.600><c> added</c><00:04:27.840><c> to</c><00:04:28.000><c> the</c><00:04:28.160><c> next</c><00:04:28.240><c> loop</c>
+
+00:04:28.550 --> 00:04:28.560 align:start position:0%
+sample won't get added to the next loop
+ 
+
+00:04:28.560 --> 00:04:30.550 align:start position:0%
+sample won't get added to the next loop
+that<00:04:28.720><c> you</c><00:04:28.880><c> record.</c><00:04:29.520><c> So</c><00:04:29.680><c> it</c><00:04:29.840><c> keeps</c><00:04:30.000><c> the</c><00:04:30.160><c> loop</c>
+
+00:04:30.550 --> 00:04:30.560 align:start position:0%
+that you record. So it keeps the loop
+ 
+
+00:04:30.560 --> 00:04:32.710 align:start position:0%
+that you record. So it keeps the loop
+layers<00:04:30.720><c> independent.</c><00:04:31.919><c> Now</c><00:04:32.080><c> let's</c><00:04:32.320><c> get</c><00:04:32.479><c> a</c>
+
+00:04:32.710 --> 00:04:32.720 align:start position:0%
+layers independent. Now let's get a
+ 
+
+00:04:32.720 --> 00:04:34.070 align:start position:0%
+layers independent. Now let's get a
+layer<00:04:32.800><c> with</c><00:04:32.960><c> some</c><00:04:33.199><c> additional</c><00:04:33.520><c> percussion</c>
+
+00:04:34.070 --> 00:04:34.080 align:start position:0%
+layer with some additional percussion
+ 
+
+00:04:34.080 --> 00:04:50.230 align:start position:0%
+layer with some additional percussion
+sounds.
+
+00:04:50.230 --> 00:04:50.240 align:start position:0%
+ 
+ 
+
+00:04:50.240 --> 00:04:52.150 align:start position:0%
+ 
+Okay,<00:04:50.639><c> I'm</c><00:04:50.880><c> ready</c><00:04:51.040><c> to</c><00:04:51.199><c> record</c><00:04:51.440><c> this</c><00:04:51.680><c> loop.</c><00:04:52.000><c> So,</c>
+
+00:04:52.150 --> 00:04:52.160 align:start position:0%
+Okay, I'm ready to record this loop. So,
+ 
+
+00:04:52.160 --> 00:04:53.749 align:start position:0%
+Okay, I'm ready to record this loop. So,
+I'll<00:04:52.320><c> press</c><00:04:52.560><c> sample</c><00:04:52.960><c> and</c><00:04:53.199><c> then</c><00:04:53.360><c> select</c><00:04:53.600><c> a</c>
+
+00:04:53.749 --> 00:04:53.759 align:start position:0%
+I'll press sample and then select a
+ 
+
+00:04:53.759 --> 00:04:55.909 align:start position:0%
+I'll press sample and then select a
+blank<00:04:54.000><c> pad.</c><00:04:54.880><c> This</c><00:04:55.120><c> time,</c><00:04:55.440><c> instead</c><00:04:55.759><c> of</c>
+
+00:04:55.909 --> 00:04:55.919 align:start position:0%
+blank pad. This time, instead of
+ 
+
+00:04:55.919 --> 00:04:57.590 align:start position:0%
+blank pad. This time, instead of
+recording<00:04:56.240><c> the</c><00:04:56.400><c> loop</c><00:04:56.639><c> twice,</c><00:04:57.199><c> I'm</c><00:04:57.360><c> going</c><00:04:57.520><c> to</c>
+
+00:04:57.590 --> 00:04:57.600 align:start position:0%
+recording the loop twice, I'm going to
+ 
+
+00:04:57.600 --> 00:04:59.110 align:start position:0%
+recording the loop twice, I'm going to
+try<00:04:57.759><c> to</c><00:04:57.919><c> time</c><00:04:58.240><c> the</c><00:04:58.400><c> recording</c><00:04:58.800><c> press</c>
+
+00:04:59.110 --> 00:04:59.120 align:start position:0%
+try to time the recording press
+ 
+
+00:04:59.120 --> 00:05:01.110 align:start position:0%
+try to time the recording press
+correctly.<00:04:59.680><c> So,</c><00:04:59.840><c> I</c><00:05:00.000><c> only</c><00:05:00.240><c> need</c><00:05:00.320><c> to</c><00:05:00.479><c> record</c><00:05:00.880><c> one</c>
+
+00:05:01.110 --> 00:05:01.120 align:start position:0%
+correctly. So, I only need to record one
+ 
+
+00:05:01.120 --> 00:05:03.189 align:start position:0%
+correctly. So, I only need to record one
+bar.<00:05:01.840><c> So,</c><00:05:02.000><c> I'll</c><00:05:02.160><c> turn</c><00:05:02.320><c> the</c><00:05:02.479><c> start</c><00:05:02.720><c> knob</c><00:05:02.960><c> left</c>
+
+00:05:03.189 --> 00:05:03.199 align:start position:0%
+bar. So, I'll turn the start knob left
+ 
+
+00:05:03.199 --> 00:05:06.350 align:start position:0%
+bar. So, I'll turn the start knob left
+so<00:05:03.360><c> the</c><00:05:03.600><c> display</c><00:05:03.919><c> reads</c><00:05:04.320><c> one.</c>
+
+00:05:06.350 --> 00:05:06.360 align:start position:0%
+so the display reads one.
+ 
+
+00:05:06.360 --> 00:05:08.230 align:start position:0%
+so the display reads one.
+[Music]
+
+00:05:08.230 --> 00:05:08.240 align:start position:0%
+[Music]
+ 
+
+00:05:08.240 --> 00:05:09.430 align:start position:0%
+[Music]
+Another<00:05:08.639><c> thing</c><00:05:08.720><c> you</c><00:05:08.960><c> have</c><00:05:09.039><c> to</c><00:05:09.199><c> do</c><00:05:09.280><c> when</c>
+
+00:05:09.430 --> 00:05:09.440 align:start position:0%
+Another thing you have to do when
+ 
+
+00:05:09.440 --> 00:05:11.430 align:start position:0%
+Another thing you have to do when
+sampling<00:05:09.919><c> additional</c><00:05:10.400><c> layers</c><00:05:10.639><c> is</c><00:05:10.880><c> mute</c><00:05:11.199><c> any</c>
+
+00:05:11.430 --> 00:05:11.440 align:start position:0%
+sampling additional layers is mute any
+ 
+
+00:05:11.440 --> 00:05:13.110 align:start position:0%
+sampling additional layers is mute any
+other<00:05:11.680><c> sounds</c><00:05:12.000><c> you</c><00:05:12.160><c> have</c><00:05:12.320><c> playing.</c><00:05:12.880><c> The</c>
+
+00:05:13.110 --> 00:05:13.120 align:start position:0%
+other sounds you have playing. The
+ 
+
+00:05:13.120 --> 00:05:14.950 align:start position:0%
+other sounds you have playing. The
+shortcut<00:05:13.440><c> to</c><00:05:13.600><c> mute</c><00:05:13.759><c> a</c><00:05:13.919><c> pad</c><00:05:14.160><c> is</c><00:05:14.320><c> holding</c><00:05:14.560><c> shift</c>
+
+00:05:14.950 --> 00:05:14.960 align:start position:0%
+shortcut to mute a pad is holding shift
+ 
+
+00:05:14.960 --> 00:05:17.830 align:start position:0%
+shortcut to mute a pad is holding shift
+and<00:05:15.199><c> then</c><00:05:15.360><c> pressing</c><00:05:15.680><c> that</c><00:05:15.919><c> pad.</c>
+
+00:05:17.830 --> 00:05:17.840 align:start position:0%
+and then pressing that pad.
+ 
+
+00:05:17.840 --> 00:05:19.590 align:start position:0%
+and then pressing that pad.
+Now<00:05:18.000><c> that</c><00:05:18.240><c> the</c><00:05:18.400><c> first</c><00:05:18.720><c> layer</c><00:05:18.800><c> is</c><00:05:18.960><c> muted,</c><00:05:19.440><c> it's</c>
+
+00:05:19.590 --> 00:05:19.600 align:start position:0%
+Now that the first layer is muted, it's
+ 
+
+00:05:19.600 --> 00:05:20.950 align:start position:0%
+Now that the first layer is muted, it's
+a<00:05:19.759><c> little</c><00:05:19.840><c> hard</c><00:05:20.000><c> to</c><00:05:20.160><c> time</c><00:05:20.400><c> the</c><00:05:20.560><c> recording</c>
+
+00:05:20.950 --> 00:05:20.960 align:start position:0%
+a little hard to time the recording
+ 
+
+00:05:20.960 --> 00:05:22.870 align:start position:0%
+a little hard to time the recording
+right<00:05:21.120><c> at</c><00:05:21.280><c> the</c><00:05:21.440><c> start.</c><00:05:22.160><c> So</c><00:05:22.320><c> I'll</c><00:05:22.479><c> also</c><00:05:22.720><c> turn</c>
+
+00:05:22.870 --> 00:05:22.880 align:start position:0%
+right at the start. So I'll also turn
+ 
+
+00:05:22.880 --> 00:05:25.029 align:start position:0%
+right at the start. So I'll also turn
+the<00:05:23.039><c> metronome</c><00:05:23.600><c> back</c><00:05:23.759><c> on.</c><00:05:24.400><c> And</c><00:05:24.560><c> I'll</c><00:05:24.720><c> try</c><00:05:24.880><c> to</c>
+
+00:05:25.029 --> 00:05:25.039 align:start position:0%
+the metronome back on. And I'll try to
+ 
+
+00:05:25.039 --> 00:05:26.550 align:start position:0%
+the metronome back on. And I'll try to
+time<00:05:25.199><c> when</c><00:05:25.360><c> I</c><00:05:25.520><c> press</c><00:05:25.680><c> the</c><00:05:25.840><c> sampling</c><00:05:26.240><c> button</c>
+
+00:05:26.550 --> 00:05:26.560 align:start position:0%
+time when I press the sampling button
+ 
+
+00:05:26.560 --> 00:05:35.749 align:start position:0%
+time when I press the sampling button
+right<00:05:26.720><c> on</c><00:05:26.880><c> the</c><00:05:26.960><c> metronome.</c>
+
+00:05:35.749 --> 00:05:35.759 align:start position:0%
+ 
+ 
+
+00:05:35.759 --> 00:05:37.029 align:start position:0%
+ 
+And<00:05:36.000><c> this</c><00:05:36.160><c> time</c><00:05:36.320><c> we</c><00:05:36.479><c> don't</c><00:05:36.560><c> need</c><00:05:36.720><c> to</c><00:05:36.800><c> fiddle</c>
+
+00:05:37.029 --> 00:05:37.039 align:start position:0%
+And this time we don't need to fiddle
+ 
+
+00:05:37.039 --> 00:05:38.790 align:start position:0%
+And this time we don't need to fiddle
+with<00:05:37.120><c> the</c><00:05:37.280><c> start</c><00:05:37.520><c> point.</c><00:05:38.080><c> Just</c><00:05:38.240><c> drop</c><00:05:38.479><c> a</c><00:05:38.639><c> note</c>
+
+00:05:38.790 --> 00:05:38.800 align:start position:0%
+with the start point. Just drop a note
+ 
+
+00:05:38.800 --> 00:05:43.110 align:start position:0%
+with the start point. Just drop a note
+into<00:05:39.039><c> step</c><00:05:39.280><c> one</c><00:05:39.600><c> and</c><00:05:39.759><c> then</c><00:05:40.000><c> press</c><00:05:40.240><c> play.</c>
+
+00:05:43.110 --> 00:05:43.120 align:start position:0%
+into step one and then press play.
+ 
+
+00:05:43.120 --> 00:05:44.870 align:start position:0%
+into step one and then press play.
+Although<00:05:43.360><c> the</c><00:05:43.520><c> P6</c><00:05:44.000><c> will</c><00:05:44.160><c> normalize</c><00:05:44.639><c> the</c>
+
+00:05:44.870 --> 00:05:44.880 align:start position:0%
+Although the P6 will normalize the
+ 
+
+00:05:44.880 --> 00:05:46.469 align:start position:0%
+Although the P6 will normalize the
+recording,<00:05:45.360><c> so</c><00:05:45.440><c> you</c><00:05:45.600><c> may</c><00:05:45.759><c> need</c><00:05:45.840><c> to</c><00:05:46.000><c> adjust</c><00:05:46.240><c> the</c>
+
+00:05:46.469 --> 00:05:46.479 align:start position:0%
+recording, so you may need to adjust the
+ 
+
+00:05:46.479 --> 00:05:52.550 align:start position:0%
+recording, so you may need to adjust the
+volume<00:05:46.639><c> of</c><00:05:46.800><c> the</c><00:05:46.960><c> pad</c><00:05:47.280><c> to</c><00:05:47.440><c> the</c><00:05:47.520><c> level</c><00:05:47.759><c> knob.</c>
+
+00:05:52.550 --> 00:05:52.560 align:start position:0%
+ 
+ 
+
+00:05:52.560 --> 00:05:54.629 align:start position:0%
+ 
+[Music]
+
+00:05:54.629 --> 00:05:54.639 align:start position:0%
+[Music]
+ 
+
+00:05:54.639 --> 00:05:56.550 align:start position:0%
+[Music]
+And<00:05:54.800><c> then</c><00:05:54.960><c> just</c><00:05:55.199><c> like</c><00:05:55.360><c> before,</c><00:05:56.000><c> I'll</c><00:05:56.240><c> disable</c>
+
+00:05:56.550 --> 00:05:56.560 align:start position:0%
+And then just like before, I'll disable
+ 
+
+00:05:56.560 --> 00:05:58.469 align:start position:0%
+And then just like before, I'll disable
+this<00:05:56.800><c> loop</c><00:05:57.039><c> from</c><00:05:57.199><c> going</c><00:05:57.360><c> to</c><00:05:57.440><c> the</c><00:05:57.600><c> FX</c><00:05:58.000><c> bus</c><00:05:58.320><c> by</c>
+
+00:05:58.469 --> 00:05:58.479 align:start position:0%
+this loop from going to the FX bus by
+ 
+
+00:05:58.479 --> 00:06:03.050 align:start position:0%
+this loop from going to the FX bus by
+holding<00:05:58.800><c> MFX</c><00:05:59.440><c> and</c><00:05:59.680><c> pressing</c><00:05:59.919><c> the</c><00:06:00.160><c> pad.</c>
+
+00:06:03.050 --> 00:06:03.060 align:start position:0%
+holding MFX and pressing the pad.
+ 
+
+00:06:03.060 --> 00:06:05.270 align:start position:0%
+holding MFX and pressing the pad.
+[Music]
+
+00:06:05.270 --> 00:06:05.280 align:start position:0%
+[Music]
+ 
+
+00:06:05.280 --> 00:06:06.950 align:start position:0%
+[Music]
+You<00:06:05.520><c> can</c><00:06:05.600><c> also</c><00:06:05.840><c> capture</c><00:06:06.160><c> audio</c><00:06:06.560><c> coming</c><00:06:06.800><c> in</c>
+
+00:06:06.950 --> 00:06:06.960 align:start position:0%
+You can also capture audio coming in
+ 
+
+00:06:06.960 --> 00:06:08.870 align:start position:0%
+You can also capture audio coming in
+from<00:06:07.120><c> the</c><00:06:07.199><c> line</c><00:06:07.520><c> in</c><00:06:07.680><c> or</c><00:06:07.919><c> USB</c><00:06:08.400><c> using</c><00:06:08.639><c> this</c>
+
+00:06:08.870 --> 00:06:08.880 align:start position:0%
+from the line in or USB using this
+ 
+
+00:06:08.880 --> 00:06:11.029 align:start position:0%
+from the line in or USB using this
+technique.<00:06:09.759><c> So</c><00:06:09.919><c> in</c><00:06:10.160><c> this</c><00:06:10.319><c> example,</c><00:06:10.720><c> I'm</c><00:06:10.960><c> going</c>
+
+00:06:11.029 --> 00:06:11.039 align:start position:0%
+technique. So in this example, I'm going
+ 
+
+00:06:11.039 --> 00:06:12.790 align:start position:0%
+technique. So in this example, I'm going
+to<00:06:11.120><c> use</c><00:06:11.280><c> another</c><00:06:11.600><c> sampler</c><00:06:12.000><c> to</c><00:06:12.160><c> play</c><00:06:12.400><c> sounds</c>
+
+00:06:12.790 --> 00:06:12.800 align:start position:0%
+to use another sampler to play sounds
+ 
+
+00:06:12.800 --> 00:06:19.189 align:start position:0%
+to use another sampler to play sounds
+into<00:06:13.039><c> the</c><00:06:13.199><c> delay</c><00:06:13.520><c> buffer</c><00:06:13.840><c> on</c><00:06:14.000><c> the</c><00:06:14.080><c> P6.</c>
+
+00:06:19.189 --> 00:06:19.199 align:start position:0%
+ 
+ 
+
+00:06:19.199 --> 00:06:20.550 align:start position:0%
+ 
+One<00:06:19.360><c> other</c><00:06:19.600><c> neat</c><00:06:19.840><c> trick</c><00:06:20.000><c> with</c><00:06:20.160><c> using</c><00:06:20.319><c> the</c>
+
+00:06:20.550 --> 00:06:20.560 align:start position:0%
+One other neat trick with using the
+ 
+
+00:06:20.560 --> 00:06:22.390 align:start position:0%
+One other neat trick with using the
+delay<00:06:20.880><c> looper</c><00:06:21.280><c> workflow</c><00:06:21.680><c> is</c><00:06:21.919><c> changing</c><00:06:22.240><c> the</c>
+
+00:06:22.390 --> 00:06:22.400 align:start position:0%
+delay looper workflow is changing the
+ 
+
+00:06:22.400 --> 00:06:24.150 align:start position:0%
+delay looper workflow is changing the
+tempo<00:06:22.800><c> to</c><00:06:23.120><c> increase</c><00:06:23.440><c> the</c><00:06:23.600><c> length</c><00:06:23.840><c> of</c><00:06:24.000><c> the</c>
+
+00:06:24.150 --> 00:06:24.160 align:start position:0%
+tempo to increase the length of the
+ 
+
+00:06:24.160 --> 00:06:25.990 align:start position:0%
+tempo to increase the length of the
+loop.<00:06:24.639><c> So</c><00:06:24.880><c> my</c><00:06:25.039><c> pattern's</c><00:06:25.520><c> currently</c><00:06:25.759><c> playing</c>
+
+00:06:25.990 --> 00:06:26.000 align:start position:0%
+loop. So my pattern's currently playing
+ 
+
+00:06:26.000 --> 00:06:28.790 align:start position:0%
+loop. So my pattern's currently playing
+at<00:06:26.240><c> 91</c><00:06:26.639><c> BPM</c><00:06:27.360><c> and</c><00:06:27.600><c> my</c><00:06:27.759><c> delay</c><00:06:28.160><c> sync</c><00:06:28.400><c> is</c><00:06:28.560><c> set</c><00:06:28.639><c> to</c>
+
+00:06:28.790 --> 00:06:28.800 align:start position:0%
+at 91 BPM and my delay sync is set to
+ 
+
+00:06:28.800 --> 00:06:31.270 align:start position:0%
+at 91 BPM and my delay sync is set to
+the<00:06:28.960><c> max</c><00:06:29.440><c> 1</c><00:06:29.600><c> over</c><00:06:29.919><c> one,</c><00:06:30.319><c> which</c><00:06:30.560><c> lets</c><00:06:30.800><c> me</c><00:06:30.960><c> loop</c>
+
+00:06:31.270 --> 00:06:31.280 align:start position:0%
+the max 1 over one, which lets me loop
+ 
+
+00:06:31.280 --> 00:06:33.430 align:start position:0%
+the max 1 over one, which lets me loop
+one<00:06:31.520><c> bar.</c><00:06:32.000><c> But</c><00:06:32.160><c> if</c><00:06:32.319><c> I</c><00:06:32.479><c> change</c><00:06:32.720><c> my</c><00:06:32.880><c> tempo</c><00:06:33.199><c> to</c>
+
+00:06:33.430 --> 00:06:33.440 align:start position:0%
+one bar. But if I change my tempo to
+ 
+
+00:06:33.440 --> 00:06:36.870 align:start position:0%
+one bar. But if I change my tempo to
+45.5,<00:06:34.800><c> which</c><00:06:35.039><c> is</c><00:06:35.199><c> half</c><00:06:35.360><c> of</c><00:06:35.600><c> 91,</c><00:06:36.400><c> that</c><00:06:36.560><c> makes</c><00:06:36.720><c> it</c>
+
+00:06:36.870 --> 00:06:36.880 align:start position:0%
+45.5, which is half of 91, that makes it
+ 
+
+00:06:36.880 --> 00:06:38.950 align:start position:0%
+45.5, which is half of 91, that makes it
+so<00:06:37.039><c> the</c><00:06:37.199><c> delay</c><00:06:37.440><c> buffer</c><00:06:37.840><c> is</c><00:06:38.000><c> twice</c><00:06:38.240><c> as</c><00:06:38.479><c> long,</c>
+
+00:06:38.950 --> 00:06:38.960 align:start position:0%
+so the delay buffer is twice as long,
+ 
+
+00:06:38.960 --> 00:06:40.950 align:start position:0%
+so the delay buffer is twice as long,
+two<00:06:39.199><c> bars</c><00:06:39.520><c> instead</c><00:06:39.759><c> of</c><00:06:39.919><c> one.</c><00:06:40.479><c> You</c><00:06:40.639><c> can</c><00:06:40.720><c> change</c>
+
+00:06:40.950 --> 00:06:40.960 align:start position:0%
+two bars instead of one. You can change
+ 
+
+00:06:40.960 --> 00:06:43.670 align:start position:0%
+two bars instead of one. You can change
+the<00:06:41.120><c> BPM</c><00:06:41.520><c> in</c><00:06:41.680><c> increments</c><00:06:42.160><c> of</c><00:06:42.479><c> 0.1</c><00:06:43.039><c> by</c><00:06:43.360><c> holding</c>
+
+00:06:43.670 --> 00:06:43.680 align:start position:0%
+the BPM in increments of 0.1 by holding
+ 
+
+00:06:43.680 --> 00:06:45.590 align:start position:0%
+the BPM in increments of 0.1 by holding
+shift<00:06:44.080><c> and</c><00:06:44.319><c> then</c><00:06:44.479><c> turning</c><00:06:44.720><c> the</c><00:06:44.880><c> main</c><00:06:45.039><c> encoder</c>
+
+00:06:45.590 --> 00:06:45.600 align:start position:0%
+shift and then turning the main encoder
+ 
+
+00:06:45.600 --> 00:06:47.350 align:start position:0%
+shift and then turning the main encoder
+knob.<00:06:46.080><c> Now</c><00:06:46.400><c> everything</c><00:06:46.639><c> plays</c><00:06:46.880><c> at</c><00:06:47.120><c> half</c>
+
+00:06:47.350 --> 00:06:47.360 align:start position:0%
+knob. Now everything plays at half
+ 
+
+00:06:47.360 --> 00:06:49.110 align:start position:0%
+knob. Now everything plays at half
+speed,<00:06:47.759><c> but</c><00:06:48.000><c> you</c><00:06:48.160><c> can</c><00:06:48.240><c> fix</c><00:06:48.400><c> that</c><00:06:48.639><c> by</c><00:06:48.800><c> holding</c>
+
+00:06:49.110 --> 00:06:49.120 align:start position:0%
+speed, but you can fix that by holding
+ 
+
+00:06:49.120 --> 00:06:51.350 align:start position:0%
+speed, but you can fix that by holding
+shift<00:06:49.520><c> and</c><00:06:49.680><c> then</c><00:06:49.919><c> pressing</c><00:06:50.160><c> the</c><00:06:50.400><c> menu</c><00:06:50.639><c> button</c>
+
+00:06:51.350 --> 00:06:51.360 align:start position:0%
+shift and then pressing the menu button
+ 
+
+00:06:51.360 --> 00:06:53.270 align:start position:0%
+shift and then pressing the menu button
+and<00:06:51.520><c> then</c><00:06:51.759><c> selecting</c><00:06:52.160><c> the</c><00:06:52.400><c> pattern</c><00:06:52.800><c> scale</c>
+
+00:06:53.270 --> 00:06:53.280 align:start position:0%
+and then selecting the pattern scale
+ 
+
+00:06:53.280 --> 00:06:55.029 align:start position:0%
+and then selecting the pattern scale
+parameter.
+
+00:06:55.029 --> 00:06:55.039 align:start position:0%
+parameter.
+ 
+
+00:06:55.039 --> 00:06:57.670 align:start position:0%
+parameter.
+And<00:06:55.199><c> then</c><00:06:55.360><c> you</c><00:06:55.520><c> adjust</c><00:06:55.759><c> this</c><00:06:55.919><c> to</c><00:06:56.160><c> 1</c><00:06:56.400><c> over</c><00:06:56.720><c> 32.</c>
+
+00:06:57.670 --> 00:06:57.680 align:start position:0%
+And then you adjust this to 1 over 32.
+ 
+
+00:06:57.680 --> 00:06:59.110 align:start position:0%
+And then you adjust this to 1 over 32.
+This<00:06:57.919><c> makes</c><00:06:58.080><c> the</c><00:06:58.240><c> sequencer</c><00:06:58.720><c> move</c><00:06:58.960><c> through</c>
+
+00:06:59.110 --> 00:06:59.120 align:start position:0%
+This makes the sequencer move through
+ 
+
+00:06:59.120 --> 00:07:01.430 align:start position:0%
+This makes the sequencer move through
+the<00:06:59.280><c> pattern</c><00:06:59.599><c> at</c><00:06:59.919><c> twice</c><00:07:00.240><c> the</c><00:07:00.479><c> speed.</c><00:07:01.039><c> So</c><00:07:01.280><c> it</c>
+
+00:07:01.430 --> 00:07:01.440 align:start position:0%
+the pattern at twice the speed. So it
+ 
+
+00:07:01.440 --> 00:07:04.309 align:start position:0%
+the pattern at twice the speed. So it
+basically<00:07:01.759><c> makes</c><00:07:02.000><c> our</c><00:07:02.319><c> 45.5</c><00:07:03.360><c> BPM</c><00:07:03.840><c> pattern</c>
+
+00:07:04.309 --> 00:07:04.319 align:start position:0%
+basically makes our 45.5 BPM pattern
+ 
+
+00:07:04.319 --> 00:07:07.189 align:start position:0%
+basically makes our 45.5 BPM pattern
+play<00:07:04.479><c> at</c><00:07:04.720><c> our</c><00:07:04.880><c> original</c><00:07:05.199><c> BPM,</c><00:07:06.000><c> 91.</c><00:07:06.800><c> So</c><00:07:06.960><c> it</c>
+
+00:07:07.189 --> 00:07:07.199 align:start position:0%
+play at our original BPM, 91. So it
+ 
+
+00:07:07.199 --> 00:07:08.950 align:start position:0%
+play at our original BPM, 91. So it
+sounds<00:07:07.360><c> the</c><00:07:07.599><c> same</c><00:07:07.680><c> as</c><00:07:07.919><c> before,</c><00:07:08.400><c> but</c><00:07:08.639><c> now</c><00:07:08.800><c> we</c>
+
+00:07:08.950 --> 00:07:08.960 align:start position:0%
+sounds the same as before, but now we
+ 
+
+00:07:08.960 --> 00:07:10.469 align:start position:0%
+sounds the same as before, but now we
+get<00:07:09.039><c> two</c><00:07:09.280><c> bars</c><00:07:09.520><c> to</c><00:07:09.680><c> play</c><00:07:09.759><c> with</c><00:07:09.919><c> in</c><00:07:10.080><c> the</c><00:07:10.240><c> delay</c>
+
+00:07:10.469 --> 00:07:10.479 align:start position:0%
+get two bars to play with in the delay
+ 
+
+00:07:10.479 --> 00:07:11.870 align:start position:0%
+get two bars to play with in the delay
+buffer.
+
+00:07:11.870 --> 00:07:11.880 align:start position:0%
+buffer.
+ 
+
+00:07:11.880 --> 00:07:39.990 align:start position:0%
+buffer.
+[Music]
+
+00:07:39.990 --> 00:07:40.000 align:start position:0%
+ 
+ 
+
+00:07:40.000 --> 00:07:41.670 align:start position:0%
+ 
+And<00:07:40.240><c> even</c><00:07:40.400><c> though</c><00:07:40.560><c> it's</c><00:07:40.720><c> looping</c><00:07:41.120><c> two</c><00:07:41.360><c> bars</c><00:07:41.520><c> of</c>
+
+00:07:41.670 --> 00:07:41.680 align:start position:0%
+And even though it's looping two bars of
+ 
+
+00:07:41.680 --> 00:07:44.469 align:start position:0%
+And even though it's looping two bars of
+the<00:07:41.840><c> 91</c><00:07:42.319><c> BPM</c><00:07:42.800><c> pattern,</c><00:07:43.440><c> it's</c><00:07:43.680><c> only</c><00:07:43.840><c> one</c><00:07:44.080><c> bar</c><00:07:44.319><c> of</c>
+
+00:07:44.469 --> 00:07:44.479 align:start position:0%
+the 91 BPM pattern, it's only one bar of
+ 
+
+00:07:44.479 --> 00:07:46.790 align:start position:0%
+the 91 BPM pattern, it's only one bar of
+the<00:07:44.639><c> halftime</c><00:07:45.120><c> BPM</c><00:07:45.599><c> that</c><00:07:45.759><c> we</c><00:07:45.919><c> set.</c><00:07:46.319><c> So</c><00:07:46.479><c> I</c><00:07:46.639><c> only</c>
+
+00:07:46.790 --> 00:07:46.800 align:start position:0%
+the halftime BPM that we set. So I only
+ 
+
+00:07:46.800 --> 00:07:48.070 align:start position:0%
+the halftime BPM that we set. So I only
+need<00:07:46.960><c> to</c><00:07:47.039><c> have</c><00:07:47.199><c> the</c><00:07:47.360><c> recording</c><00:07:47.759><c> length</c>
+
+00:07:48.070 --> 00:07:48.080 align:start position:0%
+need to have the recording length
+ 
+
+00:07:48.080 --> 00:07:49.749 align:start position:0%
+need to have the recording length
+setting<00:07:48.319><c> with</c><00:07:48.479><c> the</c><00:07:48.560><c> start</c><00:07:48.800><c> knob</c><00:07:49.120><c> set</c><00:07:49.280><c> to</c><00:07:49.520><c> one</c>
+
+00:07:49.749 --> 00:07:49.759 align:start position:0%
+setting with the start knob set to one
+ 
+
+00:07:49.759 --> 00:07:53.640 align:start position:0%
+setting with the start knob set to one
+to<00:07:50.000><c> capture</c><00:07:50.240><c> the</c><00:07:50.479><c> full</c><00:07:50.639><c> loop.</c>
+
+00:07:53.640 --> 00:07:53.650 align:start position:0%
+ 
+ 
+
+00:07:53.650 --> 00:08:14.390 align:start position:0%
+ 
+[Music]
+
+00:08:14.390 --> 00:08:14.400 align:start position:0%
+ 
+ 
+
+00:08:14.400 --> 00:08:15.990 align:start position:0%
+ 
+Although<00:08:14.800><c> now</c><00:08:14.960><c> I</c><00:08:15.120><c> need</c><00:08:15.199><c> to</c><00:08:15.360><c> double</c><00:08:15.599><c> the</c><00:08:15.759><c> length</c>
+
+00:08:15.990 --> 00:08:16.000 align:start position:0%
+Although now I need to double the length
+ 
+
+00:08:16.000 --> 00:08:17.749 align:start position:0%
+Although now I need to double the length
+of<00:08:16.080><c> the</c><00:08:16.240><c> pattern</c><00:08:16.639><c> so</c><00:08:16.800><c> that</c><00:08:16.960><c> both</c><00:08:17.199><c> of</c><00:08:17.280><c> the</c><00:08:17.440><c> bars</c>
+
+00:08:17.749 --> 00:08:17.759 align:start position:0%
+of the pattern so that both of the bars
+ 
+
+00:08:17.759 --> 00:08:19.589 align:start position:0%
+of the pattern so that both of the bars
+can<00:08:17.919><c> play</c><00:08:18.160><c> out.</c><00:08:18.560><c> So,</c><00:08:18.720><c> I'll</c><00:08:18.960><c> hold</c><00:08:19.120><c> shift</c><00:08:19.440><c> and</c>
+
+00:08:19.589 --> 00:08:19.599 align:start position:0%
+can play out. So, I'll hold shift and
+ 
+
+00:08:19.599 --> 00:08:21.830 align:start position:0%
+can play out. So, I'll hold shift and
+press<00:08:19.840><c> copy</c><00:08:20.479><c> and</c><00:08:20.720><c> then</c><00:08:20.879><c> select</c><00:08:21.120><c> the</c><00:08:21.280><c> duplicate</c>
+
+00:08:21.830 --> 00:08:21.840 align:start position:0%
+press copy and then select the duplicate
+ 
+
+00:08:21.840 --> 00:08:23.670 align:start position:0%
+press copy and then select the duplicate
+option<00:08:22.319><c> to</c><00:08:22.560><c> make</c><00:08:22.720><c> the</c><00:08:22.879><c> pattern</c><00:08:23.199><c> twice</c><00:08:23.440><c> as</c>
+
+00:08:23.670 --> 00:08:23.680 align:start position:0%
+option to make the pattern twice as
+ 
+
+00:08:23.680 --> 00:08:27.350 align:start position:0%
+option to make the pattern twice as
+long.
+
+00:08:27.350 --> 00:08:27.360 align:start position:0%
+ 
+ 
+
+00:08:27.360 --> 00:08:35.990 align:start position:0%
+ 
+[Music]
+
+00:08:35.990 --> 00:08:36.000 align:start position:0%
+[Music]
+ 
+
+00:08:36.000 --> 00:08:37.509 align:start position:0%
+[Music]
+And<00:08:36.159><c> you</c><00:08:36.320><c> may</c><00:08:36.479><c> need</c><00:08:36.640><c> to</c><00:08:36.719><c> move</c><00:08:36.880><c> the</c><00:08:37.039><c> note</c><00:08:37.279><c> around</c>
+
+00:08:37.509 --> 00:08:37.519 align:start position:0%
+And you may need to move the note around
+ 
+
+00:08:37.519 --> 00:08:38.790 align:start position:0%
+And you may need to move the note around
+a<00:08:37.760><c> little</c><00:08:37.839><c> bit</c><00:08:38.000><c> depending</c><00:08:38.320><c> on</c><00:08:38.479><c> when</c><00:08:38.640><c> you</c>
+
+00:08:38.790 --> 00:08:38.800 align:start position:0%
+a little bit depending on when you
+ 
+
+00:08:38.800 --> 00:08:40.709 align:start position:0%
+a little bit depending on when you
+started<00:08:39.039><c> the</c><00:08:39.279><c> recording.</c><00:08:40.159><c> So,</c><00:08:40.320><c> here</c><00:08:40.560><c> it</c>
+
+00:08:40.709 --> 00:08:40.719 align:start position:0%
+started the recording. So, here it
+ 
+
+00:08:40.719 --> 00:08:42.070 align:start position:0%
+started the recording. So, here it
+sounds<00:08:40.959><c> right</c><00:08:41.120><c> if</c><00:08:41.279><c> I</c><00:08:41.360><c> trigger</c><00:08:41.680><c> it</c><00:08:41.760><c> a</c><00:08:42.000><c> little</c>
+
+00:08:42.070 --> 00:08:42.080 align:start position:0%
+sounds right if I trigger it a little
+ 
+
+00:08:42.080 --> 00:08:43.670 align:start position:0%
+sounds right if I trigger it a little
+bit<00:08:42.159><c> later</c><00:08:42.640><c> because</c><00:08:42.880><c> I</c><00:08:43.039><c> think</c><00:08:43.120><c> I</c><00:08:43.279><c> pressed</c><00:08:43.519><c> the</c>
+
+00:08:43.670 --> 00:08:43.680 align:start position:0%
+bit later because I think I pressed the
+ 
+
+00:08:43.680 --> 00:08:46.390 align:start position:0%
+bit later because I think I pressed the
+recording<00:08:44.080><c> button</c><00:08:44.480><c> too</c><00:08:44.720><c> late.</c>
+
+00:08:46.390 --> 00:08:46.400 align:start position:0%
+recording button too late.
+ 
+
+00:08:46.400 --> 00:09:02.949 align:start position:0%
+recording button too late.
+[Music]
+
+00:09:02.949 --> 00:09:02.959 align:start position:0%
+ 
+ 
+
+00:09:02.959 --> 00:09:04.230 align:start position:0%
+ 
+and<00:09:03.120><c> there</c><00:09:03.279><c> are</c><00:09:03.360><c> a</c><00:09:03.519><c> few</c><00:09:03.600><c> things</c><00:09:03.760><c> to</c><00:09:03.920><c> keep</c><00:09:04.080><c> in</c>
+
+00:09:04.230 --> 00:09:04.240 align:start position:0%
+and there are a few things to keep in
+ 
+
+00:09:04.240 --> 00:09:06.310 align:start position:0%
+and there are a few things to keep in
+mind<00:09:04.399><c> when</c><00:09:04.640><c> using</c><00:09:04.800><c> this</c><00:09:05.040><c> workflow.</c><00:09:05.760><c> One</c><00:09:06.000><c> odd</c>
+
+00:09:06.310 --> 00:09:06.320 align:start position:0%
+mind when using this workflow. One odd
+ 
+
+00:09:06.320 --> 00:09:07.829 align:start position:0%
+mind when using this workflow. One odd
+limitation<00:09:06.800><c> I</c><00:09:07.040><c> found</c><00:09:07.200><c> is</c><00:09:07.360><c> that</c><00:09:07.519><c> if</c><00:09:07.680><c> you're</c>
+
+00:09:07.829 --> 00:09:07.839 align:start position:0%
+limitation I found is that if you're
+ 
+
+00:09:07.839 --> 00:09:09.910 align:start position:0%
+limitation I found is that if you're
+using<00:09:08.000><c> the</c><00:09:08.160><c> half</c><00:09:08.480><c> BPM</c><00:09:08.959><c> trick,</c><00:09:09.440><c> you</c><00:09:09.600><c> can't</c><00:09:09.760><c> set</c>
+
+00:09:09.910 --> 00:09:09.920 align:start position:0%
+using the half BPM trick, you can't set
+ 
+
+00:09:09.920 --> 00:09:12.870 align:start position:0%
+using the half BPM trick, you can't set
+the<00:09:10.080><c> BPM</c><00:09:10.560><c> to</c><00:09:10.720><c> be</c><00:09:10.880><c> less</c><00:09:11.120><c> than</c><00:09:11.440><c> 44,</c><00:09:12.480><c> which</c><00:09:12.720><c> would</c>
+
+00:09:12.870 --> 00:09:12.880 align:start position:0%
+the BPM to be less than 44, which would
+ 
+
+00:09:12.880 --> 00:09:15.190 align:start position:0%
+the BPM to be less than 44, which would
+be<00:09:13.040><c> 88</c><00:09:13.440><c> in</c><00:09:13.680><c> normal</c><00:09:14.080><c> time.</c><00:09:14.640><c> If</c><00:09:14.800><c> you</c><00:09:14.959><c> make</c><00:09:15.040><c> it</c>
+
+00:09:15.190 --> 00:09:15.200 align:start position:0%
+be 88 in normal time. If you make it
+ 
+
+00:09:15.200 --> 00:09:17.590 align:start position:0%
+be 88 in normal time. If you make it
+less<00:09:15.440><c> than</c><00:09:15.680><c> 44,</c><00:09:16.399><c> then</c><00:09:16.560><c> the</c><00:09:16.720><c> delay</c><00:09:17.040><c> buffer</c><00:09:17.440><c> will</c>
+
+00:09:17.590 --> 00:09:17.600 align:start position:0%
+less than 44, then the delay buffer will
+ 
+
+00:09:17.600 --> 00:09:20.150 align:start position:0%
+less than 44, then the delay buffer will
+go<00:09:17.760><c> out</c><00:09:17.920><c> of</c><00:09:18.080><c> sync.</c><00:09:18.640><c> So,</c><00:09:18.880><c> here's</c><00:09:19.120><c> an</c><00:09:19.200><c> example.</c>
+
+00:09:20.150 --> 00:09:20.160 align:start position:0%
+go out of sync. So, here's an example.
+ 
+
+00:09:20.160 --> 00:09:22.710 align:start position:0%
+go out of sync. So, here's an example.
+With<00:09:20.320><c> the</c><00:09:20.480><c> BPM</c><00:09:20.959><c> at</c><00:09:21.200><c> 44,</c><00:09:21.760><c> the</c><00:09:22.000><c> snare</c><00:09:22.240><c> I</c><00:09:22.399><c> put</c><00:09:22.560><c> on</c>
+
+00:09:22.710 --> 00:09:22.720 align:start position:0%
+With the BPM at 44, the snare I put on
+ 
+
+00:09:22.720 --> 00:09:24.550 align:start position:0%
+With the BPM at 44, the snare I put on
+step<00:09:22.959><c> one</c><00:09:23.200><c> plays</c><00:09:23.519><c> at</c><00:09:23.680><c> the</c><00:09:23.839><c> exact</c><00:09:24.160><c> same</c><00:09:24.320><c> time</c>
+
+00:09:24.550 --> 00:09:24.560 align:start position:0%
+step one plays at the exact same time
+ 
+
+00:09:24.560 --> 00:09:35.110 align:start position:0%
+step one plays at the exact same time
+when<00:09:24.720><c> the</c><00:09:24.880><c> pattern</c><00:09:25.200><c> loops.</c>
+
+00:09:35.110 --> 00:09:35.120 align:start position:0%
+ 
+ 
+
+00:09:35.120 --> 00:09:37.750 align:start position:0%
+ 
+But<00:09:35.279><c> when</c><00:09:35.440><c> I</c><00:09:35.600><c> set</c><00:09:35.680><c> the</c><00:09:35.839><c> BPM</c><00:09:36.320><c> to</c><00:09:36.480><c> 43,</c><00:09:37.279><c> the</c><00:09:37.519><c> snare</c>
+
+00:09:37.750 --> 00:09:37.760 align:start position:0%
+But when I set the BPM to 43, the snare
+ 
+
+00:09:37.760 --> 00:09:46.150 align:start position:0%
+But when I set the BPM to 43, the snare
+plays<00:09:38.000><c> a</c><00:09:38.240><c> little</c><00:09:38.320><c> early.</c>
+
+00:09:46.150 --> 00:09:46.160 align:start position:0%
+ 
+ 
+
+00:09:46.160 --> 00:09:47.750 align:start position:0%
+ 
+I<00:09:46.399><c> think</c><00:09:46.480><c> this</c><00:09:46.720><c> has</c><00:09:46.800><c> to</c><00:09:46.959><c> do</c><00:09:47.120><c> with</c><00:09:47.200><c> the</c><00:09:47.360><c> limit</c><00:09:47.600><c> on</c>
+
+00:09:47.750 --> 00:09:47.760 align:start position:0%
+I think this has to do with the limit on
+ 
+
+00:09:47.760 --> 00:09:49.670 align:start position:0%
+I think this has to do with the limit on
+the<00:09:47.920><c> length</c><00:09:48.160><c> of</c><00:09:48.320><c> the</c><00:09:48.480><c> recording</c><00:09:48.880><c> buffer,</c><00:09:49.519><c> but</c>
+
+00:09:49.670 --> 00:09:49.680 align:start position:0%
+the length of the recording buffer, but
+ 
+
+00:09:49.680 --> 00:09:52.230 align:start position:0%
+the length of the recording buffer, but
+I'm<00:09:49.839><c> not</c><00:09:50.000><c> 100%</c><00:09:50.560><c> sure.</c><00:09:51.279><c> Another</c><00:09:51.680><c> limitation</c><00:09:52.080><c> is</c>
+
+00:09:52.230 --> 00:09:52.240 align:start position:0%
+I'm not 100% sure. Another limitation is
+ 
+
+00:09:52.240 --> 00:09:53.509 align:start position:0%
+I'm not 100% sure. Another limitation is
+that<00:09:52.399><c> you</c><00:09:52.560><c> can't</c><00:09:52.720><c> have</c><00:09:52.880><c> more</c><00:09:53.120><c> than</c><00:09:53.279><c> eight</c>
+
+00:09:53.509 --> 00:09:53.519 align:start position:0%
+that you can't have more than eight
+ 
+
+00:09:53.519 --> 00:09:55.829 align:start position:0%
+that you can't have more than eight
+notes<00:09:53.839><c> sequenced</c><00:09:54.320><c> on</c><00:09:54.480><c> a</c><00:09:54.640><c> single</c><00:09:54.959><c> step.</c><00:09:55.680><c> So,</c>
+
+00:09:55.829 --> 00:09:55.839 align:start position:0%
+notes sequenced on a single step. So,
+ 
+
+00:09:55.839 --> 00:09:57.670 align:start position:0%
+notes sequenced on a single step. So,
+the<00:09:56.080><c> maximum</c><00:09:56.480><c> number</c><00:09:56.720><c> of</c><00:09:56.880><c> loop</c><00:09:57.279><c> layers</c><00:09:57.440><c> you</c>
+
+00:09:57.670 --> 00:09:57.680 align:start position:0%
+the maximum number of loop layers you
+ 
+
+00:09:57.680 --> 00:10:00.470 align:start position:0%
+the maximum number of loop layers you
+can<00:09:57.760><c> trigger</c><00:09:58.080><c> at</c><00:09:58.240><c> once</c><00:09:58.560><c> is</c><00:09:58.880><c> eight.</c>
+
+00:10:00.470 --> 00:10:00.480 align:start position:0%
+can trigger at once is eight.
+ 
+
+00:10:00.480 --> 00:10:01.990 align:start position:0%
+can trigger at once is eight.
+So,<00:10:00.640><c> that's</c><00:10:00.800><c> how</c><00:10:00.959><c> to</c><00:10:01.120><c> use</c><00:10:01.200><c> the</c><00:10:01.360><c> P6</c><00:10:01.760><c> as</c><00:10:01.920><c> a</c>
+
+00:10:01.990 --> 00:10:02.000 align:start position:0%
+So, that's how to use the P6 as a
+ 
+
+00:10:02.000 --> 00:10:03.590 align:start position:0%
+So, that's how to use the P6 as a
+looper.<00:10:02.640><c> It's</c><00:10:02.880><c> actually</c><00:10:03.040><c> quite</c><00:10:03.279><c> a</c><00:10:03.440><c> fun</c>
+
+00:10:03.590 --> 00:10:03.600 align:start position:0%
+looper. It's actually quite a fun
+ 
+
+00:10:03.600 --> 00:10:04.870 align:start position:0%
+looper. It's actually quite a fun
+workflow<00:10:04.000><c> once</c><00:10:04.240><c> you</c><00:10:04.320><c> get</c><00:10:04.480><c> used</c><00:10:04.560><c> to</c><00:10:04.720><c> the</c>
+
+00:10:04.870 --> 00:10:04.880 align:start position:0%
+workflow once you get used to the
+ 
+
+00:10:04.880 --> 00:10:06.790 align:start position:0%
+workflow once you get used to the
+controls.<00:10:05.600><c> And</c><00:10:05.760><c> it's</c><00:10:05.920><c> very</c><00:10:06.160><c> flexible</c><00:10:06.560><c> since</c>
+
+00:10:06.790 --> 00:10:06.800 align:start position:0%
+controls. And it's very flexible since
+ 
+
+00:10:06.800 --> 00:10:08.630 align:start position:0%
+controls. And it's very flexible since
+you<00:10:07.040><c> can</c><00:10:07.120><c> toggle</c><00:10:07.440><c> whether</c><00:10:07.760><c> sounds</c><00:10:08.080><c> get</c><00:10:08.240><c> added</c>
+
+00:10:08.630 --> 00:10:08.640 align:start position:0%
+you can toggle whether sounds get added
+ 
+
+00:10:08.640 --> 00:10:10.710 align:start position:0%
+you can toggle whether sounds get added
+and<00:10:08.959><c> record</c><00:10:09.200><c> the</c><00:10:09.360><c> loop</c><00:10:09.600><c> at</c><00:10:09.760><c> any</c><00:10:09.920><c> point</c><00:10:10.399><c> as</c><00:10:10.640><c> well</c>
+
+00:10:10.710 --> 00:10:10.720 align:start position:0%
+and record the loop at any point as well
+ 
+
+00:10:10.720 --> 00:10:12.710 align:start position:0%
+and record the loop at any point as well
+as<00:10:10.959><c> work</c><00:10:11.120><c> with</c><00:10:11.360><c> external</c><00:10:11.760><c> audio.</c><00:10:12.399><c> Well,</c><00:10:12.560><c> that</c>
+
+00:10:12.710 --> 00:10:12.720 align:start position:0%
+as work with external audio. Well, that
+ 
+
+00:10:12.720 --> 00:10:14.389 align:start position:0%
+as work with external audio. Well, that
+does<00:10:12.880><c> it</c><00:10:12.959><c> for</c><00:10:13.120><c> this</c><00:10:13.360><c> video.</c><00:10:13.920><c> Thanks</c><00:10:14.160><c> for</c>
+
+00:10:14.389 --> 00:10:14.399 align:start position:0%
+does it for this video. Thanks for
+ 
+
+00:10:14.399 --> 00:10:18.320 align:start position:0%
+does it for this video. Thanks for
+watching.<00:10:15.200><c> See</c><00:10:15.360><c> you</c><00:10:15.600><c> next</c><00:10:15.839><c> time.</c>
+
