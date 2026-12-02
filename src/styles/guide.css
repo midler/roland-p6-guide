@@ -649,5 +649,5 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 .lessonnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .lessonnav a[rel=next]{margin-left:auto}
 /* One «next lesson» link on a lesson page: the buttons under the lesson replace the one inside it (section-end notes stay). */
-#lessonHost .lbody>.nextles:has(a[data-open]){display:none}
+#lessonHost .nextles:has(a[data-open]){display:none}
 .lesson>a.lrow:hover{background:var(--surface-2);border-radius:inherit}

@@ -11,11 +11,12 @@ const notFound = res => { const f = path.join(ROOT, "404.html"); const body = fs
 
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
-  let p = decodeURIComponent(url.pathname);
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end("bad request"); }
   if (p === BASE.slice(0, -1)) { res.writeHead(301, { Location: BASE }); return res.end(); }
   if (!p.startsWith(BASE)) return notFound(res);
   const f = path.join(ROOT, p.slice(BASE.length));
-  if (!f.startsWith(ROOT)) return notFound(res);
+  if (f !== ROOT && !f.startsWith(ROOT + path.sep)) return notFound(res);
   let file = f;
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) {
     if (!p.endsWith("/")) { res.writeHead(301, { Location: p + "/" + url.search }); return res.end(); }
@@ -25,8 +26,8 @@ http.createServer((req, res) => {
   const buf = fs.readFileSync(file), type = TYPES[path.extname(file)] || "application/octet-stream";
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
   if (m && (m[1] || m[2])) {
-    const s = m[1] ? +m[1] : buf.length - +m[2], e = m[1] && m[2] ? Math.min(+m[2], buf.length - 1) : buf.length - 1;
-    if (s > e) { res.writeHead(416, { "Content-Range": `bytes */${buf.length}` }); return res.end(); }
+    const s = m[1] ? +m[1] : Math.max(0, buf.length - +m[2]), e = m[1] && m[2] ? Math.min(+m[2], buf.length - 1) : buf.length - 1;
+    if (s > e || s >= buf.length) { res.writeHead(416, { "Content-Range": `bytes */${buf.length}` }); return res.end(); }
     res.writeHead(206, { "Content-Type": type, "Content-Range": `bytes ${s}-${e}/${buf.length}`, "Content-Length": e - s + 1, "Accept-Ranges": "bytes" });
     return res.end(buf.subarray(s, e + 1));
   }

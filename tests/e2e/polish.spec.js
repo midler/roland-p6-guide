@@ -74,3 +74,53 @@ test("a lesson row has a readable name and a hover state", async ({ page }) => {
   await row.hover();
   expect(await row.evaluate(a => getComputedStyle(a).backgroundColor)).not.toBe(rest);
 });
+
+// Antigravity review of PR #61.
+test("finishing the last step in whole-lesson mode still leaves one «next lesson» link", async ({ page }) => {
+  const steps = {}; const n = lessons.find(l => l.n === "04").steps.length;
+  for (let i = 0; i < n - 1; i++) steps[`04-${i}`] = 1;
+  await freshPage(page, { p6full: { "04": 1 }, p6done: steps });
+  await page.goto("l/04/");
+  const links = () => page.evaluate(() => [...document.querySelectorAll('a[href$="/l/05/"]')].filter(a => a.offsetParent).length);
+  expect(await links()).toBe(1);
+  await page.locator(`#lessonHost li[data-si="${n - 1}"] input`).check();
+  await expect(page.locator("#lessonHost .donecard")).toBeVisible();
+  expect(await links()).toBe(1);
+});
+
+test("the section-end note does not jump to the top of a lesson when a step is unticked", async ({ page }) => {
+  const n = lessons.find(l => l.n === "08").steps.length; const steps = {};
+  for (let i = 0; i < n; i++) steps[`08-${i}`] = 1;
+  await freshPage(page, { p6full: { "08": 1 }, p6done: steps });
+  await page.goto("l/08/");
+  await page.locator('#lessonHost li[data-si="0"] input').uncheck();
+  const topFirst = await page.evaluate(() => document.querySelector("#lessonHost .lbody").firstElementChild.className);
+  expect(topFirst).not.toContain("nextles");
+});
+
+test("the label under the panel is not drawn in an off-palette colour", async ({ page }) => {
+  await page.goto("panel/");
+  const inline = await page.evaluate(() => [...document.querySelectorAll('[style*="#8f98a5"]')].length);
+  expect(inline).toBe(0);
+});
+
+test("sub-menu and phone tab highlight the current section", async ({ page }) => {
+  await page.goto("l/31/");
+  const sub = page.locator("nav.subnav a", { hasText: "Собери трек" }), other = page.locator("nav.subnav a", { hasText: "Навыки" });
+  expect(await sub.evaluate(a => getComputedStyle(a).backgroundColor)).not.toBe(await other.evaluate(a => getComputedStyle(a).backgroundColor));
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cur = page.locator("nav.tabs a", { hasText: "Уроки" }), plain = page.locator("nav.tabs a", { hasText: "Панель" });
+  expect(await cur.locator("svg").evaluate(s => getComputedStyle(s).backgroundColor)).not.toBe(await plain.locator("svg").evaluate(s => getComputedStyle(s).backgroundColor));
+});
+
+test("opened challenge grids keep touch-sized cells", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("challenges/");
+    const sums = await page.locator("#chList details.chgrid > summary").count();
+    expect(sums).toBeGreaterThan(0);
+    for (let i = 0; i < sums; i++) await page.locator("#chList details.chgrid > summary").nth(i).click();
+    const small = await page.evaluate(() => [...document.querySelectorAll("#chList details.chgrid[open] button.cell")].map(c => c.getBoundingClientRect()).filter(r => r.width > 0 && (r.width < 24 || r.height < 24)).length);
+    expect(small, `${width}px`).toBe(0);
+  }
+});

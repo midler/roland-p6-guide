@@ -78,7 +78,7 @@ function renderDevice(){
     return `<button type="button" class="${cls}" data-id="${k[1]}" aria-pressed="${curCtrl===k[1]}" aria-label="Шаг ${i+1}: ${esc(k[0])}, ${esc(k[2])}"><i aria-hidden="true">${i+1}</i><b>${esc(k[0])}</b><small>${esc(k[2])}</small></button>`}).join("")}</div>`;
   const draw=PHONE.matches?`<div class="devwrap split">${half(0,1155,"half-a","Левая часть панели",900)}${half(1155,845,"half-b","Правая часть панели",900)}${strip()}</div>`:`<div class="devwrap">${half(0,2040,"","Панель P-6")}</div>`;
   const rear=zones.flatMap(z=>z.items).filter(c=>["usb","midi"].includes(c.id)).map(c=>`<button type="button" class="ctrl${curMode!=="none"?(c[curMode]?" hot":" dim"):""}" data-id="${c.id}" aria-pressed="${curCtrl===c.id}">${esc(c.l)} <small>сзади</small></button>`).join("");
-  dev.innerHTML=`${draw}<div class="rearrow">${rear}<span class="small" style="color:#8f98a5;align-self:center">Сзади ещё выключатель POWER.</span></div>`;
+  dev.innerHTML=`${draw}<div class="rearrow">${rear}<span class="small" style="color:#9aa3b2;align-self:center">Сзади ещё выключатель POWER.</span></div>`;
   dev.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const inStrip=!!b.closest(".keystrip");curCtrl=b.dataset.id;renderDevice();showCtrl(curCtrl);const nb=dev.querySelector(`${inStrip?".keystrip ":".dev2 "}[data-id="${curCtrl}"][aria-pressed="true"]`)||dev.querySelector(`[data-id="${curCtrl}"]`);if(nb)nb.focus({preventScroll:true})});
 }
 function findCtrl(id){for(const z of zones)for(const c of z.items)if(c.id===id)return c}
@@ -399,7 +399,7 @@ function setStep(k,on){done=store.get("p6done",{});if(on){done[k]=1;dropUndo()}e
 function refreshLesson(n){const det=document.querySelector(`details[data-n="${n}"]`);if(!det)return;const l=lessonByN(n);
  const cnt=doneCnt(l),tot=act(l).length,was=det.classList.contains("complete");det.querySelector(".lcount").textContent=cnt+" / "+tot;det.classList.toggle("complete",cnt===tot);
  if(cnt===tot&&!was){const nl=det.querySelector(".lbody > div > .nextles, .lbody .nextles");if(nl&&!nl.closest(".donecard"))nl.outerHTML=doneHTML(l);announce(`Урок ${lbl(n)} пройден. ${(det.querySelector(".donecard .nextles a")||{}).textContent||""}`.replace(/[→↓]/g,"").trim())}
- else if(cnt<tot&&was){const dc=det.querySelector(".donecard");if(dc)dc.outerHTML=nextHTML(l)}
+ else if(cnt<tot&&was){const dc=det.querySelector(".donecard");if(dc){dc.remove();det.querySelector(".lbody").insertAdjacentHTML("beforeend",nextHTML(l))}}
  updateProgress();refreshTiles()}
 function refreshTiles(){const bs=document.getElementById("baseStat");if(bs){const b=SECTIONS[0],t=secStats(b);bs.textContent=`${b.span} · пройдено уроков ${t.dn} из ${t.ls.length}`}
  const bo=document.querySelector("#branchOther .othergrid");if(bo&&curBranch){const cs=SECTIONS.find(x=>x.id===curBranch);bo.innerHTML=SECTIONS.slice(1).filter(x=>x.id!==curBranch&&!!x.genre===!!(cs&&cs.genre)).map(x=>branchTile(x,false)).join("")}const fb=document.getElementById("forkMain");if(fb)fb.innerHTML=SECTIONS.slice(1).filter(x=>!x.genre).map(skillTile).join("");const fg=document.getElementById("forkGenre");if(fg&&!(seqPlaying||"").startsWith("prev_"))fg.innerHTML=SECTIONS.filter(x=>x.genre).map(trackTile).join("");const pc=document.querySelector("#lessonList .pathcard");if(pc)pc.outerHTML=pathHTML();const tr=document.querySelector("#tracksBox .troot");if(tr){const t=document.createElement("div");t.innerHTML=tracksHTML();const nt=t.querySelector(".troot");if(nt)tr.replaceWith(nt)}
