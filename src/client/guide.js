@@ -254,7 +254,7 @@ document.addEventListener("click",e=>{
   playSeq(id);return}
  const sp=e.target.closest("[data-earstop]");if(sp){stopSeq();const v=sp.parentElement.querySelector("[data-earv]");if(v)v.focus();return}
  const a=e.target.closest("[data-earans]");if(a){const eid=a.dataset.earans,st=earState[eid];st.ans=+a.dataset.a;if(st.ans===EARS[eid].vars[st.v].ans)st.show=true;earState[eid]=st;store.set("p6ear",earState);earRender(eid,`[data-a="${a.dataset.a}"]`);return}
- const sh=e.target.closest("[data-earshow]");if(sh){const eid=sh.dataset.earshow;earState[eid].show=!earState[eid].show;earState[eid]=earState[eid];store.set("p6ear",earState);earRender(eid,"[data-earshow]");return}
+ const sh=e.target.closest("[data-earshow]");if(sh){const eid=sh.dataset.earshow;earState[eid].show=!earState[eid].show;store.set("p6ear",earState);earRender(eid,"[data-earshow]");return}
  const nw=e.target.closest("[data-earnew]");if(nw){const eid=nw.dataset.earnew,st=earState[eid],n=EARS[eid].vars.length;if(seqPlaying&&seqPlaying.startsWith(`ear_${eid}_`))stopSeq();st.v=(st.v+1+Math.floor(Math.random()*(n-1)))%n;st.ans=null;st.show=false;earState[eid]=st;store.set("p6ear",earState);earRender(eid,"[data-earnew]");return}
 });
 document.addEventListener("click",e=>{
@@ -638,7 +638,7 @@ document.addEventListener("focusin",e=>{
   const t=e.target;
   if(!t)return;
   // Only save focus for interactive elements we care about
-  if(t.matches('[data-tally], [data-id], [data-m], [data-earv], [data-earans], [data-earshow], [data-earnew], [data-focus], [data-fnext], [data-fprev], [data-fref], [data-tosteps], #q, #mq, .btn, button, input, a[href]')){
+  if(t.matches('[data-tally], [data-id], [data-m], [data-earv], [data-earans], [data-earshow], [data-earnew], [data-focus], [data-fnext], [data-fprev], [data-fref], [data-tosteps], #q, #mq')){
     try{
       let sel="";
       if(t.id) sel="#"+t.id;
