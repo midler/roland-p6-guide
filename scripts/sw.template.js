@@ -59,10 +59,17 @@ self.addEventListener("fetch", e => {
     caches.open(CACHE).then(async cache => {
       const hit = await cache.match(req, {ignoreSearch: sameOrigin, ignoreVary: sameOrigin});
       if (sameOrigin && req.headers.has("range")) return serveRange(cache, req, hit);
-      const net = fetch(req).then(res => {
+      const net = fetch(req).then(async res => {
         if (res && req.mode !== "navigate" && (res.status === 200 || res.type === "opaque")) cache.put(req, res.clone()).catch(() => {});
         return res;
-      }).catch(() => hit || (req.mode === "navigate" ? cache.match("./") : undefined));
+      }).catch(async () => {
+        if (req.mode === "navigate") {
+          // Serve cached 404 page for unknown URLs when offline
+          const notFound = await cache.match("404.html");
+          if (notFound) return notFound;
+        }
+        return hit;
+      });
       return hit || net;
     })
   );
