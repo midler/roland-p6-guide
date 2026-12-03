@@ -29,7 +29,7 @@ test("lesson page: title, display, breadcrumb and prev/next", async ({ page }) =
   await expect(page.locator("nav.lessonnav a")).toHaveCount(2);
   await expect(page.locator("nav.lessonnav a").first()).toHaveAttribute("href", "/roland-p6-guide/l/30/");
   await expect(page.locator("nav.lessonnav a").last()).toHaveAttribute("href", "/roland-p6-guide/l/32/");
-  await page.goto("l/01/");
+  await page.goto("l/00/");
   await expect(page.locator("a.crumb")).toHaveCount(0); // base lessons: the active «Путь» pill above already leads there
   await expect(page.locator("nav.lessonnav a")).toHaveCount(1);
 });
@@ -38,8 +38,8 @@ test("lesson page: title, display, breadcrumb and prev/next", async ({ page }) =
 // Enter on the current step's checkbox marks the step. On its own page the lesson no longer folds (review finding).
 test("step mode keyboard: arrows move, Enter marks the step", async ({ page }) => {
   await freshPage(page);
-  await page.goto("l/01/");
-  const det = page.locator('#lessonHost details[data-n="01"]'), pos = det.locator(".fpos");
+  await page.goto("l/00/");
+  const det = page.locator('#lessonHost details[data-n="00"]'), pos = det.locator(".fpos");
   await expect(pos).toContainText("Шаг 1 из 10");
   await page.keyboard.press("ArrowRight");
   await expect(pos).toContainText("Шаг 2 из 10");
@@ -47,7 +47,7 @@ test("step mode keyboard: arrows move, Enter marks the step", async ({ page }) =
   await expect(pos).toContainText("Шаг 1 из 10");
   await det.locator("li.cur input").focus();
   await page.keyboard.press("Enter");
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("p6done"))).toBe('{"01-0":1}');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("p6done"))).toBe('{"00-0":1}');
   await det.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(det).toHaveAttribute("open", "");

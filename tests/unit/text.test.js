@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import { lbl, relabel, stepNames, plural, esc } from "../../src/lib/text.js";
 
 describe("lesson labels (characterisation of the old code)", () => {
-  it("base labels are positional: id 01 is shown as 00, id 00 as 01", () => {
-    expect(lbl("01")).toBe("00");
-    expect(lbl("00")).toBe("01");
+  it("base labels follow section order: ids 00 and 01 keep their numbers", () => {
+    expect(lbl("00")).toBe("00");
+    expect(lbl("01")).toBe("01");
     expect(lbl("08")).toBe("08");
   });
   it("section labels use the section prefix and 1-based position", () => {
@@ -14,7 +14,7 @@ describe("lesson labels (characterisation of the old code)", () => {
   });
   it("unknown ids pass through", () => expect(lbl("zz")).toBe("zz"));
   it("relabel rewrites «урок NN» by id", () => {
-    expect(relabel("см. урок 01")).toBe("см. урок 00");
+    expect(relabel("см. урок 01")).toBe("см. урок 01");
     expect(relabel("уроки 30 и 31")).toBe("уроки ЛФ1 и ЛФ2");
   });
 });

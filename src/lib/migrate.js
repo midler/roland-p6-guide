@@ -2,6 +2,15 @@ import { store } from "./store.js";
 
 // One-time fixes of saved step marks; mutates `done` in place, as the old inline code did.
 export function runMigrations(done){
+/* one-time swap of lesson ids 00/01: the first-sound lesson became 00, the backup lesson 01 */
+if(!store.get("p6mig-swap",0)){
+ const sw=o=>{if(!o||typeof o!=="object")return o;const r={};for(const k of Object.keys(o)){const m=/^(00|01)(-\d+)?$/.exec(k);r[m?(m[1]==="00"?"01":"00")+(m[2]||""):k]=o[k]}return r};
+ const nd=sw(done);
+ if(JSON.stringify(nd)!==JSON.stringify(done)){Object.keys(done).forEach(k=>delete done[k]);Object.assign(done,nd);store.set("p6done",done)}
+ for(const key of ["p6focus","p6full"]){const v=store.get(key,null);if(v&&typeof v==="object"){const s=sw(v);if(JSON.stringify(s)!==JSON.stringify(v))store.set(key,s)}}
+ const last=store.get("p6last",null);if(last==="00")store.set("p6last","01");else if(last==="01")store.set("p6last","00");
+ store.set("p6mig-swap",1);
+}
 /* lesson 02 got a new step 8 (menu navigation): shift old marks 8+ by one */
 if(!store.get("p6mig02",0)){const ks=Object.keys(done).filter(k=>k.startsWith("02-")&&+k.slice(3)>=8).sort((a,b)=>+b.slice(3)-+a.slice(3));ks.forEach(k=>{delete done[k];done["02-"+(+k.slice(3)+1)]=1});if(ks.length)store.set("p6done",done);store.set("p6mig02",1)}
 /* one-time move of old step marks after lesson 06 was rewritten (old index -> new index) */
