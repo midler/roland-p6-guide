@@ -30,4 +30,54 @@ describe("one-time step-mark migrations (same results as the old inline code)", 
     runMigrations(done);
     expect(done).toEqual({ "02-8": 1, "06-9": 1 });
   });
+  it("lesson open key: p6open is removed once, other 12 keys untouched", () => {
+    const ls = fakeStorage({
+      p6mig02: 1,
+      p6mig06b: 1,
+      p6open: '["01","04"]',
+      p6done: '{"01-1":1}',
+      p6focus: '{}',
+      p6last: '1',
+      p6full: 'false',
+      p6chd: '{}',
+      p6chf: '{}',
+      p6undo: '[]',
+      p6grid: '{}',
+      p6blink: '{}',
+      p6mig06: 1,
+    });
+    const done = { "01-1": 1 };
+    runMigrations(done);
+    // p6open should be removed
+    expect(ls.has("p6open")).toBe(false);
+    // migration flag should be set
+    expect(ls.get("p6mig-open")).toBe("1");
+    // all other 12 keys should remain untouched
+    expect(ls.get("p6done")).toBe('{"01-1":1}');
+    expect(ls.get("p6focus")).toBe("{}");
+    expect(ls.get("p6last")).toBe("1");
+    expect(ls.get("p6full")).toBe("false");
+    expect(ls.get("p6chd")).toBe("{}");
+    expect(ls.get("p6chf")).toBe("{}");
+    expect(ls.get("p6undo")).toBe("[]");
+    expect(ls.get("p6grid")).toBe("{}");
+    expect(ls.get("p6blink")).toBe("{}");
+    expect(ls.get("p6mig02")).toBe("1");
+    expect(ls.get("p6mig06b")).toBe("1");
+    expect(ls.get("p6mig06")).toBe("1");
+    // done object should be unchanged
+    expect(done).toEqual({ "01-1": 1 });
+  });
+  it("p6open removal runs only once (flag prevents re-run)", () => {
+    const ls = fakeStorage({
+      p6mig02: 1,
+      p6mig06b: 1,
+      "p6mig-open": 1,
+      p6open: '["01","04"]',
+    });
+    const done = {};
+    runMigrations(done);
+    // p6open should still exist because migration already ran
+    expect(ls.get("p6open")).toBe('["01","04"]');
+  });
 });

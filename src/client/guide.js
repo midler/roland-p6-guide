@@ -33,12 +33,12 @@ function chipId(a,b){if(!window._CTL){try{KEYS}catch(e){return null}const m={};c
   Object.entries({"TEMPO/VALUE":"tempo",VOLUME:"volume",SHIFT:"shift",PATTERN:"pattern","▶":"play","●":"rec",CTRL1:"ctrl",CTRL2:"ctrl",CTRL3:"ctrl",LOOPER:"looper",DELAY:"delay",FILTER:"filter",SCATTER:"scatter",MFX:"mfx",PITCH:"kpitch",START:"kstart",END:"kend",LEVEL:"klevel",SAMPLING:"sampling","LO-Fi":"lofi",GATE:"gate",DELETE:"del",LOOP:"loop","A/E":"banks","B/F":"banks","C/G":"banks","D/H":"banks","1":"pads","2":"pads","3":"pads","4":"pads","5":"pads","6":"pads",GRANULAR:"gran",KYBD:"kybd",TIE:"tie","OCT−":"octm","OCT+":"octp","OCT-":"octm","MIX IN":"mixin","MIX OUT":"mixout"}).forEach(([k,v])=>add(k,v));
   if(typeof KEYS!=="undefined")window._CTL=m;else return null;}
  return (b&&window._CTL[a+" "+b])||window._CTL[a]||null}
-let curMode="none", curCtrl=null, allModes=false;
+let curMode=store.get("p6mode","none"), curCtrl=store.get("p6ctrl",null), allModes=false;
 function renderModes(){
   const box=document.getElementById("modes");if(!box)return;
   const all=allModes||modes.findIndex(m=>m[0]===curMode)>3;
   box.innerHTML=(all?modes:modes.slice(0,4)).map(([id,l])=>`<button type="button" data-m="${id}" aria-pressed="${id===curMode}">${l}</button>`).join("")+(all?"":`<button type="button" class="more" data-more="1">Ещё: MFX, SAMPLING, при включении</button>`)+(curMode!=="none"?`<p class="small muted modehint">В оранжевой рамке органы, у которых есть функция в этом режиме. Остальные притушены.</p>`:"");
-  box.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>{curMode=b.dataset.m;renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);const nb=box.querySelector(`[data-m="${curMode}"]`);if(nb)nb.focus()});
+  box.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>{curMode=b.dataset.m;store.set("p6mode",curMode);renderModes();renderDevice();if(curCtrl)showCtrl(curCtrl,true);const nb=box.querySelector(`[data-m="${curMode}"]`);if(nb)nb.focus()});
   const mb=box.querySelector("[data-more]");if(mb)mb.onclick=()=>{allModes=true;renderModes();const f=box.querySelector('[data-m="mfx"]');if(f)f.focus()};
 }
 function devLayout(){const E=[];const add=(id,l,x,y,w,h,cls,sec,big)=>E.push({id,l,x,y,w,h,cls,sec,big});
@@ -79,7 +79,7 @@ function renderDevice(){
   const draw=PHONE.matches?`<div class="devwrap split">${half(0,1155,"half-a","Левая часть панели",900)}${half(1155,845,"half-b","Правая часть панели",900)}${strip()}</div>`:`<div class="devwrap">${half(0,2040,"","Панель P-6")}</div>`;
   const rear=zones.flatMap(z=>z.items).filter(c=>["usb","midi"].includes(c.id)).map(c=>`<button type="button" class="ctrl${curMode!=="none"?(c[curMode]?" hot":" dim"):""}" data-id="${c.id}" aria-pressed="${curCtrl===c.id}">${esc(c.l)} <small>сзади</small></button>`).join("");
   dev.innerHTML=`${draw}<div class="rearrow">${rear}<span class="small" style="color:#9aa3b2;align-self:center">Сзади ещё выключатель POWER.</span></div>`;
-  dev.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const inStrip=!!b.closest(".keystrip");curCtrl=b.dataset.id;renderDevice();showCtrl(curCtrl);const nb=dev.querySelector(`${inStrip?".keystrip ":".dev2 "}[data-id="${curCtrl}"][aria-pressed="true"]`)||dev.querySelector(`[data-id="${curCtrl}"]`);if(nb)nb.focus({preventScroll:true})});
+  dev.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const inStrip=!!b.closest(".keystrip");curCtrl=b.dataset.id;store.set("p6ctrl",curCtrl);renderDevice();showCtrl(curCtrl);const nb=dev.querySelector(`${inStrip?".keystrip ":".dev2 "}[data-id="${curCtrl}"][aria-pressed="true"]`)||dev.querySelector(`[data-id="${curCtrl}"]`);if(nb)nb.focus({preventScroll:true})});
 }
 function findCtrl(id){for(const z of zones)for(const c of z.items)if(c.id===id)return c}
 const XSVG=`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
@@ -93,7 +93,7 @@ function showCtrl(id,keep){
   const d=document.getElementById("detail");
   d.innerHTML=`<button type="button" class="btn sheetx" aria-label="Закрыть описание">${XSVG}</button>${ctrlBody(id,curMode)}`;
   d.classList.toggle("sheet",!WIDE.matches);
-  d.querySelector(".sheetx").onclick=()=>{const was=curCtrl;curCtrl=null;d.classList.remove("sheet");d.innerHTML=DETAIL0;renderDevice();const b=document.querySelector(`#device [data-id="${was}"]`);if(b)b.focus()};
+  d.querySelector(".sheetx").onclick=()=>{const was=curCtrl;curCtrl=null;store.set("p6ctrl",curCtrl);d.classList.remove("sheet");d.innerHTML=DETAIL0;renderDevice();const b=document.querySelector(`#device [data-id="${was}"]`);if(b)b.focus()};
   if(!WIDE.matches&&!keep)requestAnimationFrame(()=>{const b=document.querySelector(`#device [data-id="${id}"][aria-pressed="true"]`);if(!b)return;const r=b.getBoundingClientRect(),limit=d.getBoundingClientRect().top-12;
    if(r.bottom>limit)window.scrollBy({top:r.bottom-limit,behavior:"instant"});else if(r.top<8)window.scrollBy({top:r.top-16,behavior:"instant"})});
 
@@ -205,14 +205,13 @@ function trkHTML(t){const id=t.id,vars=trkVars(t),has=vars.length>0,bpm=t.bpm||9
  ${has?`<p class="small muted">Сетка показывает выбранный пример; нажми кнопку примера, чтобы послушать и увидеть его шаги.</p><div id="trk_${id}_gw">${trkGridHTML(id,sel)}</div>`:""}
  <p class="small"><b>Проверка на слух.</b> ${esc(t.ear)}</p></div>`}
 /* ---------------- TALLY (+/− per bar, two series) ---------------- */
-const TALLY={};
+const TALLY=store.get("p6tally",{});
 function tallyHTML(key){const T=TALLY[key]||(TALLY[key]=[Array(8).fill(0),Array(8).fill(0)]);const sym=["·","+","−"],say=["не отмечен","хлопок был","хлопка не было"];
  const sum=r=>{const p=r.filter(x=>x===1).length,m=r.filter(x=>x===2).length,pp=r.some((x,i)=>x===1&&r[i+1]===1),mm=r.some((x,i)=>x===2&&r[i+1]===2);return {p,m,pp,mm,full:p+m===8}};
  const S=T.map(sum),both=S[0].full&&S[1].full;
  return `<div class="tally" id="tally_${key}"><p class="small"><b>Журнал.</b> Нажимай клетку такта: «+» — хлопок был, «−» — не было.</p>${T.map((r,ri)=>`<div class="tallyrow"><span class="small">Серия ${ri+1}</span><div class="earopts steps8" role="group" aria-label="Серия ${ri+1}">${r.map((v,i)=>`<button type="button" class="btn" data-tally="${key}" data-r="${ri}" data-i="${i}" aria-label="Серия ${ri+1}, такт ${i+1}: ${say[v]}">${sym[v]}</button>`).join("")}</div><span class="small muted">+ ${S[ri].p} · − ${S[ri].m}${S[ri].pp?" · два «+» подряд":""}${S[ri].mm?" · две паузы подряд":""}</span></div>`).join("")}
  <div aria-live="polite">${both?`<p class="small">${fmt((S[0].p===S[1].p?`В обеих сериях по ${S[0].p} — так тоже бывает, даже ровно 4 и 4.`:`Хлопков ${S[0].p} и ${S[1].p}: серии разные, и это нормально.`)+" Вероятность бросается заново на каждом проходе шага, поэтому подряд могут выпасть и два хлопка, и две паузы. А с ⟨P.2_4⟩ хлопок всегда во 2-м и 6-м тактах.")}</p>`:""}</div></div>`}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-tally]");if(!b)return;const k=b.dataset.tally,T=TALLY[k];T[+b.dataset.r][+b.dataset.i]=(T[+b.dataset.r][+b.dataset.i]+1)%3;
- const el=document.getElementById("tally_"+k);el.outerHTML=tallyHTML(k);const f=document.querySelector(`#tally_${k} [data-r="${b.dataset.r}"][data-i="${b.dataset.i}"]`);if(f)f.focus()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tally]");if(!b)return;const k=b.dataset.tally,T=TALLY[k];T[+b.dataset.r][+b.dataset.i]=(T[+b.dataset.r][+b.dataset.i]+1)%3;store.set("p6tally",TALLY);const el=document.getElementById("tally_"+k);el.outerHTML=tallyHTML(k);const f=document.querySelector(`#tally_${k} [data-r="${b.dataset.r}"][data-i="${b.dataset.i}"]`);if(f)f.focus()});
 const diagState={};
 function diagHTML(id){const D=DIAGS[id],st=diagState[id]||(diagState[id]={c:Math.floor(Math.random()*D.cases.length),log:[],why:null}),C=D.cases[st.c];
  const fixed=st.log.includes(C.fix),ok=st.why===C.why;
@@ -228,7 +227,7 @@ document.addEventListener("click",e=>{
  const w=e.target.closest("[data-diagwhy]");if(w){const id=w.dataset.diagwhy;diagState[id].why=+w.dataset.a;diagRender(id,`[data-diagwhy][data-a="${w.dataset.a}"]`);return}
  const n=e.target.closest("[data-diagnew]");if(n){const id=n.dataset.diagnew,st=diagState[id];st.c=(st.c+1)%DIAGS[id].cases.length;st.log=[];st.why=null;diagRender(id,"[data-diagnew]")}
 });
-const earState={};
+const earState=store.get("p6ear",{});
 function earBtns(){const L=id=>{const b=document.querySelector(`[data-earv="${id}"]`);return b?(b.dataset.lbl||id.slice(-1)):""};
  document.querySelectorAll("[data-earv]").forEach(b=>{const id=b.dataset.earv,lb=b.dataset.lbl||id.slice(-1),pl=seqPlaying===id,q=seqNext===id;b.setAttribute("aria-pressed",pl);b.classList.toggle("primary",pl);b.classList.toggle("queued",q);b.textContent=(pl?"♪ ":q?"→ ":"▶ ")+lb});
  document.querySelectorAll("[data-earstop]").forEach(x=>{const g=x.dataset.earstop,on=!!seqPlaying&&seqPlaying.startsWith(g);x.hidden=!on;const st=document.getElementById(g+"st");if(st)st.textContent=on?`Звучит ${L(seqPlaying)}`+(seqNext&&seqNext.startsWith(g)?`, с нового такта — ${L(seqNext)}`:""):""})}
@@ -245,6 +244,8 @@ function earHTML(eid){const E=EARS[eid],st=earState[eid]||(earState[eid]={v:Math
  <p class="earrow"><button type="button" class="btn" data-earshow="${eid}" aria-expanded="${st.show}">${st.show?"Скрыть шаги":"Показать шаги"}</button>${E.vars.length>1?`<button type="button" class="btn" data-earnew="${eid}">Другое задание</button>`:""}</p>
  ${st.show?gridHTML(gridState[gid],gid):""}
  <div class="box task"><h4>Повтори на P-6</h4><p>${fmt(ok||!E.p6pre?(V.p6||E.p6):E.p6pre)}</p></div></div>`}
+  earState[eid]=st;
+  store.set("p6ear",earState);
 function earRender(eid,focusSel){const el=document.getElementById("ear_"+eid);if(!el)return;el.outerHTML=earHTML(eid);earBtns();if(focusSel){const f=document.querySelector(`#ear_${eid} ${focusSel}`);if(f)f.focus()}}
 document.addEventListener("click",e=>{
  const v=e.target.closest("[data-earv]");if(v){const id=v.dataset.earv,c=ac();if(!c)return;if(c.state==="suspended")c.resume();{const m=id.match(/^trk_(.+)_([A-Z])$/);if(m&&!v.dataset.toggle)trkSelect(m[1],m[2])}
@@ -252,9 +253,9 @@ document.addEventListener("click",e=>{
   if(seqPlaying&&seqPlaying.slice(0,-1)===id.slice(0,-1)){seqNext=id;earBtns();return}
   playSeq(id);return}
  const sp=e.target.closest("[data-earstop]");if(sp){stopSeq();const v=sp.parentElement.querySelector("[data-earv]");if(v)v.focus();return}
- const a=e.target.closest("[data-earans]");if(a){const eid=a.dataset.earans,st=earState[eid];st.ans=+a.dataset.a;if(st.ans===EARS[eid].vars[st.v].ans)st.show=true;earRender(eid,`[data-a="${a.dataset.a}"]`);return}
- const sh=e.target.closest("[data-earshow]");if(sh){const eid=sh.dataset.earshow;earState[eid].show=!earState[eid].show;earRender(eid,"[data-earshow]");return}
- const nw=e.target.closest("[data-earnew]");if(nw){const eid=nw.dataset.earnew,st=earState[eid],n=EARS[eid].vars.length;if(seqPlaying&&seqPlaying.startsWith(`ear_${eid}_`))stopSeq();st.v=(st.v+1+Math.floor(Math.random()*(n-1)))%n;st.ans=null;st.show=false;earRender(eid,"[data-earnew]");return}
+ const a=e.target.closest("[data-earans]");if(a){const eid=a.dataset.earans,st=earState[eid];st.ans=+a.dataset.a;if(st.ans===EARS[eid].vars[st.v].ans)st.show=true;earState[eid]=st;store.set("p6ear",earState);earRender(eid,`[data-a="${a.dataset.a}"]`);return}
+ const sh=e.target.closest("[data-earshow]");if(sh){const eid=sh.dataset.earshow;earState[eid].show=!earState[eid].show;earState[eid]=earState[eid];store.set("p6ear",earState);earRender(eid,"[data-earshow]");return}
+ const nw=e.target.closest("[data-earnew]");if(nw){const eid=nw.dataset.earnew,st=earState[eid],n=EARS[eid].vars.length;if(seqPlaying&&seqPlaying.startsWith(`ear_${eid}_`))stopSeq();st.v=(st.v+1+Math.floor(Math.random()*(n-1)))%n;st.ans=null;st.show=false;earState[eid]=st;store.set("p6ear",earState);earRender(eid,"[data-earnew]");return}
 });
 document.addEventListener("click",e=>{
  const ch=e.target.closest("[data-chord]");if(ch){const c=ac();if(c){if(c.state==="suspended")c.resume();ch.dataset.chord.split(",").map(Number).forEach(n=>tone(c.currentTime+.02,1.2,60+n,.8,"tone"))}return}
@@ -292,7 +293,7 @@ function stepsHTML(l){const sp=PARTS[l.n]||[];const letters="абвг";let out="
   const id=`s${l.n}-${i}`,on=done[l.n+"-"+i],pp=stepParts(st);
   out+=`<li class="${on?"on":""}${pp?" hasparts":""}" data-si="${i}"><input type="checkbox" id="${id}" data-k="${l.n}-${i}"${on?" checked":""}><label for="${id}">${fmt(st)}</label>${pp?`<ol class="parts" aria-label="То же по действиям">${pp.map(x=>`<li><button type="button" class="pt" aria-pressed="false"><span>${fmt(x)}</span></button></li>`).join("")}</ol>`:""}</li>`});
  return out}
-function refLabel(l){const p=[];if(GRIDS[l.n]||TRACK.some(t=>t.n===l.n&&t.start))p.push("сетки");if(l.chords)p.push("аккорды");if(l.table)p.push("таблицу");return p.length?p.join(" и ").replace(/ и (?=.* и )/,", ")+" урока":""}
+function refLabel(l){const p=[];if(GRIDS[l.n]||TRACK.some(t=>t.n===l.n&&t.start))p.push("сетки");if(l.chords)p.push("аккорды");if(l.table)p.push("таблицу");if(TRACK.some(t=>t.n===l.n||(t.also||[]).includes(l.n)))p.push("треки");if(l.ear)p.push("на слух");if(l.diag)p.push("диагностику");if(l.full)p.push("планы Б");return p.length?p.join(" и ").replace(/ и (?=.* и )/,", ")+" урока":""}
 function stepParts(st){if(typeof st!=="string")return null;const out=[];
  if(st.includes("?"))return null;
  for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}out.push(se)}
@@ -510,6 +511,7 @@ if(document.getElementById("roll"))document.getElementById("roll").onclick=roll;
 function helpNowHTML(){const ul=a=>`<ul class="drill">${a.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;return `<p><b>Нет звука</b></p>${ul(NOSOUND)}<p><b>Откатить или остановить</b></p>${ul(UNDOIT)}`}
 function renderCheats(q){
   if(!document.getElementById("cheatBody"))return;
+  const saved=sessionStorage.getItem("p6cheatSearch");if(q===undefined)q=saved||"";if(q!==saved)sessionStorage.setItem("p6cheatSearch",q);
   const found=searchCheats(q),{words,rows}=found;q=found.q;
   const row=r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`,grp=t=>`<tr class="grp"><th colspan="3">${t}</th></tr>`;
   const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)).filter(Boolean),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),"ru",{numeric:true}));
@@ -517,7 +519,7 @@ function renderCheats(q){
   document.getElementById("cheatBody").innerHTML=(silent?`<tr><td colspan="3">${helpNowHTML()}<p>${help}</p></td></tr>`:"")+(!words.length?grp("Каждый день")+day.map(row).join("")+grp("Всё остальное, по урокам")+rest.map(row).join(""):silent?"":rows.length?rows.map(row).join(""):`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект». Если что-то идёт не так на приборе: ${help}.</td></tr>`);
   bindOpenLinks(document.getElementById("cheatBody"));
 }
-if(document.getElementById("q"))document.getElementById("q").addEventListener("input",e=>renderCheats(e.target.value));
+if(document.getElementById("q")){const q=document.getElementById("q");q.addEventListener("input",e=>renderCheats(e.target.value));if(q.value===undefined||q.value===""){const saved=sessionStorage.getItem("p6cheatSearch");if(saved){q.value=saved;renderCheats(saved)}}}
 if(document.getElementById("vidList"))document.getElementById("vidList").innerHTML=vidGroups.map(g=>`<h2 style="grid-column:1/-1;margin-top:6px">${esc(g.name)}</h2>`+g.items.map(v=>`<div class="card vid"><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])} <span aria-hidden="true">↗</span></a><p class="small muted">${esc(relabel(v[2]))}${v[3].length?" К урокам: "+v[3].map(n=>`<a href="#${lessonHash(n)}" data-open="${n}">${lbl(n)}</a>`).join(", ")+".":""}</p></div>`).join("")).join("")+`<h2 style="grid-column:1/-1;margin-top:6px">Сайты и программы</h2>`+Object.values(LINKS).map(L=>`<div class="card vid"><a href="${L[1]}" target="_blank" rel="noopener">${esc(L[0])} <span aria-hidden="true">↗</span></a><p class="small muted">${esc(relabel(L[2]))}</p></div>`).join("");
 if(document.getElementById("plan"))document.getElementById("plan").innerHTML=plan.map(p=>`<div class="wk"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
 function recipeHTML(r){const id="rc_"+r.id;useGrid(id,r.grid);
@@ -587,9 +589,9 @@ function menusHTML(q){const N=t=>t.toLowerCase().replace(/ё/g,"е");q=N(q||"").
   <dl class="mlist">${its.map(it=>`<div class="mrow"><dt>${it[0]?`<span class="lcd">${esc(it[0])}</span>`:""}</dt><dd><b>${esc(it[1])}</b>${/ Паттерн\.$/.test(it[3])?` <span class="ptag">в паттерне</span>`:""}${it[4]?` <span class="mknob">ручка ${fmt(it[4].split(", ")[0].split("+").map(x=>"["+x+"]").join(" + "))}${it[4].includes(",")?" "+esc(it[4].split(", ").slice(1).join(", ")):""}</span>`:""}<br>${fmt(it[3].replace(/ Паттерн\.$/,""))}<span class="mval">${fmt(it[2])}</span></dd></div>`).join("")}</dl>
   <p class="small"><a href="${M}${m.page}.html" target="_blank" rel="noopener">Этот раздел в руководстве Roland <span aria-hidden="true">↗</span></a></p></details>`}).join("");
  return shown?html:`<p class="muted">Ничего не нашлось. Попробуй ⟨vOL⟩ или слово по-русски: «метроном», «реверб», «гранул».</p>`.replace(/⟨([^⟩]+)⟩/g,'<span class="lcd">$1</span>')}
-function renderMenus(q){if(!document.getElementById("menuList"))return;document.getElementById("menuList").innerHTML=menusHTML(q);const n=document.querySelectorAll("#menuList .mrow").length;document.getElementById("mCount").textContent=q&&q.trim()?`Найдено пунктов: ${n}`:""}
-if(document.getElementById("mq"))document.getElementById("mq").addEventListener("input",e=>renderMenus(e.target.value));
-renderMenus("");
+function renderMenus(q){if(!document.getElementById("menuList"))return;const saved=sessionStorage.getItem("p6menuSearch");if(q!==saved)sessionStorage.setItem("p6menuSearch",q);document.getElementById("menuList").innerHTML=menusHTML(q);const n=document.querySelectorAll("#menuList .mrow").length;document.getElementById("mCount").textContent=q&&q.trim()?`Найдено пунктов: ${n}`:""}
+if(document.getElementById("mq")){const mq=document.getElementById("mq");mq.addEventListener("input",e=>renderMenus(e.target.value));if(mq.value===undefined||mq.value===""){const saved=sessionStorage.getItem("p6menuSearch");if(saved){mq.value=saved;renderMenus(saved)}}}
+const savedMenu=sessionStorage.getItem("p6menuSearch");if(savedMenu)renderMenus(savedMenu);else renderMenus("");
 if(document.getElementById("aboutMore"))document.getElementById("aboutMore").innerHTML=`<div class="card" id="helpNow"><h2>Нет звука или всё пошло не так</h2>${helpNowHTML()}</div>
 <div class="card"><h2>Если что-то не так</h2><p class="muted small" style="margin:8px 0 10px">Ответы из справочного центра Roland и обзоров.</p><div class="facts">${TROUBLE.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>
 <div class="card"><h2>Советы сообщества</h2><p class="muted small" style="margin:8px 0 10px">Приёмы владельцев P-6 с форума Elektronauts. Это не руководство Roland: проверяй на своём приборе.</p><div class="facts">${COMMUNITY.map(t=>`<div class="fact"><h3>${esc(t[0])}</h3><p>${fmt(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Источник <span aria-hidden="true">↗</span></a></p></div>`).join("")}</div></div>`;
@@ -601,6 +603,15 @@ function pageHref(h){const v=h.slice(1);if(v==="recipes")return pageUrl("tracks"
 function fixLinks(root){if(!root.querySelectorAll)return;root.querySelectorAll("kbd,.lcd").forEach(e=>e.setAttribute("translate","no"));root.querySelectorAll('a[href^="#"]').forEach(a=>{const u=pageHref(a.getAttribute("href"));if(u)a.setAttribute("href",u)});bindOpenLinks(root)}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fixLinks(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
 function initPage(){
+  // Restore focus after page transition using sessionStorage
+  const savedFocus = sessionStorage.getItem("p6focusTarget");
+  if (savedFocus) {
+    try {
+      const target = document.querySelector(savedFocus);
+      if (target) target.focus({preventScroll: true});
+    } catch (e) {}
+    sessionStorage.removeItem("p6focusTarget");
+  }
   const h=document.querySelector("main").dataset.page,br=(document.getElementById("v-branch")||{dataset:{}}).dataset.sec||null;
   if(h==="tracks"){const lcd=document.querySelector("#tracksBox .troot.complete .lcd");if(lcd&&!store.get("p6blink",0)){store.set("p6blink",1);lcd.classList.remove("blink");void lcd.offsetWidth;lcd.classList.add("blink");lcd.addEventListener("animationend",()=>lcd.classList.remove("blink"),{once:true})}}
   if(br)renderBranch(br);
@@ -622,6 +633,34 @@ function openDeep(d){const det=[...document.querySelectorAll(`details[data-n="${
  const sc=()=>tgt.scrollIntoView({block:d.s!=null?"center":"start",behavior:"instant"});sc();setTimeout(sc,150);const f=d.s!=null?tgt.querySelector("input"):det.querySelector("summary");if(f){f.dataset.progfocus="1";f.addEventListener("blur",()=>delete f.dataset.progfocus,{once:true});f.focus({preventScroll:true})}}
 if(window.ResizeObserver){const tb=document.querySelector("nav.tabs");new ResizeObserver(()=>document.documentElement.classList.toggle("bigtext",parseFloat(getComputedStyle(document.documentElement).fontSize)>=24)).observe(document.body);new ResizeObserver(()=>{const r=document.documentElement.style;if(getComputedStyle(tb).position==="fixed")r.setProperty("--tabh",tb.offsetHeight+"px");else r.removeProperty("--tabh")}).observe(tb)}
 document.querySelector("[data-skip]").addEventListener("click",e=>{e.preventDefault();const v=document.querySelector("section.view:not([hidden]) h2")||document.getElementById("main");if(!v.hasAttribute("tabindex"))v.setAttribute("tabindex","-1");v.focus()});
+// Save focus target before navigation
+document.addEventListener("focusin",e=>{
+  const t=e.target;
+  if(!t)return;
+  // Only save focus for interactive elements we care about
+  if(t.matches('[data-tally], [data-id], [data-m], [data-earv], [data-earans], [data-earshow], [data-earnew], [data-focus], [data-fnext], [data-fprev], [data-fref], [data-tosteps], #q, #mq, .btn, button, input, a[href]')){
+    try{
+      let sel="";
+      if(t.id) sel="#"+t.id;
+      else if(t.dataset.tally) sel=`[data-tally="${t.dataset.tally}"][data-r="${t.dataset.r}"][data-i="${t.dataset.i}"]`;
+      else if(t.dataset.id) sel=`[data-id="${t.dataset.id}"]`;
+      else if(t.dataset.m) sel=`[data-m="${t.dataset.m}"]`;
+      else if(t.dataset.earv) sel=`[data-earv="${t.dataset.earv}"]`;
+      else if(t.dataset.earans) sel=`[data-earans="${t.dataset.earans}"][data-a="${t.dataset.a}"]`;
+      else if(t.dataset.earshow) sel=`[data-earshow="${t.dataset.earshow}"]`;
+      else if(t.dataset.earnew) sel=`[data-earnew="${t.dataset.earnew}"]`;
+      else if(t.dataset.focus) sel=`[data-focus="${t.dataset.focus}"]`;
+      else if(t.dataset.fnext) sel=`[data-fnext="${t.dataset.fnext}"]`;
+      else if(t.dataset.fprev) sel=`[data-fprev="${t.dataset.fprev}"]`;
+      else if(t.dataset.fref) sel=`[data-fref="${t.dataset.fref}"]`;
+      else if(t.dataset.tosteps) sel=`[data-tosteps="${t.dataset.tosteps}"]`;
+      else if(t.id==="q") sel="#q";
+      else if(t.id==="mq") sel="#mq";
+      else return;
+      sessionStorage.setItem("p6focusTarget",sel);
+    }catch(e){}
+  }
+});
 renderModes();
 renderDevice();
 renderLessons();

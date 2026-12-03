@@ -1,16 +1,42 @@
 ---
-// Unknown address: go to the start page, as an unknown #hash did on the old one-page site.
-const base = import.meta.env.BASE_URL;
+// Unknown address: render the start page directly instead of redirecting.
+import Base from "../layouts/Base.astro";
 ---
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content={`0; url=${base}`}>
-<title>Тренажёр Roland P-6</title>
-</head>
-<body>
-<p><a href={base}>Тренажёр Roland P-6</a></p>
-</body>
-</html>
+<Base title="Тренажёр Roland P-6" lcd="P-6" tab="start" view="start">
+<section class="view" id="v-start">
+  <div class="resume" id="resumeStart"></div>
+  <div class="card">
+    <h2>Страница не найдена</h2>
+    <p class="muted small">Запрошенный адрес не существует. Ниже — главная страница тренажёра.</p>
+  </div>
+  <div class="card">
+    <h2>Как проходить курс</h2>
+    <p class="muted small" style="margin:8px 0 10px">Темп выбираешь сам. У каждого урока написано, сколько занятий по 30 минут он займёт, а длинные уроки разбиты на части.</p>
+    <div class="plan" id="plan"></div>
+  </div>
+  <div class="grid2">
+    <div class="card legend">
+      <h2>Как читать гайд</h2>
+      <div><kbd>SHIFT</kbd><span class="plus">+</span><kbd>G <span class="fn">VOICE</span></kbd><span>держи первую кнопку и нажми вторую</span></div>
+      <div><kbd>C♯ <span class="fn">ENTER</span></kbd><span>кнопка-шаг: на ней нота и функция мелким шрифтом</span></div>
+      <div><kbd>▶ <span class="fn">COPY</span></kbd><span>вторая функция кнопки, подписанная рядом с ней мелким шрифтом. Работает вместе с SHIFT. Отдельной кнопки COPY нет: это кнопка старта ▶ с зажатым SHIFT</span></div>
+      <div><span class="term termlook">сабстеп</span><span>слово с пунктиром можно нажать: под абзацем появится короткое пояснение и номер урока</span></div>
+      <div><span class="lcd">donE</span><span>что появится на дисплее (буквы как на 7-сегментном экране)</span></div>
+      <div><kbd>▶</kbd> <kbd>●</kbd><span>старт/стоп и запись</span></div>
+      <p class="small muted">Совет из «ЗОЖ» Vladislav CREW: сначала покрути прибор и посмотри ролики, потом перечитай руководство. Через месяц сочетания с SHIFT запоминаются сами.</p>
+      <p class="small muted">«Главный экран» — режим, в котором дисплей показывает темп (сразу после включения). Почти все меню закрываются кнопкой <kbd>C <span class="fn">EXIT</span></kbd>, иногда её нужно нажать дважды.</p>
+    </div>
+    <div class="card legend">
+      <h2>Три правила P-6</h2>
+      <div class="facts">
+      <div class="fact"><h3><span class="n">1</span>Сохраняй вручную</h3><p>Точка в правом нижнем углу дисплея означает несохранённые правки. При выключении они пропадут, в том числе если сядет батарея: красный индикатор CHARGE значит, что до отключения меньше 30 минут. Сохранение: <kbd>SHIFT</kbd><span class="plus">+</span><kbd>TIE <span class="fn">WRITE</span></kbd>. Сами записанные сэмплы сохраняются сразу, вручную сохранять нужно настройки пэдов, паттерны и эффекты. Перед сохранением останови паттерн кнопкой <kbd>▶</kbd>: во время игры дисплей пишет <span class="lcd">StoP</span> и не сохраняет.</p></div>
+      <div class="fact"><h3><span class="n">2</span>Сэмплы общие, паттерны свои</h3><p>48 сэмплов (8 банков × 6 пэдов) и их настройки одни на все 64 паттерна. Гранулярный пэд, мьюты и темп хранятся в паттерне.</p></div>
+      <div class="fact"><h3><span class="n">3</span>Сначала бэкап</h3><p>Сброс к заводским настройкам не возвращает заводские сэмплы. Их можно только скачать с сайта Roland. Поэтому сразу после первого знакомства с прибором идёт экспорт на компьютер.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</Base>
+<script>
+  import "../client/guide.js";
+</script>

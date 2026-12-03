@@ -6,7 +6,7 @@ export function swList(files) {
     if (f.startsWith("audio/") && f.endsWith(".mp3")) audio.push(f);
     else if (f === "index.html") core.push("./");
     else if (f.endsWith("/index.html")) core.push(f.slice(0, -"index.html".length));
-    else if (f === "404.html" || f === "sw.js" || f.endsWith(".map") || f.endsWith(".html")) continue;
+    else if (f === "sw.js" || f.endsWith(".map") || f.endsWith(".html")) continue;
     else core.push(f);
   }
   return { core: core.sort(), audio: audio.sort() };
