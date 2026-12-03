@@ -29,7 +29,8 @@ test("old marks, current step and grid edits are kept", async ({ page }) => {
   await expect(page.locator("#ptext")).toContainText("2 из 81 шага");
   await page.goto("challenges/");
   await expect(page.locator("#chCount")).toContainText("Сделано заданий: 1 из 29");
-  expect(await page.evaluate(() => localStorage.getItem("p6open"))).toBe('["04"]');
+  expect(await page.evaluate(() => localStorage.getItem("p6open"))).toBe(null);
+  expect(await page.evaluate(() => localStorage.getItem("p6mig-open"))).toBe("1");
 });
 
 test("a progress code copied on the old site loads on the new one", async ({ page }) => {

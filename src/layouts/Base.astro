@@ -26,6 +26,7 @@ const cur = (t: string) => (Astro.url.pathname === pageUrl(t) ? "page" : tab ===
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 </head>
 <body data-view={view}>
+<a class="skip" href="#main" data-skip>К содержимому</a>
 <header class="wrap hero">
   <div class="knobs" aria-hidden="true"><i></i><i></i><i></i><span class="gap"></span><i class="w"></i><i class="w"></i></div>
   <div class="lcdline"><span class="lcd big" id="lcdHero">{lcd}</span><span class="meta">По официальному руководству Roland, система Ver.&nbsp;1.02</span></div>
@@ -33,7 +34,6 @@ const cur = (t: string) => (Astro.url.pathname === pageUrl(t) ? "page" : tab ===
   <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах.<span class="ldx"> Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</span></p>
 </header>
 
-<a class="skip" href="#" data-skip>К содержимому</a>
 <nav class="tabs" aria-label="Разделы">
   <div class="wrap">
     <a href={pageUrl("start")} aria-current={cur("start")}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Старт</span></a>
