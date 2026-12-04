@@ -35,10 +35,11 @@ test("every internal link works", async ({ page, request }) => {
   expect(problems).toEqual([]);
 });
 
-test("an unknown address leads to the start page", async ({ page }) => {
+test("an unknown address renders the not-found page with the start content", async ({ page }) => {
   await page.goto("l/zzz/");
-  await expect(page).toHaveURL(/\/roland-p6-guide\/$/);
+  await expect(page).toHaveTitle("Страница не найдена · Тренажёр Roland P-6");
   await expect(page.locator("#v-start")).toBeVisible();
+  await expect(page.locator("body")).toContainText("Страница не найдена");
 });
 
 test("«О приборе: нет звука» from the cheat sheet opens the block on the other page", async ({ page }) => {

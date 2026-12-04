@@ -238,14 +238,15 @@ function earHTML(eid){const E=EARS[eid],st=earState[eid]||(earState[eid]={v:Math
  const ok=st.ans!=null&&st.ans===V.ans;
  const fb=st.ans==null?"":ok?`<p class="earfb ok">Верно. ${fmt(V.why)}</p>`:`<p class="earfb no">Пока нет. ${fmt(E.pick==="step"?`Двойной удар звучит ${st.ans<V.ans?"позже":"раньше"} шага ${st.ans}.`:E.hint)} Послушай A и B ещё раз.</p>`;
  const gid=`ear_${eid}_g${st.v}`;if(st.show)useGrid(gid,{t:V.gt||"Пример B по шагам",bpm:V.bpmB||E.bpm,rows:V.B,hl:V.hl,hlr:V.hlr??0,note:V.gnote||"Рамкой отмечены шаги, которые отличаются от A."});
- return `<div class="seq ear" id="ear_${eid}"><div class="seq-head"><h4>${esc(E.t)}</h4><span class="ctl">${E.bpm?`<span>${E.bpm} BPM</span>`:""}${["A","B"].map(v=>`<button type="button" class="btn" data-earv="ear_${eid}_${v}" aria-pressed="false" aria-label="Пример ${v}">▶ ${v}</button>`).join("")}<button type="button" class="btn" data-earstop="ear_${eid}_" hidden>■ Стоп</button></span></div><p class="small muted earstat" id="ear_${eid}_st" aria-live="polite"></p>
+  earState[eid]=st;
+  store.set("p6ear",earState);
+  return `<div class="seq ear" id="ear_${eid}"><div class="seq-head"><h4>${esc(E.t)}</h4><span class="ctl">${E.bpm?`<span>${E.bpm} BPM</span>`:""}${["A","B"].map(v=>`<button type="button" class="btn" data-earv="ear_${eid}_${v}" aria-pressed="false" aria-label="Пример ${v}">▶ ${v}</button>`).join("")}<button type="button" class="btn" data-earstop="ear_${eid}_" hidden>■ Стоп</button></span></div><p class="small muted earstat" id="ear_${eid}_st" aria-live="polite"></p>
  <p class="small">${fmt(E.intro)} Включи A, потом выбери B прямо во время игры: текущий такт доиграет, и с первой доли следующего зазвучит B. Обратно — так же.</p>
  <p><b>${esc(E.q)}</b></p><div class="earopts${E.pick==="step"?" steps16":""}" role="group" aria-label="${esc(E.q)}">${opts}</div><div aria-live="polite">${fb}</div>
  <p class="earrow"><button type="button" class="btn" data-earshow="${eid}" aria-expanded="${st.show}">${st.show?"Скрыть шаги":"Показать шаги"}</button>${E.vars.length>1?`<button type="button" class="btn" data-earnew="${eid}">Другое задание</button>`:""}</p>
  ${st.show?gridHTML(gridState[gid],gid):""}
- <div class="box task"><h4>Повтори на P-6</h4><p>${fmt(ok||!E.p6pre?(V.p6||E.p6):E.p6pre)}</p></div></div>`}
-  earState[eid]=st;
-  store.set("p6ear",earState);
+ <div class="box task"><h4>Повтори на P-6</h4><p>${fmt(ok||!E.p6pre?(V.p6||E.p6):E.p6pre)}</p></div></div>`;
+}
 function earRender(eid,focusSel){const el=document.getElementById("ear_"+eid);if(!el)return;el.outerHTML=earHTML(eid);earBtns();if(focusSel){const f=document.querySelector(`#ear_${eid} ${focusSel}`);if(f)f.focus()}}
 document.addEventListener("click",e=>{
  const v=e.target.closest("[data-earv]");if(v){const id=v.dataset.earv,c=ac();if(!c)return;if(c.state==="suspended")c.resume();{const m=id.match(/^trk_(.+)_([A-Z])$/);if(m&&!v.dataset.toggle)trkSelect(m[1],m[2])}

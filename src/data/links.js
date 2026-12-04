@@ -10,4 +10,4 @@ export const LINKS={
  factory:["Заводские сэмплы и паттерны","https://www.roland.com/global/support/by_product/p-6/updates_drivers/e56e996e-88d3-4132-a778-d399ed68901b/","Архив Roland, чтобы вернуть заводские звуки после сброса."],
  ableton:["Ableton Live","https://www.ableton.com/","DAW для записи P-6 по USB (урок 22)."]};
 export const LESSON_LINKS={"23":["freesound","pixabay","n99","akwf","audacity","digichain","sampletool"],"19":["digichain","audacity","sampletool"],"16":["akwf","digichain"],"14":["sampletool","factory"],"00":["factory"],"27":["factory"],"22":["ableton"]};
-export const TIPS=new Set(["01-8","02-4","02-6","02-10","02-11","02-12","09-7","13-8","19-2","21-3","T2-6"]);
+export const TIPS=new Set(["00-8","02-4","02-6","02-10","02-11","02-12","09-7","13-8","19-2","21-3","27-4","27-5","27-6","T2-6"]);
