@@ -171,7 +171,7 @@ function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqNext=null;document.q
 function playSeq(id){const c=ac();if(!c)return;if(c.state==="suspended")c.resume();
  if(seqPlaying===id){stopSeq();return}stopSeq();seqPlaying=id;let g=gridState[id];let stepDur=60/g.bpm/spb(g);let step=0,next=c.currentTime+.05,bars=0;
  {const pb=document.querySelector(`[data-play="${id}"]`);if(pb){pb.textContent="■ Стоп";pb.setAttribute("aria-pressed","true")}}earBtns()
- seqTimer=setInterval(()=>{while(next<c.currentTime+.12){if(step===0&&seqNext){id=seqNext;seqNext=null;g=gridState[id];stepDur=60/g.bpm/spb(g);seqPlaying=id;bars=0;earBtns();{const m=id.match(/^trk_(.+)_([A-Z])$/);if(m){const mm=m;setTimeout(()=>trkSelect(mm[1],mm[2]),Math.max(0,(next-c.currentTime)*1000))}}}const i=step+1,tn=next-((g.swing&&i%2===0)?g.swing*stepDur:0);
+ seqTimer=setInterval(()=>{while(next<c.currentTime+.12){if(step===0&&seqNext){id=seqNext;seqNext=null;g=gridState[id];stepDur=60/g.bpm/spb(g);seqPlaying=id;bars=0;earBtns();{const m=id.match(/^trk_(.+)_([A-Z])$/);if(m){const mm=m;setTimeout(()=>trkSelect(mm[1],mm[2]),Math.max(0,(next-c.currentTime)*1000))}}}const i=step+1,tn=next-((g.swing&&i%4===3)?g.swing*stepDur:0);
   g.rows.forEach((r,ri)=>{CUR_LP=(r.lpS&&r.lpS[i])||r.lp||0;
    if(r.k==="tone"||r.k==="pad"){const bar=r.bars[bars%r.bars.length];bar.filter(x=>x[0]===i).forEach(x=>{if(x[4]&&Math.random()*100>x[4])return;(Array.isArray(x[2])?x[2]:[x[2]]).forEach(m=>tone(tn,x[1]*stepDur,m,r.vol||1,r.k))});return}
    if(!r.s.includes(i))return;
