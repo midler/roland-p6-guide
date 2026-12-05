@@ -1,20 +1,21 @@
 // Re-capture the text baseline fixture from the BUILT new site (path routing), e.g. after an
 // intentional lesson-text change. The sibling capture-baseline.mjs targets the old one-page
-// hash-URL site and does not work here. Lesson ids come from the existing fixture.
-// Usage: npm run build && node scripts/serve-dist.mjs 4329 & then:
-//   node scripts/capture-baseline-paths.mjs > tests/fixtures/baseline.json
+// hash-URL site and does not work here. Lesson ids come from src/data/lessons.js, so a new
+// lesson gets a baseline entry (and e2e text coverage) automatically.
+// Safe to run as `node scripts/capture-baseline-paths.mjs > tests/fixtures/baseline.json`:
+// the fixture is never read, so the shell's redirect truncation is harmless.
+// Usage: npm run build, then `node scripts/serve-dist.mjs 4329 &`, then the command above.
 // Gotcha: localStorage is cleared before every page, so the one-time 00/01 swap migration would
 // re-run and flip p6full marks mid-capture (lesson 01 comes out in step mode). The script seeds
 // p6mig-swap=1 to keep migrations quiet.
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { chromium } from "@playwright/test";
+import { lessons } from "../src/data/lessons.js";
 import { normText, SEED_SCRIPT } from "../tests/text-utils.js";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const BASE = "http://127.0.0.1:4329/roland-p6-guide/";
-const old = JSON.parse(readFileSync(path.join(ROOT, "tests/fixtures/baseline.json"), "utf8"));
 const browser = await chromium.launch({ executablePath: process.env.P6_CHROMIUM || "/ms-playwright/chromium-1255/chrome-linux64/chrome" });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await ctx.addInitScript(SEED_SCRIPT);
@@ -36,8 +37,8 @@ const textOf = sel => page.evaluate(([sel, norm]) => {
   return new Function("s", norm)(c.textContent);
 }, [sel, normText.toString().replace(/^[^{]*\{|\}$/g, "")]);
 
-const out = { source: old.source, lessons: {}, pages: {}, search: { cheats: {}, menus: {} } };
-for (const id of Object.keys(old.lessons)) {
+const out = { source: BASE, lessons: {}, pages: {}, search: { cheats: {}, menus: {} } };
+for (const { n: id } of lessons) {
   await open(`l/${id}/`);
   const step = await textOf(`details[data-n="${id}"]`);
   const head = await page.evaluate(id => { const s = document.querySelector(`details[data-n="${id}"] summary`); return s ? s.textContent.replace(/\s+/g, " ").trim() : null; }, id);
