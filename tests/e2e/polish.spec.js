@@ -69,7 +69,7 @@ test("a lesson row has a readable name and a hover state", async ({ page }) => {
   const row = page.locator('#lessonList a.lrow[href$="/l/04/"]');
   const name = await row.getAttribute("aria-label");
   const t = lessons.find(l => l.n === "04").t;
-  expect(name).toBe(`Урок 04 · ${t}, ≈ 2 занятия по 30 минут, пройдено 1 из 12 шагов`);
+  expect(name).toBe(`Урок 04 · ${t}, уровень 2, ≈ 2 занятия по 30 минут, пройдено 1 из 12 шагов`);
   const rest = await row.evaluate(a => getComputedStyle(a).backgroundColor);
   await row.hover();
   expect(await row.evaluate(a => getComputedStyle(a).backgroundColor)).not.toBe(rest);

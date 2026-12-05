@@ -50,7 +50,7 @@ test("a page restored by the Back button shows the latest progress", async ({ pa
     localStorage.setItem("p6done", '{"04-0":1,"04-1":1}');
     dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
   });
-  await expect(page.locator("#ptext")).toContainText("2 из 81 шага");
+  await expect(page.locator("#ptext")).toContainText("2 из 82 шагов");
 });
 
 // Rotating a phone or resizing the window crosses the layout breakpoints (560px, 1200px) on any page.

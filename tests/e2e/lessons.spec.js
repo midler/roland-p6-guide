@@ -40,11 +40,11 @@ test("step mode keyboard: arrows move, Enter marks the step", async ({ page }) =
   await freshPage(page);
   await page.goto("l/00/");
   const det = page.locator('#lessonHost details[data-n="00"]'), pos = det.locator(".fpos");
-  await expect(pos).toContainText("Шаг 1 из 10");
+  await expect(pos).toContainText("Шаг 1 из 11");
   await page.keyboard.press("ArrowRight");
-  await expect(pos).toContainText("Шаг 2 из 10");
+  await expect(pos).toContainText("Шаг 2 из 11");
   await page.keyboard.press("ArrowLeft");
-  await expect(pos).toContainText("Шаг 1 из 10");
+  await expect(pos).toContainText("Шаг 1 из 11");
   await det.locator("li.cur input").focus();
   await page.keyboard.press("Enter");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("p6done"))).toBe('{"00-0":1}');

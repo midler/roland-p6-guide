@@ -4,12 +4,24 @@ import { fakeStorage } from "./fake-storage.js";
 
 describe("one-time step-mark migrations (same results as the old inline code)", () => {
   it("lesson 02: marks 8 and above move up by one", () => {
-    const ls = fakeStorage({ "p6mig-swap": 1, p6mig06b: 1 });
+    const ls = fakeStorage({ "p6mig-swap": 1, p6mig06b: 1, p6focus: JSON.stringify({ "02": 9, "04": 2 }) });
     const done = { "02-7": 1, "02-8": 1, "02-10": 1 };
     runMigrations(done);
     expect(done).toEqual({ "02-7": 1, "02-9": 1, "02-11": 1 });
     expect(JSON.parse(ls.get("p6done"))).toEqual(done);
+    // the current-step pointer shifts too, so step mode does not land one step off
+    expect(JSON.parse(ls.get("p6focus"))).toEqual({ "02": 10, "04": 2 });
     expect(ls.get("p6mig02")).toBe("1");
+  });
+  it("lesson 00: marks 10 and above move up by one (new practice step)", () => {
+    const ls = fakeStorage({ "p6mig-swap": 1, p6mig02: 1, p6mig06b: 1, p6focus: JSON.stringify({ "00": 10, "04": 2 }) });
+    const done = { "00-9": 1, "00-10": 1 };
+    runMigrations(done);
+    expect(done).toEqual({ "00-9": 1, "00-11": 1 });
+    expect(JSON.parse(ls.get("p6done"))).toEqual(done);
+    // the current-step pointer shifts too, so step mode does not land one step off
+    expect(JSON.parse(ls.get("p6focus"))).toEqual({ "00": 11, "04": 2 });
+    expect(ls.get("p6mig00")).toBe("1");
   });
   it("lesson 06: old indexes are remapped when an old index ≥ 8 exists", () => {
     const ls = fakeStorage({ "p6mig-swap": 1, p6mig02: 1 });

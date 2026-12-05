@@ -26,7 +26,7 @@ test("old marks, current step and grid edits are kept", async ({ page }) => {
   await expect(page.locator('#lessonHost li[data-si="1"] input')).toBeChecked();
   await expect(page.locator('#g04_0 button.cell[aria-label="Хэт, шаг 1"]')).toHaveAttribute("aria-pressed", "true");
   await page.goto("lessons/");
-  await expect(page.locator("#ptext")).toContainText("2 из 81 шага");
+  await expect(page.locator("#ptext")).toContainText("2 из 82 шагов");
   await page.goto("challenges/");
   await expect(page.locator("#chCount")).toContainText("Сделано заданий: 1 из 29");
   expect(await page.evaluate(() => localStorage.getItem("p6open"))).toBe(null);
