@@ -70,6 +70,7 @@ kbd .fn{opacity:.7;font-weight:500}
 .legend div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
 .plan .wk{display:grid;gap:4px;align-content:start;padding:10px 0 0;border-top:1px solid var(--line);font-size:var(--fs-sm)}
+.plan .wk:last-child{grid-column:1/-1}
 .plan .wk b{font-size:var(--fs-base);color:var(--ink)}
 .chiplinks{display:flex;flex-wrap:wrap;gap:6px}
 .chiplinks a{font-size:var(--fs-sm);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink);background:var(--surface-2)}
@@ -126,6 +127,7 @@ kbd .fn{opacity:.7;font-weight:500}
 .lesson.complete .lnum{background:var(--done);color:var(--surface);border-color:var(--done)}
 .lmeta{font-size:var(--fs-sm);color:var(--muted)}
 .lcount{font-family:var(--f-body);font-variant-numeric:tabular-nums;font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
+.lvchip{font-family:var(--f-mono);font-size:var(--fs-xs);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);margin-right:8px;white-space:nowrap}
 .lbody{padding:0 16px 18px;display:grid;gap:14px;min-width:0}
 .goal{font-weight:600;color:var(--ink)}
 ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}

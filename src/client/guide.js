@@ -300,12 +300,13 @@ function stepParts(st){if(typeof st!=="string")return null;const out=[];
  for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}out.push(se)}
  const p=out.map(x=>x.trim()).filter(Boolean);if(p.some(x=>x.split("(").length!==x.split(")").length))return null;return p.length>=3&&p.length<=9?p:null}
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
+const lvChip=l=>`<span class="lvchip">уровень ${l.lv.slice(1)}</span>`;
 function lessonRowHTML(l){autoStep(l);const tot=act(l).length,cnt=doneCnt(l);
- return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" aria-label="Урок ${lbl(l.n)} · ${esc(l.t)}, ${sesLabel(l)}, пройдено ${cnt} из ${tot} ${plural(tot,"шага","шагов","шагов")}" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
+ return `<div class="lesson${cnt===tot?" complete":""}${focus[l.n]!=null?" focusmode":""}"><a class="lrow" aria-label="Урок ${lbl(l.n)} · ${esc(l.t)}, уровень ${l.lv.slice(1)}, ${sesLabel(l)}, пройдено ${cnt} из ${tot} ${plural(tot,"шага","шагов","шагов")}" href="${lessonUrl(l.n)}"><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3>${lvChip(l)}<span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></a></div>`}
 function lessonHTML0(l,open){autoStep(l);
  const tot=act(l).length,cnt=doneCnt(l),complete=cnt===tot;
  return `<details class="lesson${complete?" complete":""}${focus[l.n]!=null?" focusmode":""}" data-n="${l.n}"${open?" open":""}>
-<summary><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3><span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></summary>
+<summary><span class="lnum">${lbl(l.n)}</span><span><h3>${esc(l.t)}</h3>${lvChip(l)}<span class="lmeta">${sesLabel(l)}</span><span class="lcount">${cnt} / ${tot}</span></span></summary>
 <div class="lbody">
 ${complete?doneHTML(l):""}<div class="lrow"><p class="goal" style="flex:1;min-width:0">${fmt(l.goal)}</p><button type="button" class="btn" data-focus="${l.n}" aria-pressed="${focus[l.n]!=null}">${focus[l.n]!=null?"Показать весь урок":"Режим по шагам"}</button>${(GRIDS[l.n]||[]).length>1?`<button type="button" class="btn quiet" data-tosteps="${l.n}">К шагам <span aria-hidden="true">↓</span></button>`:""}<a class="btn quiet permalink" href="#l-${l.n}" aria-label="Ссылка на урок ${lbl(l.n)}">Ссылка на урок</a></div>
 ${l.gloss?`<details class="hideinfocus refbox"><summary>Словарик ударных: как звучит каждый барабан</summary>${stepNames(relabel(GLOSS.replace("<h4>Словарик ударных</h4>","")))}</details>`:""}${l.chords?`<div class="lref">${chordsHTML(l.chords)}</div>`:""}

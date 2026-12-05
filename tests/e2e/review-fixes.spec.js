@@ -83,7 +83,7 @@ test("Back to a cached page refreshes progress without reloading it", async ({ p
     localStorage.setItem("p6done", '{"04-0":1,"04-1":1}');
     dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
   });
-  await expect(page.locator("#ptext")).toContainText("2 из 81 шага");
+  await expect(page.locator("#ptext")).toContainText("2 из 82 шагов");
   expect(await page.evaluate(() => window.__notReloaded)).toBe(true);
   errors.check();
 });

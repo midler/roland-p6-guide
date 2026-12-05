@@ -11,6 +11,14 @@ describe("one-time step-mark migrations (same results as the old inline code)", 
     expect(JSON.parse(ls.get("p6done"))).toEqual(done);
     expect(ls.get("p6mig02")).toBe("1");
   });
+  it("lesson 00: marks 10 and above move up by one (new practice step)", () => {
+    const ls = fakeStorage({ "p6mig-swap": 1, p6mig02: 1, p6mig06b: 1 });
+    const done = { "00-9": 1, "00-10": 1 };
+    runMigrations(done);
+    expect(done).toEqual({ "00-9": 1, "00-11": 1 });
+    expect(JSON.parse(ls.get("p6done"))).toEqual(done);
+    expect(ls.get("p6mig00")).toBe("1");
+  });
   it("lesson 06: old indexes are remapped when an old index ≥ 8 exists", () => {
     const ls = fakeStorage({ "p6mig-swap": 1, p6mig02: 1 });
     const done = { "06-0": 1, "06-2": 1, "06-8": 1, "04-1": 1 };
