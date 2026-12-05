@@ -12,7 +12,7 @@ if(!store.get("p6mig-swap",0)){
  store.set("p6mig-swap",1);
 }
 /* lesson 02 got a new step 8 (menu navigation): shift old marks 8+ by one */
-if(!store.get("p6mig02",0)){const ks=Object.keys(done).filter(k=>k.startsWith("02-")&&+k.slice(3)>=8).sort((a,b)=>+b.slice(3)-+a.slice(3));ks.forEach(k=>{delete done[k];done["02-"+(+k.slice(3)+1)]=1});if(ks.length)store.set("p6done",done);store.set("p6mig02",1)}
+if(!store.get("p6mig02",0)){const ks=Object.keys(done).filter(k=>k.startsWith("02-")&&+k.slice(3)>=8).sort((a,b)=>+b.slice(3)-+a.slice(3));ks.forEach(k=>{delete done[k];done["02-"+(+k.slice(3)+1)]=1});if(ks.length)store.set("p6done",done);const f=store.get("p6focus",null);if(f&&typeof f==="object"&&f["02"]!=null&&f["02"]>=8){f["02"]+=1;store.set("p6focus",f)}store.set("p6mig02",1)}
 /* lesson 00 got a new practice step 10 (switch patterns in time): shift old marks 10+ by one */
 if(!store.get("p6mig00",0)){const ks=Object.keys(done).filter(k=>k.startsWith("00-")&&+k.slice(3)>=10).sort((a,b)=>+b.slice(3)-+a.slice(3));ks.forEach(k=>{delete done[k];done["00-"+(+k.slice(3)+1)]=1});if(ks.length)store.set("p6done",done);const f=store.get("p6focus",null);if(f&&typeof f==="object"&&f["00"]!=null&&f["00"]>=10){f["00"]+=1;store.set("p6focus",f)}store.set("p6mig00",1)}
 /* one-time move of old step marks after lesson 06 was rewritten (old index -> new index) */
