@@ -55,8 +55,8 @@ describe("dictionary against the Russian text", () => {
   it("keeps button presses and display values", () => {
     expect(lines(prose.filter(([ru, en]) => count(ru, /\[[^\]]+\]|⟨[^⟩]+⟩/g) !== count(en, /\[[^\]]+\]|⟨[^⟩]+⟩/g)))).toEqual([]);
   });
-  // On purpose: a corrected lesson number, and «16-х» written in words.
-  const fixed = ru => ru.replace("нужен экспорт (урок 00)", "нужен экспорт (урок 01)").replace("аккорд на 16-х", "аккорд");
+  // On purpose: «16-х» written in words.
+  const fixed = ru => ru.replace("аккорд на 16-х", "аккорд");
   it("keeps numbers", () => {
     const nums = s => count(s.replace(/\{\d+\}/g, "").replace(/(\d),(?=\d)/g, "$1.").replace(/P-?6/g, ""), /\d+(?:\.\d+)?/g);
     expect(lines(prose.filter(([ru, en]) => nums(fixed(ru)) !== nums(en)))).toEqual([]);

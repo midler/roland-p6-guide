@@ -8,8 +8,7 @@ const facts = page => page.evaluate(site => {
   const all = (sel, f) => [...document.querySelectorAll("main " + sel)].filter(e => !e.closest("[id^=ear_],[id^=diag_],#diceOut")).map(f).sort();
   const text = e => e.textContent.trim();
   return {
-    kbd: all("kbd", text), lcd: all(".lcd", text), // The Russian text reads "8t" as step 8; the English one does not.
-    stepk: all(".stepk", e => (e.nextSibling && /^t\b/.test(e.nextSibling.data || "") ? "" : text(e))).filter(Boolean),
+    kbd: all("kbd", text), lcd: all(".lcd", text), stepk: all(".stepk", text),
     cells: all(".cell", e => [e.dataset.g, e.dataset.r, e.dataset.i, e.className].join(" ")),
     steps: all("ol.steps>li", e => e.dataset.si || "part"), controls: all("button:not(.term):not(.pt),input", () => 1).length,
     links: all("a[href]", e => e.href.replace(location.origin + site + "en/", location.origin + site)),
