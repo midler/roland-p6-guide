@@ -1,8 +1,13 @@
 ---
 // Unknown address: render the start page directly instead of redirecting.
 import Base from "../layouts/Base.astro";
+import { LANG, ROOT } from "../lib/lang.js";
 ---
 <Base title="Страница не найдена · Тренажёр Roland P-6" lcd="404" tab="" view="start">
+{LANG === "ru" && <script slot="head" is:inline define:vars={{ en: ROOT + "en/" }}>
+// GitHub Pages has one 404 page for the whole site; send English addresses to the English one.
+if (location.pathname.startsWith(en)) location.replace(en + "404.html");
+</script>}
 <section class="view" id="v-start">
   <div class="resume" id="resumeStart"></div>
   <div class="card">

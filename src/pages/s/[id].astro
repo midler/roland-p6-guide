@@ -2,9 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import Subnav from "../../components/Subnav.astro";
 import { SECTIONS } from "../../data/sections.js";
+import { pageUrl } from "../../lib/urls.js";
 export function getStaticPaths() { return SECTIONS.map(s => ({ params: { id: s.id }, props: { sec: s } })); }
 const { sec } = Astro.props;
-if (sec.id === "base") return Astro.redirect("/roland-p6-guide/lessons/");
+if (sec.id === "base") return Astro.redirect(pageUrl("lessons"));
 const LCD: Record<string, string> = { theory: "tEOr", beats: "bEAt", sound: "Snd", live: "LivE", comp: "PC" };
 const lcd = LCD[sec.id] || (sec.genre ? "trAc" : "LESn");
 ---

@@ -1,7 +1,8 @@
+import { LANG } from "../lib/lang.js";
 /* ---------------- VIDEOS ---------------- */
 export const Y="https://www.youtube.com/watch?v=";
-export const vidGroups=[
- {name:"На русском · канал Vladislav CREW",items:[
+const groups=[
+ {name:"На русском · канал Vladislav CREW",lang:"ru",items:[
   ["Распаковка и первые впечатления об Roland P6",Y+"-gMw6gDpS9I","Что в коробке и первое знакомство.",["01"]],
   ["Почему Roland P-6 — лучший выбор для новичка",Y+"d3uRNdytUa0","Сильные стороны прибора для начинающих.",["04","05","07","08","13"]],
   ["Обзор на Roland P6 / Tutorial",Y+"SqH9BcxpVhk","Обзор с объяснением работы. Хорошее начало перед уроками 01–04.",["01","02"]],
@@ -15,7 +16,7 @@ export const vidGroups=[
   ["Roland P6 vs T.E. OP-Z",Y+"TTpTh6zf2N8","Сравнение с OP-Z.",["02"]],
   ["Roland P6 vs Circuit Rhythm",Y+"MMQ5cRmt7Ds","Сравнение с Novation Circuit Rhythm, часть 1.",["14"]],
   ["Roland P6 vs Circuit Rhythm, часть 2",Y+"5xllueR9U6M","Продолжение сравнения.",["06"]]]},
- {name:"На русском · другие авторы",items:[
+ {name:"На русском · другие авторы",lang:"ru",items:[
   ["ROLAND P-6 / Распаковка / Первые впечатления / Демо (PNV)",Y+"tKkJvIwi23M","Распаковка и демо звучания.",["01"]],
   ["Жёстко про Roland P-6 и S-1 (и немного про J-6) (BND)",Y+"pLBiwzziB0I","Мнение о P-6 рядом с другими приборами AIRA Compact.",["14","19","20","21"]]]},
  {name:"На английском",items:[
@@ -41,4 +42,8 @@ export const vidGroups=[
  {name:"Документация",items:[
   ["Официальное руководство Roland P-6 (онлайн)","https://static.roland.com/manuals/p-6/en-US/index.html","Первоисточник всех нажатий в этом гайде. Версия 1.02.",[]]]}
 ];
+// The English site shows English videos first and marks the Russian ones wherever a lesson links to them.
+export const vidGroups=LANG==="en"?[...groups.filter(g=>!g.lang),...groups.filter(g=>g.lang)]:groups;
+const RU_URLS=groups.filter(g=>g.lang==="ru").flatMap(g=>g.items.map(v=>v[1]));
+export function inRussian(url){return LANG==="en"&&RU_URLS.includes(url)}
 export const allVids=vidGroups.flatMap(g=>g.items);

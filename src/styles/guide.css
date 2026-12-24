@@ -623,6 +623,7 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
  #v-cheats td:first-child{min-width:0}
  #v-cheats td:not([colspan]):last-child{font-size:var(--fs-sm);color:var(--muted)}
  #v-cheats td:not([colspan]):last-child a::before{content:"Урок "}
+ :lang(en) #v-cheats td:not([colspan]):last-child a::before{content:"Lesson "}
 }
 /* touch targets: visual size stays, hit area reaches 44px */
 @media (min-width:561px){nav.tabs a{min-height:44px;display:inline-flex;align-items:center}}
@@ -653,3 +654,16 @@ body:not([data-view="start"]) .hero .lcd.big{font-size:var(--fs-md)}
 /* One «next lesson» link on a lesson page: the buttons under the lesson replace the one inside it (section-end notes stay). */
 #lessonHost .nextles:has(a[data-open]){display:none}
 .lesson>a.lrow:hover{background:var(--surface-2);border-radius:inherit}
+/* ---------------- LANGUAGE SWITCH ---------------- */
+.langs{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right,0px));display:flex;font-family:var(--f-mono);font-size:var(--fs-xs);line-height:1;border:1px solid #3a3f47;border-radius:8px;overflow:hidden;z-index:1}
+.langs span,.langs a{display:grid;place-items:center;min-width:44px;min-height:32px;color:#eef0f3;text-decoration:none}
+.langs span{background:#eef0f3;color:#15171a}
+.langs a:focus-visible{outline-offset:-3px}
+.langhint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block:0}
+.langhint[hidden]{display:none}
+@media (max-width:560px){
+ body:not([data-view="start"]) .hero{grid-template-columns:auto minmax(0,1fr) auto}
+ body:not([data-view="start"]) .hero h1{font-size:clamp(12px,3.4vw,var(--fs-md))}
+ body:not([data-view="start"]) .langs{position:static;order:1}
+ body:not([data-view="start"]) .langs span{display:none}
+}

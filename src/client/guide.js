@@ -15,7 +15,8 @@ import { KEYS, KX, modeLabel, modes, zones } from "../data/panel.js";
 import { GENRE_TRAIT, RECIPES } from "../data/recipes.js";
 import { GL, M, PARTS, SECTIONS, SES } from "../data/sections.js";
 import { plan } from "../data/start.js";
-import { allVids, vidGroups } from "../data/videos.js";
+import { LANG } from "../lib/lang.js";
+import { Y, allVids, inRussian, vidGroups } from "../data/videos.js";
 import { act, isTip, lessonByN, secOf, sesLabel } from "../lib/lessons-meta.js";
 import { store } from "../lib/store.js";
 import { esc, lbl, plural, relabel, stepKey, stepNames } from "../lib/text.js";
@@ -299,6 +300,7 @@ function stepParts(st){if(typeof st!=="string")return null;const out=[];
  if(st.includes("?"))return null;
  for(const se of st.split(/(?<=[.!])\s+(?=[А-ЯЁA-Z\[⟨])/)){if(out.length&&/^(На дисплее|Дисплей|А лучше)/.test(se)){out[out.length-1]+=" "+se;continue}out.push(se)}
  const p=out.map(x=>x.trim()).filter(Boolean);if(p.some(x=>x.split("(").length!==x.split(")").length))return null;return p.length>=3&&p.length<=9?p:null}
+const ruMark=url=>inRussian(url)?" · in Russian":"";
 function lessonHTML(l,open){return lessonHTML0(l,open).replace("блок «Если все пэды заняты» ниже",`<a href="#l-${l.n}-full">блок «Если все пэды заняты»</a> ниже`)}
 const lvChip=l=>`<span class="lvchip">уровень ${l.lv.slice(1)}</span>`;
 function lessonRowHTML(l){autoStep(l);const tot=act(l).length,cnt=doneCnt(l);
@@ -319,7 +321,7 @@ ${TRACK.filter(t=>t.n===l.n||(t.also||[]).includes(l.n)).sort((a,b)=>(b.first|0)
 ${GL[l.n]?`<p class="small"><a href="#tracks"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>${esc(GL[l.n])} <span>, рецепты жанров в «Собери трек»</span> <span aria-hidden="true">→</span></a></p>`:""}
 ${l.src?`<p class="small muted">Идея из ролика ${esc(l.src)}. Нажатия сверены с руководством Roland.</p>`:""}
 ${l.ext?extBox(l.ext):""}
-${l.tc?`<div class="box"><h4>Смотри в роликах · нужен интернет</h4><p class="small">${l.tc.map(t=>{const [m,sec]=t[1].split(":").map(Number);return `<a href="https://www.youtube.com/watch?v=${t[0]}&t=${m*60+sec}s" target="_blank" rel="noopener">▶ ${t[1]} · ${esc(t[2])}</a>`}).join("<br>")}</p></div>`:""}
+${l.tc?`<div class="box"><h4>Смотри в роликах · нужен интернет</h4><p class="small">${l.tc.map(t=>{const [m,sec]=t[1].split(":").map(Number);return `<a href="https://www.youtube.com/watch?v=${t[0]}&t=${m*60+sec}s" target="_blank" rel="noopener">▶ ${t[1]} · ${esc(t[2])}${ruMark(Y+t[0])}</a>`}).join("<br>")}</p></div>`:""}
 ${LESSON_LINKS[l.n]?linksBox(LESSON_LINKS[l.n]):""}
 ${l.more?`<div class="box"><h4>Дополнительные опыты</h4><ul class="drill">${l.more.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`:""}
 ${l.full?`<div class="box" id="full_${l.n}" tabindex="-1"><h4>Если все пэды заняты</h4><ol class="drill">${l.full.map(x=>`<li>${fmt(x)}</li>`).join("")}</ol></div>`:""}
@@ -328,7 +330,7 @@ ${l.warn?`<div class="box warn"><h4>Важно</h4><p>${fmt(l.warn)}</p></div>`:
 <div class="box"><h4>Что должно получиться</h4><p>${fmt(l.check)}</p></div>
 ${l.task?`<div class="box task"><h4>Творческое задание</h4><p>${fmt(l.task)}</p></div>`:""}
 ${l.drill?[].concat(l.drill).map(d=>`<div class="box task"><h4>Упражнение · ${esc(d.t)}</h4><p>${fmt(d.goal)}</p><ol class="drill">${d.steps.map(x=>`<li>${fmt(x)}</li>`).join("")}</ol>${d.table?tableHTML(d.table):""}${d.clips?clipsHTML(d.clips):""}${d.tally?tallyHTML(l.n+"_"+d.tally):""}<p><b>Самопроверка.</b> ${fmt(d.check)}</p></div>`).join(""):""}
-<div class="box srcs"><h4>Источники</h4><ul class="small"><li><a href="${M}${l.page}.html" target="_blank" rel="noopener">Раздел руководства Roland <span aria-hidden="true">↗</span></a></li>${allVids.filter(v=>v[3].includes(l.n)).map(v=>`<li><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></div>
+<div class="box srcs"><h4>Источники</h4><ul class="small"><li><a href="${M}${l.page}.html" target="_blank" rel="noopener">Раздел руководства Roland <span aria-hidden="true">↗</span></a></li>${allVids.filter(v=>v[3].includes(l.n)).map(v=>`<li><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])}${ruMark(v[1])} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></div>
 </div>
 ${complete?"":nextHTML(l)}
 </div></details>`}
@@ -516,7 +518,7 @@ function renderCheats(q){
   const saved=sessionStorage.getItem("p6cheatSearch");if(q===undefined)q=saved||"";if(q!==saved)sessionStorage.setItem("p6cheatSearch",q);
   const found=searchCheats(q),{words,rows}=found;q=found.q;
   const row=r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td><td><a href="#lessons" data-open="${r[2]}">${lbl(r[2])}</a></td></tr>`,grp=t=>`<tr class="grp"><th colspan="3">${t}</th></tr>`;
-  const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)).filter(Boolean),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),"ru",{numeric:true}));
+  const day=EVERYDAY.map(k=>cheats.find(r=>r[0]===k)).filter(Boolean),rest=cheats.filter(r=>!day.includes(r)).sort((a,b)=>String(lbl(a[2])).localeCompare(String(lbl(b[2])),LANG,{numeric:true}));
   const silent=/нет звук|без звук|звука нет|не слышн|тишин|(^|\s)молч/.test(q),help=`<a href="#about" data-scroll="helpNow">«О приборе»: нет звука и другие неполадки</a>`;
   document.getElementById("cheatBody").innerHTML=(silent?`<tr><td colspan="3">${helpNowHTML()}<p>${help}</p></td></tr>`:"")+(!words.length?grp("Каждый день")+day.map(row).join("")+grp("Всё остальное, по урокам")+rest.map(row).join(""):silent?"":rows.length?rows.map(row).join(""):`<tr><td colspan="3" class="muted">Ничего не нашлось. Попробуй другое слово: «запись», «копир», «эффект». Если что-то идёт не так на приборе: ${help}.</td></tr>`);
   bindOpenLinks(document.getElementById("cheatBody"));
@@ -549,6 +551,11 @@ function bindOpenLinks(root){root.querySelectorAll("a[data-open]").forEach(a=>a.
 function openLesson(n,step){location.href=lessonUrl(n,{step})}
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(a){e.preventDefault();openLesson(a.dataset.open,a.dataset.step!=null?+a.dataset.step:null);return}
  const sc=e.target.closest("a[data-scroll]");if(sc){e.preventDefault();const go=()=>{const t=document.getElementById(sc.dataset.scroll);if(!t)return;t.scrollIntoView({block:"start",behavior:"instant"});const to=t.querySelector("h2")||t;if(!to.hasAttribute("tabindex"))to.setAttribute("tabindex","-1");to.focus({preventScroll:true})};if(document.getElementById(sc.dataset.scroll))go();else location.href=sc.href.split("#")[0]+"#"+sc.dataset.scroll}});
+/* The language switch keeps the step and remembers the choice; the other language is only suggested, never forced. */
+function langHref(a){const det=document.querySelector("#lessonHost details.focusmode"),n=det&&det.dataset.n;a.hash=n&&focus[n]!=null?"s"+(focus[n]+1):location.hash}
+document.querySelectorAll("a[data-lang]").forEach(a=>{["pointerdown","focus"].forEach(t=>a.addEventListener(t,()=>langHref(a)));
+ a.addEventListener("click",()=>{langHref(a);store.set("p6lang",a.dataset.lang);["p6cheatSearch","p6menuSearch"].forEach(k=>sessionStorage.removeItem(k))})});
+{const h=document.getElementById("langHint"),was=store.get("p6lang",null);if(was&&was!==LANG)h.hidden=false;h.querySelector("button").onclick=()=>{store.set("p6lang",LANG);h.hidden=true;document.querySelector(".langs a").focus()}}
 function netNote(){const n=document.getElementById("offNote");if(n)n.hidden=navigator.onLine!==false}
 addEventListener("online",netNote);
 addEventListener("offline",netNote);

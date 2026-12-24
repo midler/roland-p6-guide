@@ -64,8 +64,9 @@ self.addEventListener("fetch", e => {
         return res;
       }).catch(async () => {
         if (req.mode === "navigate") {
-          // Serve cached 404 page for unknown URLs when offline
-          const notFound = await cache.match(new URL("404.html", self.registration.scope));
+          // Serve the cached 404 page of the same language for unknown URLs when offline
+          const scope = self.registration.scope;
+          const notFound = await cache.match(new URL(req.url.startsWith(scope + "en/") ? "en/404.html" : "404.html", scope));
           if (notFound) return notFound;
         }
         return hit;

@@ -1,7 +1,9 @@
+import { ROOT } from "./lang.js";
+
 // Site addresses. BASE_URL is "/roland-p6-guide/" on GitHub Pages.
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
-export function assetUrl(path) { return BASE + path; }
+export function assetUrl(path) { return ROOT + path; }
 export function pageUrl(view) { return view === "start" ? BASE : BASE + view + "/"; }
 export function sectionUrl(id) { return id === "base" ? pageUrl("lessons") : BASE + "s/" + id + "/"; }
 export function lessonUrl(id, opt = {}) {
