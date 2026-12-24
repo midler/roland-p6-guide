@@ -10,7 +10,7 @@
  "Эффекты не действуют на внешний звук": "Effects don't act on external sound",
  "По умолчанию MIX IN идёт мимо эффектов. Переключи его на BUS EFFECT: [MFX] + [LO-Fi]. По USB этот звук уходит в компьютер.": "By default MIX IN bypasses the effects. Switch it to BUS EFFECT: [MFX] + [LO-Fi]. This sound does go to the computer over USB.",
  "Сэмплы с P-6 на компьютер": "Getting samples from the P-6 to a computer",
- "P-6 SampleTool только загружает сэмплы в прибор. Чтобы забрать их обратно, нужен экспорт (урок 00). SampleTool скачивается через Roland Cloud Manager.": "P-6 SampleTool only loads samples into the device. To get them back you need an export (lesson 01). SampleTool is downloaded through Roland Cloud Manager.",
+ "P-6 SampleTool только загружает сэмплы в прибор. Чтобы забрать их обратно, нужен экспорт (урок 01). SampleTool скачивается через Roland Cloud Manager.": "P-6 SampleTool only loads samples into the device. To get them back you need an export (lesson 01). SampleTool is downloaded through Roland Cloud Manager.",
  "Хочешь записать только внешний звук без паттерна": "Want to record only external sound, without the pattern",
  "В режиме записи P-6 всегда пишет и свой выход. Убери громкость паттерна ⟨vOL⟩ в меню до 0, запиши, верни обратно. Источник: обзор Sound On Sound.": "In recording mode the P-6 always records its own output too. Turn the pattern volume ⟨vOL⟩ in the menu down to 0, record, then turn it back up. Source: Sound On Sound review.",
  "Громкость на USB отдельно от наушников": "USB volume separate from headphones",
