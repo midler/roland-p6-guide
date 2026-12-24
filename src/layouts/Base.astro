@@ -1,14 +1,18 @@
 ---
 import "../styles/guide.css";
 import { pageUrl } from "../lib/urls.js";
+import { LANG, OTHER, ROOT, otherUrl } from "../lib/lang.js";
 interface Props { title: string; lcd: string; tab: string; view: string }
 const { title, lcd, tab, view } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // "page" only on the page itself; "true" on the tab of the section it belongs to.
 const cur = (t: string) => (Astro.url.pathname === pageUrl(t) ? "page" : tab === t ? "true" : "false");
+const other = lcd === "404" ? otherUrl(base) : otherUrl(Astro.url.pathname);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const alt = { [LANG]: abs(Astro.url.pathname), [OTHER]: abs(other) };
 ---
 <!doctype html>
-<html lang="ru">
+<html lang={LANG}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -16,20 +20,24 @@ const cur = (t: string) => (Astro.url.pathname === pageUrl(t) ? "page" : tab ===
 <meta name="theme-color" content="#1c1e22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href={base + "manifest.webmanifest"}>
-<link rel="icon" href={base + "icon-192.png"}>
-<link rel="apple-touch-icon" href={base + "apple-touch-icon.png"}>
+<link rel="icon" href={ROOT + "icon-192.png"}>
+<link rel="apple-touch-icon" href={ROOT + "apple-touch-icon.png"}>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="P-6">
 <title>{title}</title>
+{lcd !== "404" && <><link rel="alternate" hreflang="ru" href={alt.ru}><link rel="alternate" hreflang="en" href={alt.en}><link rel="alternate" hreflang="x-default" href={alt.en}></>}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<slot name="head" />
 </head>
 <body data-view={view}>
 <a class="skip" href="#main" data-skip>К содержимому</a>
+<p class="wrap langhint" id="langHint" hidden><a href={other} lang={OTHER} hreflang={OTHER} data-lang={OTHER}>{OTHER === "ru" ? "Читать по-русски" : "Read in English"} <span aria-hidden="true">→</span></a><button type="button" class="btn quiet" aria-label="Остаться на русском">✕</button></p>
 <header class="wrap hero">
   <div class="knobs" aria-hidden="true"><i></i><i></i><i></i><span class="gap"></span><i class="w"></i><i class="w"></i></div>
   <div class="lcdline"><span class="lcd big" id="lcdHero">{lcd}</span><span class="meta">По официальному руководству Roland, система Ver.&nbsp;1.02</span></div>
+  <nav class="langs" aria-label="Язык">{["ru", "en"].map(l => l === LANG ? <span aria-current="true">{l.toUpperCase()}</span> : <a href={other} lang={l} hreflang={l} data-lang={l} aria-label={l === "ru" ? "RU, Русская версия" : "EN, English version"}>{l.toUpperCase()}</a>)}</nav>
   <h1>Тренажёр Roland P-6</h1>
   <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах.<span class="ldx"> Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</span></p>
 </header>
@@ -51,7 +59,7 @@ const cur = (t: string) => (Astro.url.pathname === pageUrl(t) ? "page" : tab ===
 </main>
 <footer class="wrap">Источник нажатий: <a href="https://static.roland.com/manuals/p-6/en-US/index.html" target="_blank" rel="noopener">официальное онлайн-руководство Roland P-6 <span aria-hidden="true">↗</span></a>, версия системы 1.02. Если что-то на твоём приборе ведёт себя иначе, проверь версию прошивки на странице поддержки Roland.</footer>
 <script>import "../client/guide.js";</script>
-{import.meta.env.PROD && <script is:inline define:vars={{ sw: base + "sw.js" }}>
+{import.meta.env.PROD && <script is:inline define:vars={{ sw: ROOT + "sw.js" }}>
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", function () { navigator.serviceWorker.register(sw).catch(function () {}); });
 }
