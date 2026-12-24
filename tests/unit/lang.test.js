@@ -55,14 +55,14 @@ describe("dictionary against the Russian text", () => {
   it("keeps button presses and display values", () => {
     expect(lines(prose.filter(([ru, en]) => count(ru, /\[[^\]]+\]|⟨[^⟩]+⟩/g) !== count(en, /\[[^\]]+\]|⟨[^⟩]+⟩/g)))).toEqual([]);
   });
-  // Digits that differ on purpose: a corrected lesson number, "the P-6" for «прибор», «16-х» in words.
-  const NUM_OK = [/урок 00/, /О приборе/, /аккорд на 16-х/];
+  // On purpose: a corrected lesson number, and «16-х» written in words.
+  const fixed = ru => ru.replace("нужен экспорт (урок 00)", "нужен экспорт (урок 01)").replace("аккорд на 16-х", "аккорд");
   it("keeps numbers", () => {
     const nums = s => count(s.replace(/\{\d+\}/g, "").replace(/(\d),(?=\d)/g, "$1.").replace(/P-?6/g, ""), /\d+(?:\.\d+)?/g);
-    expect(lines(prose.filter(([ru, en]) => nums(ru) !== nums(en) && !NUM_OK.some(r => r.test(ru))))).toEqual([]);
+    expect(lines(prose.filter(([ru, en]) => nums(fixed(ru)) !== nums(en)))).toEqual([]);
   });
   it("leaves no Russian except the way back", () => {
-    expect(Object.values(dict).filter(s => /[а-яё]/i.test(s)).sort()).toEqual(["Русская версия", "Читать по-русски"]);
+    expect(Object.values(dict).filter(s => /[а-яё]/i.test(s)).sort()).toEqual(["RU, Русская версия", "Читать по-русски"]);
   });
   it("translated scripts still parse", async () => {
     const { default: ts } = await import("typescript");

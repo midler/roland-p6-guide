@@ -319,7 +319,7 @@ ${(()=>{const st=TRACK.filter(t=>t.n===l.n&&t.start).map(trkStart).join("");retu
 <div class="hideinfocus" style="display:grid;gap:14px">
 ${TRACK.filter(t=>t.n===l.n||(t.also||[]).includes(l.n)).sort((a,b)=>(b.first|0)-(a.first|0)).map(trkHTML).join("")}${l.ear?l.ear.map(earHTML).join(""):""}${l.diag?l.diag.map(diagHTML).join(""):""}
 ${GL[l.n]?`<p class="small"><a href="#tracks"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>${esc(GL[l.n])} <span>, рецепты жанров в «Собери трек»</span> <span aria-hidden="true">→</span></a></p>`:""}
-${l.src?`<p class="small muted">Идея из ролика ${esc(l.src)}. Нажатия сверены с руководством Roland.</p>`:""}
+${l.src?`<p class="small muted">Идея из ролика ${esc(l.src)}${LANG==="en"&&/CREW/.test(l.src)?" · in Russian":""}. Нажатия сверены с руководством Roland.</p>`:""}
 ${l.ext?extBox(l.ext):""}
 ${l.tc?`<div class="box"><h4>Смотри в роликах · нужен интернет</h4><p class="small">${l.tc.map(t=>{const [m,sec]=t[1].split(":").map(Number);return `<a href="https://www.youtube.com/watch?v=${t[0]}&t=${m*60+sec}s" target="_blank" rel="noopener">▶ ${t[1]} · ${esc(t[2])}${ruMark(Y+t[0])}</a>`}).join("<br>")}</p></div>`:""}
 ${LESSON_LINKS[l.n]?linksBox(LESSON_LINKS[l.n]):""}
@@ -555,7 +555,9 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");i
 function langHref(a){const det=document.querySelector("#lessonHost details.focusmode"),n=det&&det.dataset.n;a.hash=n&&focus[n]!=null?"s"+(focus[n]+1):location.hash}
 document.querySelectorAll("a[data-lang]").forEach(a=>{["pointerdown","focus"].forEach(t=>a.addEventListener(t,()=>langHref(a)));
  a.addEventListener("click",()=>{langHref(a);store.set("p6lang",a.dataset.lang);["p6cheatSearch","p6menuSearch"].forEach(k=>sessionStorage.removeItem(k))})});
-{const h=document.getElementById("langHint"),was=store.get("p6lang",null);if(was&&was!==LANG)h.hidden=false;h.querySelector("button").onclick=()=>{store.set("p6lang",LANG);h.hidden=true;document.querySelector(".langs a").focus()}}
+function langHint(){const was=store.get("p6lang",null);document.getElementById("langHint").hidden=!was||was===LANG}
+langHint();
+{const h=document.getElementById("langHint");h.querySelector("button").onclick=()=>{store.set("p6lang",LANG);langHint();document.querySelector(".langs a").focus()}}
 function netNote(){const n=document.getElementById("offNote");if(n)n.hidden=navigator.onLine!==false}
 addEventListener("online",netNote);
 addEventListener("offline",netNote);
@@ -678,4 +680,4 @@ roll();
 renderCheats("");
 initPage();
 // A page restored from the back/forward cache holds old progress in memory and would overwrite newer marks.
-addEventListener("pageshow",e=>{if(!e.persisted)return;done=store.get("p6done",{});focus=store.get("p6focus",{});fullPref=store.get("p6full",{});chDone=store.get("p6chd",{});renderLessons();renderChallenges()});
+addEventListener("pageshow",e=>{if(!e.persisted)return;done=store.get("p6done",{});focus=store.get("p6focus",{});fullPref=store.get("p6full",{});chDone=store.get("p6chd",{});renderLessons();renderChallenges();langHint()});

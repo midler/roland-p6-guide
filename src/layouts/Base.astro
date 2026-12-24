@@ -37,7 +37,7 @@ const alt = { [LANG]: abs(Astro.url.pathname), [OTHER]: abs(other) };
 <header class="wrap hero">
   <div class="knobs" aria-hidden="true"><i></i><i></i><i></i><span class="gap"></span><i class="w"></i><i class="w"></i></div>
   <div class="lcdline"><span class="lcd big" id="lcdHero">{lcd}</span><span class="meta">По официальному руководству Roland, система Ver.&nbsp;1.02</span></div>
-  <nav class="langs" aria-label="Язык">{["ru", "en"].map(l => l === LANG ? <span aria-current="true">{l.toUpperCase()}</span> : <a href={other} lang={l} hreflang={l} data-lang={l} aria-label={l === "ru" ? "Русская версия" : "English version"}>{l.toUpperCase()}</a>)}</nav>
+  <nav class="langs" aria-label="Язык">{["ru", "en"].map(l => l === LANG ? <span aria-current="true">{l.toUpperCase()}</span> : <a href={other} lang={l} hreflang={l} data-lang={l} aria-label={l === "ru" ? "RU, Русская версия" : "EN, English version"}>{l.toUpperCase()}</a>)}</nav>
   <h1>Тренажёр Roland P-6</h1>
   <p class="lede">База из 9 уроков, теория и навыки по темам, 13 треков в разных жанрах.<span class="ldx"> Везде точные нажатия кнопок, сетки битов и аккордов, которые можно послушать, творческие задания и шпаргалка. Галочки сохраняются в этом браузере, а на другое устройство их переносит код прогресса.</span></p>
 </header>

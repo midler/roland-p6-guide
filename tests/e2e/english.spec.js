@@ -68,6 +68,14 @@ test("the switch opens the same lesson and step, and the choice is suggested lat
   await expect(page).toHaveURL(/roland-p6-guide\/cheats\/$/);
 });
 
+test("the suggestion appears on a page restored by the Back button", async ({ page }) => {
+  await freshPage(page);
+  await page.goto("lessons/");
+  await expect(page.locator("#langHint")).toBeHidden();
+  await page.evaluate(() => { localStorage.setItem("p6lang", '"en"'); dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); });
+  await expect(page.locator("#langHint")).toBeVisible();
+});
+
 test("marks and the progress code are shared", async ({ page }) => {
   await freshPage(page, { p6done: { "05-0": 1, "05-1": 1 } });
   await page.goto("lessons/");
@@ -97,12 +105,14 @@ test("an unknown English address shows the English not-found page", async ({ pag
 
 test("search understands English words", async ({ page }) => {
   await page.goto("en/cheats/");
-  for (const q of ["swing", "save", "delete", "metronome", "copy"]) {
+  for (const q of ["swing", "save", "delete", "metronome", "copy", "saving", "deleting", "unmute", "loud", "quiet", "bpm"]) {
     await page.fill("#q", q);
     expect(await page.locator("#cheatBody tr td:nth-child(3)").count(), q).toBeGreaterThan(0);
   }
-  await page.fill("#q", "no sound");
-  await expect(page.locator("#cheatBody")).toContainText("About the P-6");
+  for (const q of ["no sound", "can't hear", "don't hear"]) {
+    await page.fill("#q", q);
+    await expect(page.locator("#cheatBody"), q).toContainText("About the P-6");
+  }
   await page.goto("en/menus/");
   await page.fill("#mq", "metronome");
   await expect(page.locator("#mCount")).toHaveText(/^Items found: [1-9]/);
@@ -119,6 +129,7 @@ test("step mode finds the grid of a step", async ({ page }) => {
 test("Russian videos are marked in English lessons and listed last", async ({ page }) => {
   await page.goto("en/l/16/");
   await expect(page.locator(".srcs a", { hasText: "in Russian" }).first()).toBeAttached();
+  await expect(page.getByText("Idea from the video")).toContainText("in Russian");
   await page.goto("en/videos/");
   const heads = await page.locator("#vidList h2").allTextContents();
   expect(heads[0]).toMatch(/English/);
