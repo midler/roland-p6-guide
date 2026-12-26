@@ -36,7 +36,7 @@
 - DIAGS, TALLY (журнал «+/−»), clipsHTML (схема клипов Ableton).
 
 ## Хранилище (localStorage)
-`p6done` (отметки `"<n>-<stepIndex>"`), `p6focus`, `p6last`, `p6full`, `p6chd`, `p6chf`, `p6undo`, `p6grid`, `p6blink`, `p6mig02` и `p6mig06b` (разовые переносы отметок, `src/lib/migrate.js`; `p6mig06` только читается). `p6open` больше не используется.
+`p6done` (отметки `"<n>-<stepIndex>"`), `p6focus`, `p6last`, `p6full`, `p6chd`, `p6chf`, `p6undo`, `p6grid`, `p6blink`, `p6ear` (ответы «На слух»), `p6tally` (журнал «+/−»), `p6mode` и `p6ctrl` (режим и выбранный орган на схеме панели), `p6lang`. Разовые переносы (`src/lib/migrate.js`): `p6mig-swap` (обмен 00/01), `p6mig00`, `p6mig02`, `p6mig06b`, `p6mig-open` (удаляет старый `p6open`); `p6mig06` только читается.
 
 ## Записи с прибора
 Папка `public/audio/` (MP3 192 kbps). У блока трека поле `rec:[[подпись, путь, описание]]` → плееры «Записи с P-6» над имитацией. SW кэширует только ответы 200 (не 206).
