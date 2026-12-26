@@ -42,8 +42,8 @@
 
 | Задача | Открой |
 |---|---|
-| Правка текста, шага или сетки урока | скилл `.claude/skills/p6-course-edit/SKILL.md` |
-| Нужен ответ с настоящего P-6 | скилл `.claude/skills/p6-device-check/SKILL.md` |
+| Правка текста, шага или сетки урока | `ai-memory/workflow.md`, раздел «Правка урока»; общий порядок — скилл `course-edit`, если он установлен |
+| Нужен ответ с настоящего P-6 | `ai-memory/workflow.md`, раздел «Проверка на приборе»; общий порядок — скилл `device-check`, если он установлен |
 | Утверждение о приборе | `ai-memory/p6-facts.md` |
 | Номера уроков, ячейки паттернов | `ai-memory/structure.md` |
 | Код, поля данных, localStorage | `ai-memory/architecture.md` |
