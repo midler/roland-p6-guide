@@ -1,8 +1,8 @@
+# Runs on pull requests and, through deploy.yml, before every publication.
 name: tests
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
 jobs:
   unit-and-build:
     runs-on: ubuntu-latest
@@ -15,3 +15,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test smoke

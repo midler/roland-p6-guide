@@ -46,11 +46,11 @@ npm test          # модульные тесты (Vitest)
 npm run e2e       # сквозные тесты собранного сайта (Playwright), сначала npm run build
 ```
 
-Сквозные тесты берут Chromium из `/ms-playwright/chromium-1255/`. В другом окружении укажите путь переменной `P6_CHROMIUM`.
+Сквозным тестам нужен Chromium: `npx playwright install chromium`. Другой путь к браузеру задаёт переменная `P6_CHROMIUM`.
 
 ## Публикация
 
-`.github/workflows/deploy.yml` собирает сайт и выкладывает его на GitHub Pages при каждом push в `main`. В репозитории должно быть выбрано Settings → Pages → Source: **GitHub Actions**. Тесты в CI не запускаются: прогоняйте их локально перед merge.
+`.github/workflows/deploy.yml` собирает сайт и выкладывает его на GitHub Pages при каждом push в `main`. В репозитории должно быть выбрано Settings → Pages → Source: **GitHub Actions**. Перед выкладкой `.github/workflows/ci.yml` запускает модульные тесты, сборку и короткую браузерную проверку `smoke`; если что-то упало, сайт не обновляется. Полный набор `npm run e2e` в CI не входит: прогоняйте его локально перед merge.
 
 ## Как устроен репозиторий
 
@@ -64,5 +64,6 @@ npm run e2e       # сквозные тесты собранного сайта 
 - `scripts/` — сборка `sw.js`, снимки и эталоны для проверок.
 - `tests/` — `unit/` и `e2e/`; `fixtures/` — эталон текста и качества старой версии.
 - `TYPOGRAPHY.md` — шрифты, шкала размеров и контраст.
+- `AGENTS.md`, `ai-memory/`, `.claude/skills/` — правила, память проекта и скиллы для ИИ-ассистентов.
 
 Иконки приложения перерисовывает `scripts/make_icons.py` (Python и Pillow, запуск из корня репозитория).

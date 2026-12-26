@@ -1,7 +1,9 @@
+import fs from "node:fs";
 import { defineConfig } from "@playwright/test";
 
-// The machine ships Chromium build 1255; point Playwright at it instead of downloading a browser.
-const executablePath = process.env.P6_CHROMIUM || "/ms-playwright/chromium-1255/chrome-linux64/chrome";
+// P6_CHROMIUM, then the Chromium shipped with the old work machine, then the one from `npx playwright install chromium` (CI).
+const shipped = "/ms-playwright/chromium-1255/chrome-linux64/chrome";
+const executablePath = process.env.P6_CHROMIUM || (fs.existsSync(shipped) ? shipped : undefined);
 
 export default defineConfig({
   testDir: "tests/e2e",
