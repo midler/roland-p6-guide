@@ -15,10 +15,13 @@ describe("starter cards", () => {
   // 40 and 41 start from the previous state of the same slot; 62 returns to 1-15 without the bass on purpose.
   const same = stages.filter((s) => s.start && s.from !== s.to && !s.startCell);
   it("covers every lesson that copies a version", () => expect(same.map((s) => s.n)).toEqual(["07", "31", "35", "39", "43", "46", "49", "52", "55", "68"]));
+  it("names a pad for every part", () => {
+    for (const s of stages.filter((x) => x.start)) for (const r of s.startRows || s.A || s.V[0].rows) if (r.s) expect(r.p6, `${s.n}: ${r.n}`).toBeTruthy();
+  });
   it.each(same.map((s) => [s.n, s]))("lesson %s: the base equals the source version", (_, s) => {
     const src = stages.filter((x) => x.to === s.from).at(-1), last = src.V?.at(-1);
     expect(rows(s.startRows || s.A || s.V[0].rows)).toEqual(rows(src.B || last.rows));
-    expect((s.startRows ? s.startLen : s.lenA) || 16).toBe(src.lenB || last?.len || 16);
+    expect((s.startRows ? s.startLen : s.V ? s.V[0].len : s.lenA) || 16).toBe(src.lenB || last?.len || 16);
   });
 });
 
@@ -27,6 +30,14 @@ describe("pattern slots", () => {
   for (const s of stages) if (s.track !== "cmp") for (const c of cells(s.to)) owner[c] ??= s.track || "main";
   it("each track keeps its own slots", () => {
     for (const s of stages) if (s.track !== "cmp") for (const c of cells(s.to)) expect(owner[c], `${s.n}: ${c}`).toBe(s.track || "main");
+  });
+  it("the buttons in a step open the slot the step names", () => {
+    let seen = 0;
+    for (const l of lessons) for (const s of [...l.steps, ...(l.drill?.steps || []), l.task || ""]) for (const m of s.matchAll(/шаг (\d+)[^.;]{0,40}?→ отпусти → шаг (\d+)/g)) {
+      seen++;
+      expect(cells(s), `${l.n}: ${s}`).toContain(`${m[1]}-${m[2].padStart(2, "0")}`);
+    }
+    expect(seen).toBeGreaterThan(3);
   });
   it("lesson 57 builds its two versions in slots no track uses", () => {
     const l = lesson("57");
