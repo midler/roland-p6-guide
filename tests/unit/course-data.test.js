@@ -39,6 +39,11 @@ describe("pattern slots", () => {
     }
     expect(seen).toBeGreaterThan(3);
   });
+  it("a live take is recorded into the lesson's own slot", () => {
+    const l = lesson("69");
+    expect(cells(l.steps.find((s) => s.includes("живую запись")))).toEqual([l.stage.to]);
+    expect(l.stage.to).toBe("3-10");
+  });
   it("lesson 57 builds its two versions in slots no track uses", () => {
     const l = lesson("57");
     const used = cells([...l.table.head, ...l.steps, BLIND_EAR.p6].join(" "));
