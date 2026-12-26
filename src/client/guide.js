@@ -175,7 +175,8 @@ function playSeq(id){const c=ac();if(!c)return;if(c.state==="suspended")c.resume
  seqTimer=setInterval(()=>{while(next<c.currentTime+.12){if(step===0&&seqNext){id=seqNext;seqNext=null;g=gridState[id];stepDur=60/g.bpm/spb(g);seqPlaying=id;bars=0;earBtns();{const m=id.match(/^trk_(.+)_([A-Z])$/);if(m){const mm=m;setTimeout(()=>trkSelect(mm[1],mm[2]),Math.max(0,(next-c.currentTime)*1000))}}}const i=step+1,tn=next-((g.swing&&i%4===3)?g.swing*stepDur:0);
   g.rows.forEach((r,ri)=>{CUR_LP=(r.lpS&&r.lpS[i])||r.lp||0;
    if(r.k==="tone"||r.k==="pad"){const bar=r.bars[bars%r.bars.length];bar.filter(x=>x[0]===i).forEach(x=>{if(x[4]&&Math.random()*100>x[4])return;(Array.isArray(x[2])?x[2]:[x[2]]).forEach(m=>tone(tn,x[1]*stepDur,m,r.vol||1,r.k))});return}
-   if(!r.s.includes(i))return;
+   // The background is one looped pad: the grid shows a single trigger, the 4 s sound is renewed every 16 steps.
+   if(!r.s.includes(i)&&!(r.k==="amb"&&i>16&&r.s.includes(i-16)))return;
    if(r.k==="bass"){bassNote(tn,stepDur,r.v?r.v[i]??1:1);return}
    if(r.p&&r.p[i]&&Math.random()*100>r.p[i])return;
    const n=r.sub&&r.sub[i]||1,v=r.v&&r.v[i]!=null?r.v[i]:1;const tm=tn+(r.t&&r.t[i]||0)*stepDur;if(r.mg){const pv=MG[r.mg];if(pv){try{if(pv.gain.cancelAndHoldAtTime)pv.gain.cancelAndHoldAtTime(tm);else pv.gain.cancelScheduledValues(tm);pv.gain.linearRampToValueAtTime(0,tm+.012)}catch(e){}}}for(let k=0;k<n;k++){const gn=hit(r.k,tm+k*stepDur/n,v,r.pm&&r.pm[i]);if(r.mg)MG[r.mg]=gn}if(r.echo&&(!r.echo.on||r.echo.on.includes(i)))for(let e=1;e<=r.echo.n;e++)hit(r.k,tm+e*r.echo.t*stepDur,v*Math.pow(r.echo.fb,e))});

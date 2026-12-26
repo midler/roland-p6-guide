@@ -34,6 +34,22 @@ describe("pattern slots", () => {
     expect(new Set(used)).toEqual(new Set(["3-13", "3-14"]));
     for (const c of used) expect(owner[c]).toBe(undefined);
   });
+  it("slots offered as free for a comparison are not used by other lessons", () => {
+    const offered = (l) => [l.task, ...(l.stages || []).map((s) => s.do)].filter((x) => /свободных ячейках/.test(x || "")).flatMap((x) => cells(x.split(/не трогай/)[0].replace(/Ячейки [^.]*$/, "")));
+    const range = (t) => t.replace(/([1-4])-(\d\d)…\1-(\d\d)/g, (_, b, x, y) => Array.from({ length: y - x + 1 }, (_, k) => `${b}-${String(+x + k).padStart(2, "0")}`).join(" "));
+    const free = lessons.flatMap((l) => offered(l).map((c) => [l.n, c]));
+    expect(free.map((x) => x.join(" "))).toEqual(["42 2-15", "42 2-16", "48 2-15", "48 2-16"]);
+    for (const l of lessons.filter((l) => !["42", "48"].includes(l.n))) {
+      const used = cells(range(JSON.stringify(l)));
+      for (const [n, c] of free) expect(used, `${n} offers ${c}, lesson ${l.n} uses it`).not.toContain(c);
+    }
+  });
+  it("the ambient background is placed once, as lesson 34 says", () => {
+    expect(lesson("34").steps.join(" ")).toContain("Поставь фон на шаг 1.");
+    const amb = stages.flatMap((s) => [s.startRows, s.A, s.B, ...(s.V || []).map((v) => v.rows)]).flat().filter((r) => r?.k === "amb");
+    expect(amb.length).toBeGreaterThan(5);
+    for (const r of amb) expect(r.s).toEqual([1]);
+  });
   it("lessons that start in bank 1 say how to back up and clear the factory pattern", () => {
     for (const n of ["48", "51", "54", "58", "61"]) {
       const s = lesson(n).steps.find((x) => x.includes("заводские паттерны"));
