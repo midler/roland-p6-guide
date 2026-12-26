@@ -31,6 +31,8 @@ description: Правка содержания курса Roland P-6 — тек�
 
 ## 4. Эталон
 
+Съёмка идёт 2–3 минуты: запускай в фоне или с большим лимитом времени и не одновременно с `npm run e2e` (общий порт 4329).
+
 ```sh
 export P6_CHROMIUM=~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome   # если браузер не в /ms-playwright
 npm run build
